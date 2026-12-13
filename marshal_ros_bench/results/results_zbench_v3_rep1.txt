@@ -1,0 +1,32 @@
+### cdr image shm
+PUB codec=cdr msg=image size_shm_msgs=330 net_msgs=0 alloc_fail=0 inbuf_ok=0 inbuf_fallback=0 encode_us=268.3 cpu_us_per_msg=477.1
+MEM pub peakRSS=98544 KiB RSS=98544 (anon=20644 file=11072 shmem=66828) PSS=96111 (anon=20644 shmem=66828)
+SUB codec=cdr msg=image received=300 shm=330 bad=0 cpu_us_per_msg=1147.1 decode_us p50=322.7 p90=360.9 p99=580.0 max=1972.2 lat_ready_us p50=982.6 p90=1103.6 p99=1391.6 max=2687.9 lat_consumed_us p50=1368.8 p90=1502.2 p99=1941.6 max=3061.2
+MEM sub peakRSS=101868 KiB RSS=101868 (anon=22576 file=11172 shmem=68120) PSS=61680 (anon=22576 shmem=34700)
+### marshal_inbuf image shm
+PUB codec=marshal_inbuf msg=image size_shm_msgs=330 net_msgs=0 alloc_fail=0 inbuf_ok=330 inbuf_fallback=1 encode_us=241.3 cpu_us_per_msg=473.8
+MEM pub peakRSS=101584 KiB RSS=98788 (anon=20612 file=11348 shmem=66828) PSS=96355 (anon=20612 shmem=66828)
+SUB payload_min_alignment=64
+SUB codec=marshal_inbuf msg=image received=300 shm=330 bad=0 cpu_us_per_msg=840.9 decode_us p50=2.9 p90=23.3 p99=32.9 max=37.2 lat_ready_us p50=639.9 p90=722.9 p99=776.5 max=821.0 lat_consumed_us p50=1058.1 p90=1155.8 p99=1294.6 max=1360.3
+MEM sub peakRSS=89812 KiB RSS=89812 (anon=10428 file=11264 shmem=68120) PSS=49622 (anon=10428 shmem=34700)
+### cdr cloud shm
+PUB codec=cdr msg=cloud size_shm_msgs=330 net_msgs=0 alloc_fail=0 inbuf_ok=0 inbuf_fallback=0 encode_us=204.5 cpu_us_per_msg=581.6
+MEM pub peakRSS=98736 KiB RSS=98736 (anon=20644 file=11264 shmem=66828) PSS=96187 (anon=20644 shmem=66828)
+SUB codec=cdr msg=cloud received=300 shm=330 bad=0 cpu_us_per_msg=1542.6 decode_us p50=218.6 p90=226.2 p99=365.9 max=1590.0 lat_ready_us p50=833.6 p90=903.1 p99=1120.7 max=2302.7 lat_consumed_us p50=1083.9 p90=1151.8 p99=1507.9 max=2556.4
+MEM sub peakRSS=97812 KiB RSS=97812 (anon=18616 file=11076 shmem=68120) PSS=57686 (anon=18616 shmem=34700)
+### marshal_inbuf cloud shm
+PUB codec=marshal_inbuf msg=cloud size_shm_msgs=330 net_msgs=0 alloc_fail=0 inbuf_ok=330 inbuf_fallback=1 encode_us=199.6 cpu_us_per_msg=586.1
+MEM pub peakRSS=99820 KiB RSS=98816 (anon=20612 file=11376 shmem=66828) PSS=96378 (anon=20612 shmem=66828)
+SUB payload_min_alignment=64
+SUB codec=marshal_inbuf msg=cloud received=300 shm=330 bad=0 cpu_us_per_msg=1461.7 decode_us p50=3.7 p90=4.1 p99=29.3 max=29.5 lat_ready_us p50=707.3 p90=743.2 p99=873.7 max=923.0 lat_consumed_us p50=1064.9 p90=1109.5 p99=1315.1 max=1502.0
+MEM sub peakRSS=89756 KiB RSS=89756 (anon=10432 file=11204 shmem=68120) PSS=49566 (anon=10432 shmem=34700)
+### cdr pose shm
+PUB codec=cdr msg=pose size_shm_msgs=0 net_msgs=1030 alloc_fail=0 inbuf_ok=0 inbuf_fallback=0 encode_us=2.3 cpu_us_per_msg=188.3
+MEM pub peakRSS=96508 KiB RSS=96508 (anon=18588 file=11092 shmem=66828) PSS=94070 (anon=18588 shmem=66828)
+SUB codec=cdr msg=pose received=1000 shm=0 bad=0 cpu_us_per_msg=162.2 decode_us p50=2.0 p90=2.2 p99=2.5 max=5.9 lat_ready_us p50=344.4 p90=365.7 p99=381.9 max=409.5 lat_consumed_us p50=344.6 p90=365.9 p99=382.2 max=409.7
+MEM sub peakRSS=20756 KiB RSS=20756 (anon=8376 file=11076 shmem=1304) PSS=14064 (anon=8376 shmem=1292)
+### marshal_inbuf pose shm
+PUB codec=marshal_inbuf msg=pose size_shm_msgs=0 net_msgs=1030 alloc_fail=0 inbuf_ok=1030 inbuf_fallback=1 encode_us=3.8 cpu_us_per_msg=143.1
+MEM pub peakRSS=96840 KiB RSS=96840 (anon=18600 file=11412 shmem=66828) PSS=94407 (anon=18600 shmem=66828)
+SUB codec=marshal_inbuf msg=pose received=1000 shm=0 bad=0 cpu_us_per_msg=234.5 decode_us p50=4.5 p90=5.2 p99=31.6 max=32.8 lat_ready_us p50=443.2 p90=500.9 p99=539.9 max=633.5 lat_consumed_us p50=443.6 p90=500.9 p99=539.9 max=633.5
+MEM sub peakRSS=20964 KiB RSS=20964 (anon=8384 file=11276 shmem=1304) PSS=14143 (anon=8384 shmem=1292)

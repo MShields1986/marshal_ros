@@ -1,0 +1,45 @@
+### cdr image shm
+PUB codec=cdr msg=image size_shm_msgs=330 net_msgs=0 alloc_fail=0 encode_us=345.8 cpu_us_per_msg=589.6
+MEM pub peakRSS=98604 KiB RSS=98604 (anon=20636 file=11140 shmem=66828) PSS=96158 (anon=20636 shmem=66828)
+SUB codec=cdr msg=image received=300 shm=330 bad=0 cpu_us_per_msg=1345.0 decode_us p50=394.8 p90=565.2 p99=1244.5 max=2532.6 lat_ready_us p50=1193.9 p90=1546.2 p99=2583.6 max=3275.4 lat_consumed_us p50=1595.1 p90=2011.8 p99=3219.7 max=4436.0
+MEM sub peakRSS=101772 KiB RSS=101772 (anon=22576 file=11076 shmem=68120) PSS=61634 (anon=22576 shmem=34700)
+### marshal image shm
+PUB codec=marshal msg=image size_shm_msgs=330 net_msgs=0 alloc_fail=0 encode_us=1815.7 cpu_us_per_msg=2086.9
+MEM pub peakRSS=111104 KiB RSS=111104 (anon=32816 file=11460 shmem=66828) PSS=108639 (anon=32816 shmem=66828)
+SUB codec=marshal msg=image received=300 shm=330 bad=0 cpu_us_per_msg=1231.9 decode_us p50=5.0 p90=10.9 p99=33.8 max=53.3 lat_ready_us p50=2196.5 p90=3139.0 p99=4768.2 max=5857.4 lat_consumed_us p50=2923.1 p90=3903.5 p99=5862.5 max=6941.9
+MEM sub peakRSS=89780 KiB RSS=89780 (anon=10432 file=11228 shmem=68120) PSS=49592 (anon=10432 shmem=34700)
+### cdr image noshm
+PUB codec=cdr msg=image size_shm_msgs=0 net_msgs=330 alloc_fail=0 encode_us=6241.0 cpu_us_per_msg=11320.9
+MEM pub peakRSS=33528 KiB RSS=22492 (anon=11484 file=11008 shmem=0) PSS=20046 (anon=11484 shmem=0)
+SUB codec=cdr msg=image received=300 shm=0 bad=0 cpu_us_per_msg=9900.8 decode_us p50=4919.7 p90=10067.8 p99=12462.1 max=15364.9 lat_ready_us p50=15633.4 p90=21334.1 p99=31321.0 max=32663.9 lat_consumed_us p50=16492.9 p90=21965.2 p99=31970.7 max=33473.0
+MEM sub peakRSS=52344 KiB RSS=41140 (anon=30192 file=10948 shmem=0) PSS=34484 (anon=30192 shmem=0)
+### cdr cloud shm
+PUB codec=cdr msg=cloud size_shm_msgs=330 net_msgs=0 alloc_fail=0 encode_us=455.1 cpu_us_per_msg=911.2
+MEM pub peakRSS=98620 KiB RSS=98620 (anon=20652 file=11140 shmem=66828) PSS=96175 (anon=20652 shmem=66828)
+SUB codec=cdr msg=cloud received=300 shm=330 bad=0 cpu_us_per_msg=2131.7 decode_us p50=383.4 p90=868.6 p99=1902.3 max=4541.1 lat_ready_us p50=1301.5 p90=2073.9 p99=3533.7 max=5417.7 lat_consumed_us p50=1687.2 p90=2705.3 p99=4051.6 max=6068.4
+MEM sub peakRSS=97812 KiB RSS=97812 (anon=18616 file=11076 shmem=68120) PSS=57674 (anon=18616 shmem=34700)
+### marshal cloud shm
+PUB codec=marshal msg=cloud size_shm_msgs=330 net_msgs=0 alloc_fail=0 encode_us=1067.0 cpu_us_per_msg=1482.8
+MEM pub peakRSS=107072 KiB RSS=107072 (anon=28852 file=11392 shmem=66828) PSS=104627 (anon=28852 shmem=66828)
+SUB codec=marshal msg=cloud received=300 shm=330 bad=0 cpu_us_per_msg=1626.0 decode_us p50=4.4 p90=12.6 p99=29.8 max=35.1 lat_ready_us p50=1409.8 p90=2231.3 p99=3279.2 max=3627.3 lat_consumed_us p50=1775.1 p90=2809.9 p99=3808.8 max=4190.9
+MEM sub peakRSS=89836 KiB RSS=89836 (anon=10432 file=11284 shmem=68120) PSS=49618 (anon=10432 shmem=34700)
+### cdr cloud noshm
+PUB codec=cdr msg=cloud size_shm_msgs=0 net_msgs=330 alloc_fail=0 encode_us=4633.6 cpu_us_per_msg=8145.2
+MEM pub peakRSS=29628 KiB RSS=22496 (anon=11484 file=11012 shmem=0) PSS=20046 (anon=11484 shmem=0)
+SUB codec=cdr msg=cloud received=300 shm=0 bad=0 cpu_us_per_msg=4790.5 decode_us p50=1090.7 p90=2027.1 p99=3879.1 max=4370.6 lat_ready_us p50=8507.5 p90=10974.0 p99=15719.3 max=17586.2 lat_consumed_us p50=8866.9 p90=11336.2 p99=16605.1 max=18513.5
+MEM sub peakRSS=44664 KiB RSS=44664 (anon=33720 file=10944 shmem=0) PSS=38012 (anon=33720 shmem=0)
+### cdr pose shm
+PUB codec=cdr msg=pose size_shm_msgs=0 net_msgs=1030 alloc_fail=0 encode_us=3.1 cpu_us_per_msg=190.5
+MEM pub peakRSS=96576 KiB RSS=96576 (anon=18604 file=11144 shmem=66828) PSS=94126 (anon=18604 shmem=66828)
+SUB codec=cdr msg=pose received=1000 shm=0 bad=0 cpu_us_per_msg=255.8 decode_us p50=2.2 p90=5.7 p99=16.2 max=33.1 lat_ready_us p50=486.7 p90=662.9 p99=904.6 max=1504.2 lat_consumed_us p50=487.0 p90=663.1 p99=904.8 max=1504.4
+MEM sub peakRSS=20760 KiB RSS=20760 (anon=8380 file=11076 shmem=1304) PSS=14030 (anon=8380 shmem=1292)
+### marshal pose shm
+PUB codec=marshal msg=pose size_shm_msgs=0 net_msgs=1030 alloc_fail=0 encode_us=28.0 cpu_us_per_msg=202.7
+MEM pub peakRSS=96828 KiB RSS=96828 (anon=18604 file=11396 shmem=66828) PSS=94382 (anon=18604 shmem=66828)
+SUB codec=marshal msg=pose received=1000 shm=0 bad=0 cpu_us_per_msg=216.2 decode_us p50=5.3 p90=13.2 p99=26.5 max=46.3 lat_ready_us p50=409.4 p90=617.5 p99=832.9 max=1056.7 lat_consumed_us p50=409.6 p90=617.5 p99=833.0 max=1056.9
+MEM sub peakRSS=20948 KiB RSS=20948 (anon=8380 file=11264 shmem=1304) PSS=14158 (anon=8380 shmem=1292)
+### cdr pose noshm
+PUB codec=cdr msg=pose size_shm_msgs=0 net_msgs=1030 alloc_fail=0 encode_us=3.4 cpu_us_per_msg=136.7
+MEM pub peakRSS=22280 KiB RSS=22280 (anon=11264 file=11016 shmem=0) PSS=19826 (anon=11264 shmem=0)
+SUB codec=cdr msg=pose received=1000 shm=0 bad=0 cpu_us_per_msg=198.0 decode_us p50=2.3 p90=5.6 p99=17.8 max=55.9 lat_ready_us p50=341.8 p90=524.4 p99=739.0 max=1114.7 lat_consumed_us p50=342.1 p90=524.7 p99=739.3 max=1114.9
+MEM sub peakRSS=12032 KiB RSS=12032 (anon=1088 file=10944 shmem=0) PSS=5380 (anon=1088 shmem=0)

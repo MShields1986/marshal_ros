@@ -1,0 +1,7 @@
+# Workspace dependencies:  mkdir -p ws/src && cd ws && vcs import src < marshal_ros.repos
+# Local URL for now; replace with the hosted URL once the repository is published.
+repositories:
+  marshal:
+    type: git
+    url: file:///home/matthew/Desktop/the_marshal/repos/marshal
+    version: main

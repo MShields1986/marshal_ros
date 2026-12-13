@@ -1,0 +1,81 @@
+
+== PoseStamped
+  [pub] ok   C struct -> Marshal handle (incl. schema parse): 5.1 us
+  [pub] info serialized into shm: 467 bytes (overhead 467 bytes over payload), 0.0 us
+  [sub] info mapped 467 bytes at 0x7be7a762b000
+  [sub] FAIL subscriber mapping address differs from publisher's
+  [sub] ok   static handle over shm (verified): 0.1 us/attach
+  [sub] info static handle attach without verify: 0.03 us
+  [sub] ok   frame_id "map"
+  [sub] ok   pose x/z/w values
+  [sub] info field lookups (all checked fields): 0.40 us
+  [sub] ok   copy-out to ROS C struct: 0.4 us
+  [sub] FAIL copy-out String.size == strlen (got 4)
+  [pub] ok   stock static handle rejects writes (rc=15)
+  [pub] ok   with flags cleared, in-place stamp.sec write (rc=0)
+  [sub] ok   sees publisher's in-place stamp.sec update without re-attach (sec=999)
+  [pub] info publisher set a longer frame_id: rc=0, publisher now reads "a_much_longer_frame_id_than_before"
+  [pub] info frame_id string is NOT inside (went to process-local heap) the shm mapping
+  [sub] ok   shm buffer still valid after publisher's growth attempt
+  [sub] info frame_id seen by subscriber after publisher's grow attempt: "map"
+  [pub] subscriber exited with status 256
+
+== Image (rgb8)
+   payload 6220800 bytes
+  [pub] ok   C struct -> Marshal handle (incl. schema parse): 1746.3 us
+  [pub] info serialized into shm: 6221257 bytes (overhead 457 bytes over payload), 296.9 us
+  [pub] info baseline: plain memcpy of payload 267.4 us (one copy, what CDR serialize costs at minimum)
+  [sub] info mapped 6221257 bytes at 0x7be7a6622000
+  [sub] FAIL subscriber mapping address differs from publisher's
+  [sub] ok   static handle over shm (verified): 0.4 us/attach
+  [sub] info static handle attach without verify: 0.01 us
+  [sub] ok   frame_id/encoding/width
+  [sub] info field lookups (all checked fields): 0.17 us
+  [sub] ok   payload allocation: 6220800 bytes
+  [sub] ok   payload pointer is inside the shm mapping (zero-copy)
+  [sub] ok   payload bytes identical (checksum, read in place)
+  [sub] info payload pointer alignment: 1 bytes
+  [sub] ok   copy-out to ROS C struct: 2400.9 us
+  [pub] ok   stock static handle rejects writes (rc=15)
+  [pub] ok   with flags cleared, in-place stamp.sec write (rc=0)
+  [pub] info in-place republish (set stamp + memcpy payload into shm): 239.3 us  vs full rebuild+serialize 2043.2 us
+  [pub] ok   frame_id/encoding/width
+  [sub] ok   sees publisher's in-place stamp.sec update without re-attach (sec=999)
+  [sub] ok   frame_id/encoding/width
+  [sub] ok   sees publisher's in-place payload write
+  [pub] info publisher set a longer frame_id: rc=0, publisher now reads "a_much_longer_frame_id_than_before"
+  [pub] info frame_id string is NOT inside (went to process-local heap) the shm mapping
+  [sub] ok   shm buffer still valid after publisher's growth attempt
+  [sub] info frame_id seen by subscriber after publisher's grow attempt: "camera_optical"
+  [pub] subscriber exited with status 256
+
+== PointCloud2 (xyz+intensity float32)
+   payload 4194304 bytes
+  [pub] ok   C struct -> Marshal handle (incl. schema parse): 479.9 us
+  [pub] info serialized into shm: 4195052 bytes (overhead 748 bytes over payload), 203.9 us
+  [pub] info baseline: plain memcpy of payload 204.8 us (one copy, what CDR serialize costs at minimum)
+  [sub] info mapped 4195052 bytes at 0x7be7a6dff000
+  [sub] FAIL subscriber mapping address differs from publisher's
+  [sub] ok   static handle over shm (verified): 0.4 us/attach
+  [sub] info static handle attach without verify: 0.02 us
+  [sub] ok   frame_id/point_step/fields[] (fields alloc 116 bytes)
+  [sub] info field lookups (all checked fields): 0.19 us
+  [sub] ok   payload allocation: 4194304 bytes
+  [sub] ok   payload pointer is inside the shm mapping (zero-copy)
+  [sub] ok   payload bytes identical (checksum, read in place)
+  [sub] info payload pointer alignment: 4 bytes
+  [sub] ok   copy-out to ROS C struct: 1656.6 us
+  [pub] ok   stock static handle rejects writes (rc=15)
+  [pub] ok   with flags cleared, in-place stamp.sec write (rc=0)
+  [pub] info in-place republish (set stamp + memcpy payload into shm): 119.7 us  vs full rebuild+serialize 683.8 us
+  [pub] ok   frame_id/point_step/fields[] (fields alloc 116 bytes)
+  [sub] ok   sees publisher's in-place stamp.sec update without re-attach (sec=999)
+  [sub] ok   frame_id/point_step/fields[] (fields alloc 116 bytes)
+  [sub] ok   sees publisher's in-place payload write
+  [pub] info publisher set a longer frame_id: rc=0, publisher now reads "a_much_longer_frame_id_than_before"
+  [pub] info frame_id string is NOT inside (went to process-local heap) the shm mapping
+  [sub] ok   shm buffer still valid after publisher's growth attempt
+  [sub] info frame_id seen by subscriber after publisher's grow attempt: "lidar"
+  [pub] subscriber exited with status 256
+
+3 publisher-side failure(s) (subscriber failures are reported via exit status)

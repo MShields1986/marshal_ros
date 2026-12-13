@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>marshal_ros_bench</name>
+  <version>0.1.0</version>
+  <description>Correctness tests and benchmarks for Marshal as a ROS 2 shared-memory message format, including CDR vs Marshal over Zenoh SHM.</description>
+  <maintainer email="matthew.shields.1986@gmail.com">MShields1986</maintainer>
+  <license>0BSD</license>
+  <buildtool_depend>cmake</buildtool_depend>
+  <depend>marshal</depend>
+  <depend>marshal_msg_schemas</depend>
+  <!-- zenoh-c (with shared memory) is optional and found via CMAKE_PREFIX_PATH; zbench is skipped without it. -->
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>

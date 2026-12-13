@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>marshal_msg_schemas</name>
+  <version>0.1.0</version>
+  <description>Marshal schemas and rosidl-compatible C structs for ROS 2 messages (header only).</description>
+  <maintainer email="matthew.shields.1986@gmail.com">MShields1986</maintainer>
+  <license>0BSD</license>
+  <buildtool_depend>cmake</buildtool_depend>
+
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>
