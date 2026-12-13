@@ -31,6 +31,8 @@ bench_program(pubprof)           # publish-path phase profile
 bench_program(split_inbuf)       # in-buffer create / transform / finish split
 if(zenohc_FOUND)
 	bench_program(zbench zenohc::lib) # CDR vs Marshal over Zenoh SHM
+	# keep finding libzenohc.so after install when zenoh-c lives outside the workspace
+	set_target_properties(zbench PROPERTIES INSTALL_RPATH_USE_LINK_PATH ON)
 	install(PROGRAMS scripts/run_zbench.sh scripts/run_zbench_multi.sh DESTINATION ${BENCH_DEST})
 else()
 	message(STATUS "zenoh-c not found: zbench is not built (set CMAKE_PREFIX_PATH to a zenoh-c install)")
