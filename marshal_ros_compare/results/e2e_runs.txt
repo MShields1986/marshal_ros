@@ -1,0 +1,840 @@
+RUN rep=1 type=String size=16 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=std_msgs/String n=16 wire_bytes=25 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=2.20 cpu_us_per_msg=81.14 peak_rss_kib=285440
+SUB codec=cdr type=std_msgs/String n=16 received=300 shm=0 bad=0 cpu_us_per_msg=84.61 cb_us_p50=2.37 cb_us_p90=5.16 cb_us_p99=7.97 cb_us_max=8.61 lat_us_p50=162.07 lat_us_p90=196.50 lat_us_p99=259.69 lat_us_max=394.29 peak_rss_kib=23520
+RUN rep=1 type=String size=16 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=16 wire_bytes=127 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=2.42 cpu_us_per_msg=76.66 peak_rss_kib=285920
+SUB codec=marshal_copy type=std_msgs/String n=16 received=300 shm=0 bad=0 cpu_us_per_msg=92.33 cb_us_p50=2.62 cb_us_p90=4.39 cb_us_p99=7.19 cb_us_max=9.25 lat_us_p50=164.57 lat_us_p90=208.90 lat_us_p99=310.33 lat_us_max=645.37 peak_rss_kib=23680
+RUN rep=1 type=String size=16 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=16 wire_bytes=127 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=3.62 cpu_us_per_msg=77.47 peak_rss_kib=285920
+SUB codec=marshal_inplace type=std_msgs/String n=16 received=300 shm=0 bad=0 cpu_us_per_msg=88.74 cb_us_p50=1.38 cb_us_p90=2.30 cb_us_p99=4.17 cb_us_max=4.75 lat_us_p50=163.03 lat_us_p90=203.79 lat_us_p99=1007.07 lat_us_max=1181.64 peak_rss_kib=23520
+RUN rep=1 type=String size=16 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=16 wire_bytes=127 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=2.38 cpu_us_per_msg=77.55 peak_rss_kib=285920
+SUB codec=marshal_direct type=std_msgs/String n=16 received=300 shm=0 bad=0 cpu_us_per_msg=89.04 cb_us_p50=1.27 cb_us_p90=2.34 cb_us_p99=3.88 cb_us_max=5.11 lat_us_p50=163.88 lat_us_p90=208.05 lat_us_p99=477.18 lat_us_max=710.62 peak_rss_kib=23520
+RUN rep=1 type=String size=256 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=std_msgs/String n=256 wire_bytes=265 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=1.91 cpu_us_per_msg=77.69 peak_rss_kib=285600
+SUB codec=cdr type=std_msgs/String n=256 received=300 shm=0 bad=0 cpu_us_per_msg=85.27 cb_us_p50=2.41 cb_us_p90=4.25 cb_us_p99=11.00 cb_us_max=24.65 lat_us_p50=160.74 lat_us_p90=205.07 lat_us_p99=320.54 lat_us_max=2928.85 peak_rss_kib=23360
+RUN rep=1 type=String size=256 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=256 wire_bytes=367 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=3.55 cpu_us_per_msg=84.37 peak_rss_kib=285760
+SUB codec=marshal_copy type=std_msgs/String n=256 received=300 shm=0 bad=0 cpu_us_per_msg=88.02 cb_us_p50=2.97 cb_us_p90=7.28 cb_us_p99=8.33 cb_us_max=11.07 lat_us_p50=161.15 lat_us_p90=211.40 lat_us_p99=253.29 lat_us_max=287.68 peak_rss_kib=23840
+RUN rep=1 type=String size=256 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=256 wire_bytes=367 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=2.45 cpu_us_per_msg=77.33 peak_rss_kib=285920
+SUB codec=marshal_inplace type=std_msgs/String n=256 received=300 shm=0 bad=0 cpu_us_per_msg=95.39 cb_us_p50=1.45 cb_us_p90=2.99 cb_us_p99=5.80 cb_us_max=6.42 lat_us_p50=166.91 lat_us_p90=213.42 lat_us_p99=279.60 lat_us_max=1719.47 peak_rss_kib=23520
+RUN rep=1 type=String size=256 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=256 wire_bytes=367 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=2.96 cpu_us_per_msg=81.34 peak_rss_kib=285920
+SUB codec=marshal_direct type=std_msgs/String n=256 received=300 shm=0 bad=0 cpu_us_per_msg=82.64 cb_us_p50=1.31 cb_us_p90=2.48 cb_us_p99=5.22 cb_us_max=27.31 lat_us_p50=159.59 lat_us_p90=198.41 lat_us_p99=287.35 lat_us_max=514.85 peak_rss_kib=23520
+RUN rep=1 type=String size=4096 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=std_msgs/String n=4096 wire_bytes=4105 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=3.87 cpu_us_per_msg=80.18 peak_rss_kib=287680
+SUB codec=cdr type=std_msgs/String n=4096 received=300 shm=320 bad=0 cpu_us_per_msg=97.66 cb_us_p50=2.79 cb_us_p90=6.63 cb_us_p99=8.98 cb_us_max=9.23 lat_us_p50=171.06 lat_us_p90=216.21 lat_us_p99=259.27 lat_us_max=1015.02 peak_rss_kib=288960
+RUN rep=1 type=String size=4096 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=4096 wire_bytes=4207 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.27 cpu_us_per_msg=90.01 peak_rss_kib=288000
+SUB codec=marshal_copy type=std_msgs/String n=4096 received=300 shm=320 bad=0 cpu_us_per_msg=99.38 cb_us_p50=3.10 cb_us_p90=7.40 cb_us_p99=10.15 cb_us_max=10.99 lat_us_p50=174.05 lat_us_p90=244.82 lat_us_p99=593.01 lat_us_max=2706.15 peak_rss_kib=288960
+RUN rep=1 type=String size=4096 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=4096 wire_bytes=4207 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.35 cpu_us_per_msg=85.63 peak_rss_kib=288160
+SUB codec=marshal_inplace type=std_msgs/String n=4096 received=300 shm=320 bad=0 cpu_us_per_msg=91.42 cb_us_p50=1.55 cb_us_p90=2.89 cb_us_p99=5.72 cb_us_max=18.63 lat_us_p50=171.90 lat_us_p90=220.34 lat_us_p99=355.33 lat_us_max=888.49 peak_rss_kib=288960
+RUN rep=1 type=String size=4096 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=4096 wire_bytes=4207 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.55 cpu_us_per_msg=88.64 peak_rss_kib=288000
+SUB codec=marshal_direct type=std_msgs/String n=4096 received=300 shm=320 bad=0 cpu_us_per_msg=97.25 cb_us_p50=1.38 cb_us_p90=3.15 cb_us_p99=5.03 cb_us_max=5.45 lat_us_p50=171.45 lat_us_p90=224.18 lat_us_p99=298.62 lat_us_max=492.04 peak_rss_kib=288960
+RUN rep=1 type=String size=65536 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=std_msgs/String n=65536 wire_bytes=65545 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=15.08 cpu_us_per_msg=95.53 peak_rss_kib=287840
+SUB codec=cdr type=std_msgs/String n=65536 received=300 shm=320 bad=0 cpu_us_per_msg=99.21 cb_us_p50=7.19 cb_us_p90=12.22 cb_us_p99=18.30 cb_us_max=22.75 lat_us_p50=185.50 lat_us_p90=231.28 lat_us_p99=764.65 lat_us_max=1046.21 peak_rss_kib=289120
+RUN rep=1 type=String size=65536 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=65536 wire_bytes=65647 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=16.65 cpu_us_per_msg=96.40 peak_rss_kib=288000
+SUB codec=marshal_copy type=std_msgs/String n=65536 received=300 shm=320 bad=0 cpu_us_per_msg=101.50 cb_us_p50=7.20 cb_us_p90=11.51 cb_us_p99=26.19 cb_us_max=34.60 lat_us_p50=185.81 lat_us_p90=239.44 lat_us_p99=410.88 lat_us_max=905.25 peak_rss_kib=289120
+RUN rep=1 type=String size=65536 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=65536 wire_bytes=65647 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=16.13 cpu_us_per_msg=90.93 peak_rss_kib=288000
+SUB codec=marshal_inplace type=std_msgs/String n=65536 received=300 shm=320 bad=0 cpu_us_per_msg=92.47 cb_us_p50=3.86 cb_us_p90=5.05 cb_us_p99=7.31 cb_us_max=7.87 lat_us_p50=181.06 lat_us_p90=228.45 lat_us_p99=404.71 lat_us_max=1973.29 peak_rss_kib=289280
+RUN rep=1 type=String size=65536 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=65536 wire_bytes=65647 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=17.06 cpu_us_per_msg=98.42 peak_rss_kib=288000
+SUB codec=marshal_direct type=std_msgs/String n=65536 received=300 shm=320 bad=0 cpu_us_per_msg=88.87 cb_us_p50=3.59 cb_us_p90=4.98 cb_us_p99=6.65 cb_us_max=23.65 lat_us_p50=183.93 lat_us_p90=234.12 lat_us_p99=314.14 lat_us_max=1577.36 peak_rss_kib=289120
+RUN rep=1 type=String size=1048576 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=std_msgs/String n=1048576 wire_bytes=1048585 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=134.93 cpu_us_per_msg=227.34 peak_rss_kib=288700
+SUB codec=cdr type=std_msgs/String n=1048576 received=300 shm=320 bad=0 cpu_us_per_msg=249.72 cb_us_p50=114.58 cb_us_p90=138.35 cb_us_p99=174.30 cb_us_max=185.89 lat_us_p50=409.11 lat_us_p90=491.13 lat_us_p99=551.15 lat_us_max=570.64 peak_rss_kib=290884
+RUN rep=1 type=String size=1048576 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=1048576 wire_bytes=1048687 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=165.99 cpu_us_per_msg=256.16 peak_rss_kib=289004
+SUB codec=marshal_copy type=std_msgs/String n=1048576 received=300 shm=320 bad=0 cpu_us_per_msg=232.91 cb_us_p50=91.31 cb_us_p90=115.29 cb_us_p99=146.87 cb_us_max=220.38 lat_us_p50=418.66 lat_us_p90=494.81 lat_us_p99=671.12 lat_us_max=710.04 peak_rss_kib=290100
+RUN rep=1 type=String size=1048576 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=1048576 wire_bytes=1048687 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=164.65 cpu_us_per_msg=252.65 peak_rss_kib=289160
+SUB codec=marshal_inplace type=std_msgs/String n=1048576 received=300 shm=320 bad=0 cpu_us_per_msg=172.12 cb_us_p50=35.34 cb_us_p90=40.74 cb_us_p99=63.00 cb_us_max=102.73 lat_us_p50=360.14 lat_us_p90=424.22 lat_us_p99=499.68 lat_us_max=731.47 peak_rss_kib=288980
+RUN rep=1 type=String size=1048576 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=1048576 wire_bytes=1048687 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=163.23 cpu_us_per_msg=249.53 peak_rss_kib=289164
+SUB codec=marshal_direct type=std_msgs/String n=1048576 received=300 shm=320 bad=0 cpu_us_per_msg=171.18 cb_us_p50=35.08 cb_us_p90=41.22 cb_us_p99=57.72 cb_us_max=97.78 lat_us_p50=361.75 lat_us_p90=420.70 lat_us_p99=639.99 lat_us_max=1591.66 peak_rss_kib=289140
+RUN rep=1 type=PoseStamped size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=geometry_msgs/PoseStamped n=1 wire_bytes=76 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=3.09 cpu_us_per_msg=78.94 peak_rss_kib=285760
+SUB codec=cdr type=geometry_msgs/PoseStamped n=1 received=300 shm=0 bad=0 cpu_us_per_msg=89.82 cb_us_p50=3.01 cb_us_p90=6.05 cb_us_p99=12.24 cb_us_max=16.63 lat_us_p50=164.90 lat_us_p90=206.64 lat_us_p99=298.30 lat_us_max=317.93 peak_rss_kib=23360
+RUN rep=1 type=PoseStamped size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=geometry_msgs/PoseStamped n=1 wire_bytes=579 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.12 cpu_us_per_msg=87.60 peak_rss_kib=288160
+SUB codec=marshal_copy type=geometry_msgs/PoseStamped n=1 received=300 shm=320 bad=0 cpu_us_per_msg=98.05 cb_us_p50=4.40 cb_us_p90=8.40 cb_us_p99=11.79 cb_us_max=12.51 lat_us_p50=173.48 lat_us_p90=220.73 lat_us_p99=351.22 lat_us_max=698.99 peak_rss_kib=289280
+RUN rep=1 type=PoseStamped size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=geometry_msgs/PoseStamped n=1 wire_bytes=579 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.44 cpu_us_per_msg=83.76 peak_rss_kib=288160
+SUB codec=marshal_inplace type=geometry_msgs/PoseStamped n=1 received=300 shm=320 bad=0 cpu_us_per_msg=96.20 cb_us_p50=3.20 cb_us_p90=5.81 cb_us_p99=8.80 cb_us_max=10.79 lat_us_p50=171.45 lat_us_p90=209.40 lat_us_p99=363.72 lat_us_max=2242.87 peak_rss_kib=289280
+RUN rep=1 type=PoseStamped size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=geometry_msgs/PoseStamped n=1 wire_bytes=579 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.31 cpu_us_per_msg=81.91 peak_rss_kib=288160
+SUB codec=marshal_direct type=geometry_msgs/PoseStamped n=1 received=300 shm=320 bad=0 cpu_us_per_msg=91.44 cb_us_p50=1.94 cb_us_p90=3.96 cb_us_p99=5.72 cb_us_max=22.25 lat_us_p50=169.86 lat_us_p90=215.35 lat_us_p99=363.77 lat_us_max=601.78 peak_rss_kib=289120
+RUN rep=1 type=Imu size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/Imu n=1 wire_bytes=324 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=4.86 cpu_us_per_msg=89.12 peak_rss_kib=285600
+SUB codec=cdr type=sensor_msgs/Imu n=1 received=300 shm=0 bad=0 cpu_us_per_msg=88.56 cb_us_p50=3.23 cb_us_p90=10.09 cb_us_p99=13.53 cb_us_max=15.89 lat_us_p50=161.72 lat_us_p90=223.27 lat_us_p99=271.37 lat_us_max=602.69 peak_rss_kib=23360
+RUN rep=1 type=Imu size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/Imu n=1 wire_bytes=910 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.44 cpu_us_per_msg=87.67 peak_rss_kib=288160
+SUB codec=marshal_copy type=sensor_msgs/Imu n=1 received=300 shm=320 bad=0 cpu_us_per_msg=99.34 cb_us_p50=4.78 cb_us_p90=10.03 cb_us_p99=11.32 cb_us_max=13.80 lat_us_p50=174.33 lat_us_p90=238.96 lat_us_p99=453.05 lat_us_max=1504.16 peak_rss_kib=289280
+RUN rep=1 type=Imu size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/Imu n=1 wire_bytes=910 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.62 cpu_us_per_msg=81.98 peak_rss_kib=288160
+SUB codec=marshal_inplace type=sensor_msgs/Imu n=1 received=300 shm=320 bad=0 cpu_us_per_msg=98.55 cb_us_p50=3.88 cb_us_p90=7.34 cb_us_p99=8.65 cb_us_max=8.94 lat_us_p50=171.98 lat_us_p90=213.05 lat_us_p99=248.68 lat_us_max=253.60 peak_rss_kib=289280
+RUN rep=1 type=Imu size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/Imu n=1 wire_bytes=910 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.57 cpu_us_per_msg=81.81 peak_rss_kib=288160
+SUB codec=marshal_direct type=sensor_msgs/Imu n=1 received=300 shm=320 bad=0 cpu_us_per_msg=92.99 cb_us_p50=1.98 cb_us_p90=4.15 cb_us_p99=6.29 cb_us_max=10.12 lat_us_p50=169.65 lat_us_p90=210.85 lat_us_p99=255.12 lat_us_max=328.39 peak_rss_kib=289280
+RUN rep=1 type=Odometry size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=nav_msgs/Odometry n=1 wire_bytes=724 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=7.11 cpu_us_per_msg=85.35 peak_rss_kib=287840
+SUB codec=cdr type=nav_msgs/Odometry n=1 received=300 shm=320 bad=0 cpu_us_per_msg=99.12 cb_us_p50=3.85 cb_us_p90=8.32 cb_us_p99=11.99 cb_us_max=12.54 lat_us_p50=173.65 lat_us_p90=228.27 lat_us_p99=267.86 lat_us_max=860.97 peak_rss_kib=288960
+RUN rep=1 type=Odometry size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=nav_msgs/Odometry n=1 wire_bytes=1946 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.90 cpu_us_per_msg=82.44 peak_rss_kib=288160
+SUB codec=marshal_copy type=nav_msgs/Odometry n=1 received=300 shm=320 bad=0 cpu_us_per_msg=98.37 cb_us_p50=6.41 cb_us_p90=10.63 cb_us_p99=13.82 cb_us_max=16.55 lat_us_p50=174.46 lat_us_p90=219.95 lat_us_p99=811.69 lat_us_max=1097.86 peak_rss_kib=289440
+RUN rep=1 type=Odometry size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=nav_msgs/Odometry n=1 wire_bytes=1946 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.16 cpu_us_per_msg=82.69 peak_rss_kib=288160
+SUB codec=marshal_inplace type=nav_msgs/Odometry n=1 received=300 shm=320 bad=0 cpu_us_per_msg=101.37 cb_us_p50=6.03 cb_us_p90=9.05 cb_us_p99=18.64 cb_us_max=34.11 lat_us_p50=175.63 lat_us_p90=217.47 lat_us_p99=304.40 lat_us_max=782.31 peak_rss_kib=289440
+RUN rep=1 type=Odometry size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=nav_msgs/Odometry n=1 wire_bytes=1946 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.49 cpu_us_per_msg=90.28 peak_rss_kib=288000
+SUB codec=marshal_direct type=nav_msgs/Odometry n=1 received=300 shm=320 bad=0 cpu_us_per_msg=93.21 cb_us_p50=2.63 cb_us_p90=5.99 cb_us_p99=7.17 cb_us_max=20.86 lat_us_p50=174.94 lat_us_p90=233.44 lat_us_p99=275.50 lat_us_max=326.16 peak_rss_kib=289280
+RUN rep=1 type=JointState size=6 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/JointState n=6 wire_bytes=292 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=2.42 cpu_us_per_msg=79.98 peak_rss_kib=285600
+SUB codec=cdr type=sensor_msgs/JointState n=6 received=300 shm=0 bad=0 cpu_us_per_msg=90.00 cb_us_p50=4.36 cb_us_p90=8.18 cb_us_p99=13.24 cb_us_max=14.25 lat_us_p50=161.35 lat_us_p90=194.55 lat_us_p99=306.46 lat_us_max=887.03 peak_rss_kib=23520
+RUN rep=1 type=JointState size=6 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/JointState n=6 wire_bytes=1075 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.43 cpu_us_per_msg=84.89 peak_rss_kib=288160
+SUB codec=marshal_copy type=sensor_msgs/JointState n=6 received=300 shm=320 bad=0 cpu_us_per_msg=96.36 cb_us_p50=5.63 cb_us_p90=10.29 cb_us_p99=14.52 cb_us_max=33.39 lat_us_p50=174.42 lat_us_p90=229.80 lat_us_p99=859.29 lat_us_max=2360.82 peak_rss_kib=289280
+RUN rep=1 type=JointState size=6 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/JointState n=6 wire_bytes=1075 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.49 cpu_us_per_msg=86.75 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/JointState n=6 received=300 shm=320 bad=0 cpu_us_per_msg=95.04 cb_us_p50=3.40 cb_us_p90=7.14 cb_us_p99=7.95 cb_us_max=10.52 lat_us_p50=172.10 lat_us_p90=227.78 lat_us_p99=264.19 lat_us_max=1509.67 peak_rss_kib=289280
+RUN rep=1 type=JointState size=6 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/JointState n=6 wire_bytes=1075 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.32 cpu_us_per_msg=80.03 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/JointState n=6 received=300 shm=320 bad=0 cpu_us_per_msg=92.18 cb_us_p50=2.01 cb_us_p90=3.72 cb_us_p99=6.28 cb_us_max=7.28 lat_us_p50=169.60 lat_us_p90=199.31 lat_us_p99=291.05 lat_us_max=306.93 peak_rss_kib=289280
+RUN rep=1 type=JointState size=30 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/JointState n=30 wire_bytes=1332 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=4.84 cpu_us_per_msg=80.02 peak_rss_kib=287680
+SUB codec=cdr type=sensor_msgs/JointState n=30 received=300 shm=320 bad=0 cpu_us_per_msg=96.34 cb_us_p50=5.75 cb_us_p90=8.62 cb_us_p99=14.07 cb_us_max=18.37 lat_us_p50=173.44 lat_us_p90=216.05 lat_us_p99=265.94 lat_us_max=318.38 peak_rss_kib=288800
+RUN rep=1 type=JointState size=30 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/JointState n=30 wire_bytes=2831 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.40 cpu_us_per_msg=82.37 peak_rss_kib=288160
+SUB codec=marshal_copy type=sensor_msgs/JointState n=30 received=300 shm=320 bad=0 cpu_us_per_msg=99.38 cb_us_p50=8.62 cb_us_p90=13.23 cb_us_p99=15.43 cb_us_max=17.18 lat_us_p50=178.27 lat_us_p90=230.45 lat_us_p99=550.28 lat_us_max=987.24 peak_rss_kib=289280
+RUN rep=1 type=JointState size=30 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/JointState n=30 wire_bytes=2831 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.38 cpu_us_per_msg=86.64 peak_rss_kib=288160
+SUB codec=marshal_inplace type=sensor_msgs/JointState n=30 received=300 shm=320 bad=0 cpu_us_per_msg=96.65 cb_us_p50=4.03 cb_us_p90=6.70 cb_us_p99=9.60 cb_us_max=11.23 lat_us_p50=174.90 lat_us_p90=225.21 lat_us_p99=264.52 lat_us_max=301.05 peak_rss_kib=289280
+RUN rep=1 type=JointState size=30 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/JointState n=30 wire_bytes=2831 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.19 cpu_us_per_msg=85.36 peak_rss_kib=288160
+SUB codec=marshal_direct type=sensor_msgs/JointState n=30 received=300 shm=320 bad=0 cpu_us_per_msg=94.34 cb_us_p50=2.43 cb_us_p90=3.86 cb_us_p99=5.50 cb_us_max=7.75 lat_us_p50=172.13 lat_us_p90=212.62 lat_us_p99=268.63 lat_us_max=294.86 peak_rss_kib=289280
+RUN rep=1 type=JointState size=100 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/JointState n=100 wire_bytes=4412 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=6.36 cpu_us_per_msg=84.26 peak_rss_kib=287680
+SUB codec=cdr type=sensor_msgs/JointState n=100 received=300 shm=320 bad=0 cpu_us_per_msg=91.85 cb_us_p50=10.51 cb_us_p90=15.07 cb_us_p99=33.95 cb_us_max=38.76 lat_us_p50=182.05 lat_us_p90=219.18 lat_us_p99=291.97 lat_us_max=885.22 peak_rss_kib=288800
+RUN rep=1 type=JointState size=100 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/JointState n=100 wire_bytes=7962 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=10.66 cpu_us_per_msg=86.26 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/JointState n=100 received=300 shm=320 bad=0 cpu_us_per_msg=109.01 cb_us_p50=14.73 cb_us_p90=19.24 cb_us_p99=26.41 cb_us_max=50.42 lat_us_p50=188.80 lat_us_p90=239.64 lat_us_p99=556.99 lat_us_max=1750.83 peak_rss_kib=289120
+RUN rep=1 type=JointState size=100 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/JointState n=100 wire_bytes=7962 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=12.79 cpu_us_per_msg=94.09 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/JointState n=100 received=300 shm=320 bad=0 cpu_us_per_msg=100.63 cb_us_p50=5.50 cb_us_p90=8.93 cb_us_p99=12.58 cb_us_max=24.89 lat_us_p50=180.14 lat_us_p90=227.35 lat_us_p99=289.60 lat_us_max=860.73 peak_rss_kib=289120
+RUN rep=1 type=JointState size=100 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/JointState n=100 wire_bytes=7962 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=12.97 cpu_us_per_msg=93.87 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/JointState n=100 received=300 shm=320 bad=0 cpu_us_per_msg=98.00 cb_us_p50=3.30 cb_us_p90=5.79 cb_us_p99=7.57 cb_us_max=8.67 lat_us_p50=178.51 lat_us_p90=239.31 lat_us_p99=308.74 lat_us_max=465.55 peak_rss_kib=289120
+RUN rep=1 type=JointState size=1000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/JointState n=1000 wire_bytes=44012 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=17.59 cpu_us_per_msg=94.94 peak_rss_kib=287840
+SUB codec=cdr type=sensor_msgs/JointState n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=158.26 cb_us_p50=68.02 cb_us_p90=74.84 cb_us_p99=84.55 cb_us_max=100.51 lat_us_p50=247.88 lat_us_p90=299.47 lat_us_p99=596.93 lat_us_max=1789.02 peak_rss_kib=288960
+RUN rep=1 type=JointState size=1000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/JointState n=1000 wire_bytes=71010 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=54.11 cpu_us_per_msg=134.92 peak_rss_kib=288320
+SUB codec=marshal_copy type=sensor_msgs/JointState n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=174.82 cb_us_p50=83.88 cb_us_p90=88.83 cb_us_p99=110.05 cb_us_max=122.65 lat_us_p50=299.27 lat_us_p90=343.95 lat_us_p99=778.70 lat_us_max=1826.06 peak_rss_kib=289440
+RUN rep=1 type=JointState size=1000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/JointState n=1000 wire_bytes=71010 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=52.89 cpu_us_per_msg=128.28 peak_rss_kib=288160
+SUB codec=marshal_inplace type=sensor_msgs/JointState n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=111.99 cb_us_p50=23.97 cb_us_p90=26.44 cb_us_p99=48.07 cb_us_max=65.86 lat_us_p50=237.99 lat_us_p90=280.97 lat_us_p99=614.85 lat_us_max=866.04 peak_rss_kib=289440
+RUN rep=1 type=JointState size=1000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/JointState n=1000 wire_bytes=71010 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=51.76 cpu_us_per_msg=130.09 peak_rss_kib=288160
+SUB codec=marshal_direct type=sensor_msgs/JointState n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=107.70 cb_us_p50=13.54 cb_us_p90=15.48 cb_us_p99=18.68 cb_us_max=62.39 lat_us_p50=228.69 lat_us_p90=284.77 lat_us_p99=463.09 lat_us_max=923.77 peak_rss_kib=289120
+RUN rep=1 type=TFMessage size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=tf2_msgs/TFMessage n=1 wire_bytes=100 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=4.65 cpu_us_per_msg=83.77 peak_rss_kib=285440
+SUB codec=cdr type=tf2_msgs/TFMessage n=1 received=300 shm=0 bad=0 cpu_us_per_msg=95.16 cb_us_p50=4.62 cb_us_p90=13.81 cb_us_p99=16.13 cb_us_max=18.78 lat_us_p50=167.21 lat_us_p90=232.56 lat_us_p99=278.33 lat_us_max=309.52 peak_rss_kib=23520
+RUN rep=1 type=TFMessage size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=tf2_msgs/TFMessage n=1 wire_bytes=838 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.07 cpu_us_per_msg=84.36 peak_rss_kib=288000
+SUB codec=marshal_copy type=tf2_msgs/TFMessage n=1 received=300 shm=320 bad=0 cpu_us_per_msg=100.59 cb_us_p50=5.56 cb_us_p90=8.97 cb_us_p99=12.99 cb_us_max=22.18 lat_us_p50=175.55 lat_us_p90=222.47 lat_us_p99=331.62 lat_us_max=504.23 peak_rss_kib=289120
+RUN rep=1 type=TFMessage size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=tf2_msgs/TFMessage n=1 wire_bytes=838 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.27 cpu_us_per_msg=75.40 peak_rss_kib=288000
+SUB codec=marshal_inplace type=tf2_msgs/TFMessage n=1 received=300 shm=320 bad=0 cpu_us_per_msg=97.17 cb_us_p50=3.74 cb_us_p90=5.50 cb_us_p99=8.41 cb_us_max=27.01 lat_us_p50=171.96 lat_us_p90=196.78 lat_us_p99=294.64 lat_us_max=484.70 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=tf2_msgs/TFMessage n=1 wire_bytes=838 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.66 cpu_us_per_msg=79.65 peak_rss_kib=288160
+SUB codec=marshal_direct type=tf2_msgs/TFMessage n=1 received=300 shm=320 bad=0 cpu_us_per_msg=93.74 cb_us_p50=2.14 cb_us_p90=3.77 cb_us_p99=5.65 cb_us_max=6.48 lat_us_p50=171.19 lat_us_p90=212.12 lat_us_p99=391.28 lat_us_max=1245.50 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=10 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=tf2_msgs/TFMessage n=10 wire_bytes=964 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=7.94 cpu_us_per_msg=87.24 peak_rss_kib=287680
+SUB codec=cdr type=tf2_msgs/TFMessage n=10 received=300 shm=320 bad=0 cpu_us_per_msg=102.33 cb_us_p50=7.02 cb_us_p90=15.06 cb_us_p99=18.23 cb_us_max=23.78 lat_us_p50=175.91 lat_us_p90=243.91 lat_us_p99=284.17 lat_us_max=364.59 peak_rss_kib=288960
+RUN rep=1 type=TFMessage size=10 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=tf2_msgs/TFMessage n=10 wire_bytes=2980 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=9.12 cpu_us_per_msg=85.38 peak_rss_kib=288160
+SUB codec=marshal_copy type=tf2_msgs/TFMessage n=10 received=300 shm=320 bad=0 cpu_us_per_msg=100.83 cb_us_p50=8.99 cb_us_p90=12.75 cb_us_p99=18.38 cb_us_max=21.42 lat_us_p50=179.67 lat_us_p90=216.95 lat_us_p99=317.00 lat_us_max=786.43 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=10 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=tf2_msgs/TFMessage n=10 wire_bytes=2980 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=10.05 cpu_us_per_msg=91.36 peak_rss_kib=288000
+SUB codec=marshal_inplace type=tf2_msgs/TFMessage n=10 received=300 shm=320 bad=0 cpu_us_per_msg=103.45 cb_us_p50=9.31 cb_us_p90=12.58 cb_us_p99=14.03 cb_us_max=16.61 lat_us_p50=181.06 lat_us_p90=230.42 lat_us_p99=278.33 lat_us_max=3365.91 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=10 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=tf2_msgs/TFMessage n=10 wire_bytes=2980 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=10.63 cpu_us_per_msg=91.34 peak_rss_kib=288160
+SUB codec=marshal_direct type=tf2_msgs/TFMessage n=10 received=300 shm=320 bad=0 cpu_us_per_msg=97.96 cb_us_p50=3.28 cb_us_p90=5.95 cb_us_p99=10.07 cb_us_max=14.60 lat_us_p50=174.88 lat_us_p90=218.47 lat_us_p99=309.80 lat_us_max=685.31 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=100 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=tf2_msgs/TFMessage n=100 wire_bytes=9604 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=10.80 cpu_us_per_msg=85.52 peak_rss_kib=287680
+SUB codec=cdr type=tf2_msgs/TFMessage n=100 received=300 shm=320 bad=0 cpu_us_per_msg=117.82 cb_us_p50=23.96 cb_us_p90=28.82 cb_us_p99=34.87 cb_us_max=38.44 lat_us_p50=198.25 lat_us_p90=239.28 lat_us_p99=350.50 lat_us_max=754.87 peak_rss_kib=288960
+RUN rep=1 type=TFMessage size=100 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=tf2_msgs/TFMessage n=100 wire_bytes=23320 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=26.51 cpu_us_per_msg=101.87 peak_rss_kib=288160
+SUB codec=marshal_copy type=tf2_msgs/TFMessage n=100 received=300 shm=320 bad=0 cpu_us_per_msg=130.96 cb_us_p50=36.27 cb_us_p90=42.59 cb_us_p99=53.67 cb_us_max=63.76 lat_us_p50=226.53 lat_us_p90=266.35 lat_us_p99=313.91 lat_us_max=562.17 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=100 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=tf2_msgs/TFMessage n=100 wire_bytes=23320 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=29.92 cpu_us_per_msg=110.47 peak_rss_kib=288160
+SUB codec=marshal_inplace type=tf2_msgs/TFMessage n=100 received=300 shm=320 bad=0 cpu_us_per_msg=137.90 cb_us_p50=44.00 cb_us_p90=47.91 cb_us_p99=51.74 cb_us_max=60.97 lat_us_p50=234.62 lat_us_p90=299.17 lat_us_p99=574.04 lat_us_max=760.14 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=100 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=tf2_msgs/TFMessage n=100 wire_bytes=23320 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=28.61 cpu_us_per_msg=106.44 peak_rss_kib=288160
+SUB codec=marshal_direct type=tf2_msgs/TFMessage n=100 received=300 shm=320 bad=0 cpu_us_per_msg=95.97 cb_us_p50=12.09 cb_us_p90=14.36 cb_us_p99=21.04 cb_us_max=43.04 lat_us_p50=202.56 lat_us_p90=237.59 lat_us_p99=353.64 lat_us_max=497.50 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=1000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=tf2_msgs/TFMessage n=1000 wire_bytes=96004 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=65.64 cpu_us_per_msg=145.85 peak_rss_kib=287840
+SUB codec=cdr type=tf2_msgs/TFMessage n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=295.18 cb_us_p50=198.99 cb_us_p90=213.77 cb_us_p99=236.01 cb_us_max=244.79 lat_us_p50=424.56 lat_us_p90=490.10 lat_us_p99=559.83 lat_us_max=1119.73 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=1000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=tf2_msgs/TFMessage n=1000 wire_bytes=227620 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=201.07 cpu_us_per_msg=276.73 peak_rss_kib=288640
+SUB codec=marshal_copy type=tf2_msgs/TFMessage n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=372.15 cb_us_p50=281.94 cb_us_p90=296.20 cb_us_p99=320.38 cb_us_max=434.31 lat_us_p50=640.84 lat_us_p90=682.77 lat_us_p99=805.42 lat_us_max=1009.48 peak_rss_kib=289440
+RUN rep=1 type=TFMessage size=1000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=tf2_msgs/TFMessage n=1000 wire_bytes=227620 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=207.71 cpu_us_per_msg=289.16 peak_rss_kib=288640
+SUB codec=marshal_inplace type=tf2_msgs/TFMessage n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=471.48 cb_us_p50=385.78 cb_us_p90=397.64 cb_us_p99=423.32 cb_us_max=446.68 lat_us_p50=754.48 lat_us_p90=810.50 lat_us_p99=947.96 lat_us_max=1303.45 peak_rss_kib=289280
+RUN rep=1 type=TFMessage size=1000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=tf2_msgs/TFMessage n=1000 wire_bytes=227620 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=206.05 cpu_us_per_msg=282.98 peak_rss_kib=288640
+SUB codec=marshal_direct type=tf2_msgs/TFMessage n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=188.18 cb_us_p50=97.11 cb_us_p90=101.66 cb_us_p99=126.78 cb_us_max=133.34 lat_us_p50=461.69 lat_us_p90=510.46 lat_us_p99=570.93 lat_us_max=1169.20 peak_rss_kib=289280
+RUN rep=1 type=MarkerArray size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=visualization_msgs/MarkerArray n=1 wire_bytes=653 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=8.71 cpu_us_per_msg=88.69 peak_rss_kib=287680
+SUB codec=cdr type=visualization_msgs/MarkerArray n=1 received=300 shm=320 bad=0 cpu_us_per_msg=104.63 cb_us_p50=8.80 cb_us_p90=17.85 cb_us_p99=31.43 cb_us_max=44.37 lat_us_p50=179.34 lat_us_p90=247.84 lat_us_p99=458.46 lat_us_max=1508.05 peak_rss_kib=288800
+RUN rep=1 type=MarkerArray size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=visualization_msgs/MarkerArray n=1 wire_bytes=2707 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.41 cpu_us_per_msg=83.68 peak_rss_kib=288000
+SUB codec=marshal_copy type=visualization_msgs/MarkerArray n=1 received=300 shm=320 bad=0 cpu_us_per_msg=106.00 cb_us_p50=11.47 cb_us_p90=17.64 cb_us_p99=21.50 cb_us_max=23.03 lat_us_p50=182.98 lat_us_p90=244.84 lat_us_p99=344.25 lat_us_max=650.76 peak_rss_kib=289280
+RUN rep=1 type=MarkerArray size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=1 wire_bytes=2707 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.75 cpu_us_per_msg=83.51 peak_rss_kib=288160
+SUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=1 received=300 shm=320 bad=0 cpu_us_per_msg=104.30 cb_us_p50=11.67 cb_us_p90=16.44 cb_us_p99=20.16 cb_us_max=21.63 lat_us_p50=182.26 lat_us_p90=240.50 lat_us_p99=410.50 lat_us_max=903.67 peak_rss_kib=289120
+RUN rep=1 type=MarkerArray size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=visualization_msgs/MarkerArray n=1 wire_bytes=2707 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.49 cpu_us_per_msg=79.75 peak_rss_kib=288160
+SUB codec=marshal_direct type=visualization_msgs/MarkerArray n=1 received=300 shm=320 bad=0 cpu_us_per_msg=93.38 cb_us_p50=3.74 cb_us_p90=5.66 cb_us_p99=7.98 cb_us_max=10.67 lat_us_p50=174.06 lat_us_p90=218.88 lat_us_p99=424.72 lat_us_max=750.17 peak_rss_kib=288960
+RUN rep=1 type=MarkerArray size=10 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=visualization_msgs/MarkerArray n=10 wire_bytes=6485 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=13.91 cpu_us_per_msg=92.18 peak_rss_kib=287680
+SUB codec=cdr type=visualization_msgs/MarkerArray n=10 received=300 shm=320 bad=0 cpu_us_per_msg=116.44 cb_us_p50=22.35 cb_us_p90=29.86 cb_us_p99=42.16 cb_us_max=49.00 lat_us_p50=197.54 lat_us_p90=247.65 lat_us_p99=854.41 lat_us_max=1073.45 peak_rss_kib=288960
+RUN rep=1 type=MarkerArray size=10 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=visualization_msgs/MarkerArray n=10 wire_bytes=13073 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=22.04 cpu_us_per_msg=102.82 peak_rss_kib=288160
+SUB codec=marshal_copy type=visualization_msgs/MarkerArray n=10 received=300 shm=320 bad=0 cpu_us_per_msg=123.09 cb_us_p50=32.33 cb_us_p90=41.00 cb_us_p99=55.84 cb_us_max=63.70 lat_us_p50=217.75 lat_us_p90=274.32 lat_us_p99=826.14 lat_us_max=3186.00 peak_rss_kib=289280
+RUN rep=1 type=MarkerArray size=10 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=10 wire_bytes=13073 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=22.40 cpu_us_per_msg=101.49 peak_rss_kib=288160
+SUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=10 received=300 shm=320 bad=0 cpu_us_per_msg=152.66 cb_us_p50=58.50 cb_us_p90=65.53 cb_us_p99=73.17 cb_us_max=90.69 lat_us_p50=241.61 lat_us_p90=295.39 lat_us_p99=452.25 lat_us_max=835.62 peak_rss_kib=289280
+RUN rep=1 type=MarkerArray size=10 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=visualization_msgs/MarkerArray n=10 wire_bytes=13073 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=21.76 cpu_us_per_msg=100.01 peak_rss_kib=288160
+SUB codec=marshal_direct type=visualization_msgs/MarkerArray n=10 received=300 shm=320 bad=0 cpu_us_per_msg=102.66 cb_us_p50=10.23 cb_us_p90=12.35 cb_us_p99=16.93 cb_us_max=19.08 lat_us_p50=191.65 lat_us_p90=229.94 lat_us_p99=752.52 lat_us_max=1555.23 peak_rss_kib=289120
+RUN rep=1 type=MarkerArray size=100 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=visualization_msgs/MarkerArray n=100 wire_bytes=64805 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=53.87 cpu_us_per_msg=132.17 peak_rss_kib=287840
+SUB codec=cdr type=visualization_msgs/MarkerArray n=100 received=300 shm=320 bad=0 cpu_us_per_msg=238.31 cb_us_p50=145.80 cb_us_p90=159.61 cb_us_p99=176.72 cb_us_max=208.94 lat_us_p50=361.00 lat_us_p90=415.20 lat_us_p99=527.71 lat_us_max=880.80 peak_rss_kib=289120
+RUN rep=1 type=MarkerArray size=100 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=visualization_msgs/MarkerArray n=100 wire_bytes=115493 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=126.60 cpu_us_per_msg=202.61 peak_rss_kib=288320
+SUB codec=marshal_copy type=visualization_msgs/MarkerArray n=100 received=300 shm=320 bad=0 cpu_us_per_msg=286.05 cb_us_p50=194.18 cb_us_p90=207.51 cb_us_p99=262.91 cb_us_max=288.70 lat_us_p50=480.75 lat_us_p90=530.86 lat_us_p99=616.34 lat_us_max=2262.33 peak_rss_kib=289280
+RUN rep=1 type=MarkerArray size=100 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=100 wire_bytes=115493 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=132.16 cpu_us_per_msg=213.19 peak_rss_kib=288320
+SUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=100 received=300 shm=320 bad=0 cpu_us_per_msg=554.88 cb_us_p50=463.00 cb_us_p90=472.98 cb_us_p99=522.84 cb_us_max=563.99 lat_us_p50=758.30 lat_us_p90=825.62 lat_us_p99=944.56 lat_us_max=1613.43 peak_rss_kib=289440
+RUN rep=1 type=MarkerArray size=100 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=visualization_msgs/MarkerArray n=100 wire_bytes=115493 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=125.33 cpu_us_per_msg=202.09 peak_rss_kib=288320
+SUB codec=marshal_direct type=visualization_msgs/MarkerArray n=100 received=300 shm=320 bad=0 cpu_us_per_msg=161.22 cb_us_p50=70.83 cb_us_p90=74.38 cb_us_p99=91.78 cb_us_max=98.61 lat_us_p50=358.23 lat_us_p90=419.58 lat_us_p99=776.85 lat_us_max=2839.11 peak_rss_kib=289280
+RUN rep=1 type=MarkerArray size=1000 codec=cdr rate=71.4 count=300
+PUB codec=cdr type=visualization_msgs/MarkerArray n=1000 wire_bytes=648005 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=484.05 cpu_us_per_msg=585.97 peak_rss_kib=288800
+SUB codec=cdr type=visualization_msgs/MarkerArray n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=1593.58 cb_us_p50=1422.63 cb_us_p90=1455.91 cb_us_p99=1553.88 cb_us_max=1595.85 lat_us_p50=2065.86 lat_us_p90=2163.75 lat_us_p99=2235.73 lat_us_max=2293.41 peak_rss_kib=290440
+RUN rep=1 type=MarkerArray size=1000 codec=marshal_copy rate=71.4 count=300
+PUB codec=marshal_copy type=visualization_msgs/MarkerArray n=1000 wire_bytes=1140593 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=1201.54 cpu_us_per_msg=1294.94 peak_rss_kib=291680
+SUB codec=marshal_copy type=visualization_msgs/MarkerArray n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=1975.68 cb_us_p50=1837.75 cb_us_p90=1886.74 cb_us_p99=2025.43 cb_us_max=2236.58 lat_us_p50=3204.44 lat_us_p90=35659.86 lat_us_p99=49945.19 lat_us_max=51186.93 peak_rss_kib=291224
+RUN rep=1 type=MarkerArray size=1000 codec=marshal_inplace rate=71.4 count=300
+PUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=1000 wire_bytes=1140593 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=1203.98 cpu_us_per_msg=1291.47 peak_rss_kib=291680
+SUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=4607.97 cb_us_p50=4513.81 cb_us_p90=4569.02 cb_us_p99=4704.96 cb_us_max=4912.35 lat_us_p50=5889.14 lat_us_p90=145581.15 lat_us_p99=210984.79 lat_us_max=216798.31 peak_rss_kib=289532
+RUN rep=1 type=MarkerArray size=1000 codec=marshal_direct rate=71.4 count=300
+PUB codec=marshal_direct type=visualization_msgs/MarkerArray n=1000 wire_bytes=1140593 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=1199.27 cpu_us_per_msg=1292.51 peak_rss_kib=291680
+SUB codec=marshal_direct type=visualization_msgs/MarkerArray n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=839.05 cb_us_p50=676.34 cb_us_p90=717.21 cb_us_p99=767.65 cb_us_max=932.29 lat_us_p50=2032.98 lat_us_p90=2157.35 lat_us_p99=3110.65 lat_us_max=4108.83 peak_rss_kib=289532
+RUN rep=1 type=LaserScan size=360 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/LaserScan n=360 wire_bytes=2940 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=6.18 cpu_us_per_msg=86.43 peak_rss_kib=287680
+SUB codec=cdr type=sensor_msgs/LaserScan n=360 received=300 shm=320 bad=0 cpu_us_per_msg=97.21 cb_us_p50=3.39 cb_us_p90=6.31 cb_us_p99=10.77 cb_us_max=15.80 lat_us_p50=171.92 lat_us_p90=212.66 lat_us_p99=286.32 lat_us_max=338.99 peak_rss_kib=288800
+RUN rep=1 type=LaserScan size=360 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/LaserScan n=360 wire_bytes=3698 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.75 cpu_us_per_msg=87.59 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/LaserScan n=360 received=300 shm=320 bad=0 cpu_us_per_msg=97.29 cb_us_p50=5.12 cb_us_p90=8.82 cb_us_p99=12.40 cb_us_max=14.53 lat_us_p50=176.37 lat_us_p90=217.89 lat_us_p99=304.28 lat_us_max=1343.74 peak_rss_kib=289280
+RUN rep=1 type=LaserScan size=360 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/LaserScan n=360 wire_bytes=3698 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.49 cpu_us_per_msg=83.20 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/LaserScan n=360 received=300 shm=320 bad=0 cpu_us_per_msg=93.41 cb_us_p50=3.54 cb_us_p90=6.34 cb_us_p99=10.26 cb_us_max=28.31 lat_us_p50=172.86 lat_us_p90=217.30 lat_us_p99=373.12 lat_us_max=2958.60 peak_rss_kib=289280
+RUN rep=1 type=LaserScan size=360 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/LaserScan n=360 wire_bytes=3698 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.09 cpu_us_per_msg=82.20 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/LaserScan n=360 received=300 shm=320 bad=0 cpu_us_per_msg=94.53 cb_us_p50=1.85 cb_us_p90=3.37 cb_us_p99=6.96 cb_us_max=10.18 lat_us_p50=169.68 lat_us_p90=208.05 lat_us_p99=296.44 lat_us_max=1287.69 peak_rss_kib=289280
+RUN rep=1 type=LaserScan size=1440 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/LaserScan n=1440 wire_bytes=11580 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=8.19 cpu_us_per_msg=92.07 peak_rss_kib=287680
+SUB codec=cdr type=sensor_msgs/LaserScan n=1440 received=300 shm=320 bad=0 cpu_us_per_msg=102.55 cb_us_p50=3.80 cb_us_p90=10.69 cb_us_p99=15.63 cb_us_max=24.96 lat_us_p50=174.72 lat_us_p90=245.27 lat_us_p99=344.71 lat_us_max=1238.19 peak_rss_kib=288800
+RUN rep=1 type=LaserScan size=1440 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/LaserScan n=1440 wire_bytes=12370 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=9.07 cpu_us_per_msg=89.24 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/LaserScan n=1440 received=300 shm=320 bad=0 cpu_us_per_msg=92.51 cb_us_p50=5.55 cb_us_p90=10.29 cb_us_p99=29.16 cb_us_max=35.20 lat_us_p50=180.55 lat_us_p90=236.74 lat_us_p99=313.41 lat_us_max=1538.30 peak_rss_kib=289120
+RUN rep=1 type=LaserScan size=1440 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/LaserScan n=1440 wire_bytes=12370 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.99 cpu_us_per_msg=87.13 peak_rss_kib=288160
+SUB codec=marshal_inplace type=sensor_msgs/LaserScan n=1440 received=300 shm=320 bad=0 cpu_us_per_msg=97.55 cb_us_p50=3.87 cb_us_p90=6.85 cb_us_p99=9.73 cb_us_max=17.05 lat_us_p50=173.94 lat_us_p90=215.87 lat_us_p99=302.05 lat_us_max=886.96 peak_rss_kib=289280
+RUN rep=1 type=LaserScan size=1440 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/LaserScan n=1440 wire_bytes=12370 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.52 cpu_us_per_msg=83.50 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/LaserScan n=1440 received=300 shm=320 bad=0 cpu_us_per_msg=93.92 cb_us_p50=2.28 cb_us_p90=4.56 cb_us_p99=5.87 cb_us_max=7.17 lat_us_p50=173.44 lat_us_p90=227.45 lat_us_p99=298.38 lat_us_max=597.29 peak_rss_kib=289120
+RUN rep=1 type=LaserScan size=10000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/LaserScan n=10000 wire_bytes=80060 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=16.58 cpu_us_per_msg=99.29 peak_rss_kib=287840
+SUB codec=cdr type=sensor_msgs/LaserScan n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=93.62 cb_us_p50=6.79 cb_us_p90=13.92 cb_us_p99=23.50 cb_us_max=32.70 lat_us_p50=188.67 lat_us_p90=243.79 lat_us_p99=284.83 lat_us_max=329.56 peak_rss_kib=289120
+RUN rep=1 type=LaserScan size=10000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/LaserScan n=10000 wire_bytes=80850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=16.08 cpu_us_per_msg=93.66 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/LaserScan n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=106.46 cb_us_p50=9.30 cb_us_p90=16.05 cb_us_p99=19.08 cb_us_max=23.93 lat_us_p50=188.56 lat_us_p90=252.26 lat_us_p99=279.83 lat_us_max=360.17 peak_rss_kib=289280
+RUN rep=1 type=LaserScan size=10000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/LaserScan n=10000 wire_bytes=80850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=15.12 cpu_us_per_msg=92.67 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/LaserScan n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=93.01 cb_us_p50=6.17 cb_us_p90=8.14 cb_us_p99=11.17 cb_us_max=12.04 lat_us_p50=183.15 lat_us_p90=228.71 lat_us_p99=490.53 lat_us_max=824.17 peak_rss_kib=289280
+RUN rep=1 type=LaserScan size=10000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/LaserScan n=10000 wire_bytes=80850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=16.96 cpu_us_per_msg=93.82 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/LaserScan n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=94.80 cb_us_p50=4.65 cb_us_p90=5.94 cb_us_p99=8.54 cb_us_max=11.89 lat_us_p50=182.47 lat_us_p90=226.44 lat_us_p99=557.59 lat_us_max=1107.27 peak_rss_kib=289120
+RUN rep=1 type=LaserScan size=100000 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=sensor_msgs/LaserScan n=100000 wire_bytes=800060 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=102.67 cpu_us_per_msg=194.60 peak_rss_kib=288480
+SUB codec=cdr type=sensor_msgs/LaserScan n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=185.01 cb_us_p50=49.37 cb_us_p90=60.23 cb_us_p99=72.85 cb_us_max=83.52 lat_us_p50=312.04 lat_us_p90=363.21 lat_us_p99=456.34 lat_us_max=545.16 peak_rss_kib=289608
+RUN rep=1 type=LaserScan size=100000 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/LaserScan n=100000 wire_bytes=800850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=103.45 cpu_us_per_msg=195.30 peak_rss_kib=288832
+SUB codec=marshal_copy type=sensor_msgs/LaserScan n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=340.90 cb_us_p50=211.21 cb_us_p90=239.77 cb_us_p99=279.50 cb_us_max=296.75 lat_us_p50=475.15 lat_us_p90=543.95 lat_us_p99=662.03 lat_us_max=921.86 peak_rss_kib=290100
+RUN rep=1 type=LaserScan size=100000 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/LaserScan n=100000 wire_bytes=800850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=103.10 cpu_us_per_msg=194.55 peak_rss_kib=288992
+SUB codec=marshal_inplace type=sensor_msgs/LaserScan n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=166.49 cb_us_p50=30.52 cb_us_p90=39.12 cb_us_p99=53.49 cb_us_max=63.87 lat_us_p50=293.56 lat_us_p90=346.56 lat_us_p99=394.90 lat_us_max=1289.40 peak_rss_kib=289216
+RUN rep=1 type=LaserScan size=100000 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/LaserScan n=100000 wire_bytes=800850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=103.84 cpu_us_per_msg=194.43 peak_rss_kib=288832
+SUB codec=marshal_direct type=sensor_msgs/LaserScan n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=169.38 cb_us_p50=31.84 cb_us_p90=39.63 cb_us_p99=55.21 cb_us_max=61.00 lat_us_p50=295.32 lat_us_p90=347.99 lat_us_p99=397.03 lat_us_max=643.99 peak_rss_kib=289052
+RUN rep=1 type=OccupancyGrid size=10000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=nav_msgs/OccupancyGrid n=10000 wire_bytes=10104 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=7.42 cpu_us_per_msg=87.77 peak_rss_kib=287840
+SUB codec=cdr type=nav_msgs/OccupancyGrid n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=101.33 cb_us_p50=4.22 cb_us_p90=10.88 cb_us_p99=12.75 cb_us_max=17.34 lat_us_p50=175.13 lat_us_p90=237.28 lat_us_p99=312.01 lat_us_max=762.38 peak_rss_kib=288800
+RUN rep=1 type=OccupancyGrid size=10000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=10000 wire_bytes=10903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.31 cpu_us_per_msg=86.16 peak_rss_kib=288160
+SUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=97.53 cb_us_p50=6.27 cb_us_p90=11.67 cb_us_p99=18.76 cb_us_max=32.03 lat_us_p50=177.39 lat_us_p90=236.72 lat_us_p99=303.76 lat_us_max=326.51 peak_rss_kib=289280
+RUN rep=1 type=OccupancyGrid size=10000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=10000 wire_bytes=10903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.07 cpu_us_per_msg=86.04 peak_rss_kib=288160
+SUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=94.79 cb_us_p50=4.67 cb_us_p90=8.72 cb_us_p99=16.28 cb_us_max=30.83 lat_us_p50=175.13 lat_us_p90=232.00 lat_us_p99=305.09 lat_us_max=2006.09 peak_rss_kib=289280
+RUN rep=1 type=OccupancyGrid size=10000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=10000 wire_bytes=10903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.95 cpu_us_per_msg=88.11 peak_rss_kib=288160
+SUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=97.84 cb_us_p50=2.56 cb_us_p90=5.71 cb_us_p99=6.57 cb_us_max=7.16 lat_us_p50=173.44 lat_us_p90=233.98 lat_us_p99=292.26 lat_us_max=886.40 peak_rss_kib=289120
+RUN rep=1 type=OccupancyGrid size=250000 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=nav_msgs/OccupancyGrid n=250000 wire_bytes=250104 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=38.12 cpu_us_per_msg=134.26 peak_rss_kib=288000
+SUB codec=cdr type=nav_msgs/OccupancyGrid n=250000 received=300 shm=320 bad=0 cpu_us_per_msg=158.87 cb_us_p50=15.66 cb_us_p90=26.54 cb_us_p99=35.28 cb_us_max=54.39 lat_us_p50=214.05 lat_us_p90=288.62 lat_us_p99=383.56 lat_us_max=873.64 peak_rss_kib=289120
+RUN rep=1 type=OccupancyGrid size=250000 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=250000 wire_bytes=250903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=38.25 cpu_us_per_msg=129.05 peak_rss_kib=288480
+SUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=250000 received=300 shm=320 bad=0 cpu_us_per_msg=162.96 cb_us_p50=21.35 cb_us_p90=31.66 cb_us_p99=42.15 cb_us_max=48.02 lat_us_p50=220.86 lat_us_p90=287.49 lat_us_p99=492.19 lat_us_max=902.79 peak_rss_kib=289544
+RUN rep=1 type=OccupancyGrid size=250000 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=250000 wire_bytes=250903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=35.30 cpu_us_per_msg=126.44 peak_rss_kib=288480
+SUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=250000 received=300 shm=320 bad=0 cpu_us_per_msg=151.30 cb_us_p50=12.91 cb_us_p90=15.21 cb_us_p99=21.29 cb_us_max=33.74 lat_us_p50=209.78 lat_us_p90=267.71 lat_us_p99=347.82 lat_us_max=759.55 peak_rss_kib=289224
+RUN rep=1 type=OccupancyGrid size=250000 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=250000 wire_bytes=250903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=35.77 cpu_us_per_msg=123.62 peak_rss_kib=288320
+SUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=250000 received=300 shm=320 bad=0 cpu_us_per_msg=146.44 cb_us_p50=11.02 cb_us_p90=14.38 cb_us_p99=20.64 cb_us_max=36.39 lat_us_p50=207.34 lat_us_p90=264.81 lat_us_p99=681.32 lat_us_max=2855.69 peak_rss_kib=289064
+RUN rep=1 type=OccupancyGrid size=4000000 codec=cdr rate=30.0 count=150
+PUB codec=cdr type=nav_msgs/OccupancyGrid n=4000000 wire_bytes=4000104 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=0 encode_us=230.69 cpu_us_per_msg=390.54 peak_rss_kib=291680
+SUB codec=cdr type=nav_msgs/OccupancyGrid n=4000000 received=150 shm=170 bad=0 cpu_us_per_msg=734.37 cb_us_p50=390.05 cb_us_p90=421.92 cb_us_p99=647.33 cb_us_max=684.48 lat_us_p50=791.41 lat_us_p90=972.76 lat_us_p99=1126.25 lat_us_max=1455.00 peak_rss_kib=292804
+RUN rep=1 type=OccupancyGrid size=4000000 codec=marshal_copy rate=30.0 count=150
+PUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=4000000 wire_bytes=4000951 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=223.91 cpu_us_per_msg=385.31 peak_rss_kib=295840
+SUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=4000000 received=150 shm=170 bad=0 cpu_us_per_msg=908.74 cb_us_p50=564.88 cb_us_p90=629.12 cb_us_p99=945.76 cb_us_max=1017.45 lat_us_p50=964.98 lat_us_p90=1140.26 lat_us_p99=1541.25 lat_us_max=1555.62 peak_rss_kib=293224
+RUN rep=1 type=OccupancyGrid size=4000000 codec=marshal_inplace rate=30.0 count=150
+PUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=4000000 wire_bytes=4000951 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=224.73 cpu_us_per_msg=382.79 peak_rss_kib=295840
+SUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=4000000 received=150 shm=170 bad=0 cpu_us_per_msg=537.84 cb_us_p50=193.57 cb_us_p90=216.80 cb_us_p99=316.18 cb_us_max=343.78 lat_us_p50=586.09 lat_us_p90=748.90 lat_us_p99=910.32 lat_us_max=1048.78 peak_rss_kib=289224
+RUN rep=1 type=OccupancyGrid size=4000000 codec=marshal_direct rate=30.0 count=150
+PUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=4000000 wire_bytes=4000951 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=228.73 cpu_us_per_msg=387.55 peak_rss_kib=295840
+SUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=4000000 received=150 shm=170 bad=0 cpu_us_per_msg=539.23 cb_us_p50=192.06 cb_us_p90=225.10 cb_us_p99=333.88 cb_us_max=345.42 lat_us_p50=580.60 lat_us_p90=763.29 lat_us_p99=982.76 lat_us_max=1189.70 peak_rss_kib=289224
+RUN rep=1 type=PointCloud2 size=1000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/PointCloud2 n=1000 wire_bytes=16141 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=7.52 cpu_us_per_msg=84.41 peak_rss_kib=287680
+SUB codec=cdr type=sensor_msgs/PointCloud2 n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=99.33 cb_us_p50=5.24 cb_us_p90=10.26 cb_us_p99=15.26 cb_us_max=29.12 lat_us_p50=175.60 lat_us_p90=227.67 lat_us_p99=575.43 lat_us_max=1717.90 peak_rss_kib=288800
+RUN rep=1 type=PointCloud2 size=1000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=1000 wire_bytes=16927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=9.84 cpu_us_per_msg=87.25 peak_rss_kib=288160
+SUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=98.59 cb_us_p50=7.15 cb_us_p90=9.04 cb_us_p99=18.13 cb_us_max=32.48 lat_us_p50=178.38 lat_us_p90=215.64 lat_us_p99=468.82 lat_us_max=797.85 peak_rss_kib=289280
+RUN rep=1 type=PointCloud2 size=1000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=1000 wire_bytes=16927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.13 cpu_us_per_msg=85.27 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=95.29 cb_us_p50=5.05 cb_us_p90=7.17 cb_us_p99=9.35 cb_us_max=10.03 lat_us_p50=176.92 lat_us_p90=219.04 lat_us_p99=577.37 lat_us_max=708.10 peak_rss_kib=289280
+RUN rep=1 type=PointCloud2 size=1000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=1000 wire_bytes=16927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.57 cpu_us_per_msg=86.85 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=89.96 cb_us_p50=2.67 cb_us_p90=4.60 cb_us_p99=7.49 cb_us_max=8.82 lat_us_p50=172.98 lat_us_p90=223.48 lat_us_p99=303.18 lat_us_max=572.48 peak_rss_kib=289280
+RUN rep=1 type=PointCloud2 size=10000 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=sensor_msgs/PointCloud2 n=10000 wire_bytes=160141 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=26.96 cpu_us_per_msg=119.37 peak_rss_kib=287840
+SUB codec=cdr type=sensor_msgs/PointCloud2 n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=154.13 cb_us_p50=12.06 cb_us_p90=22.05 cb_us_p99=23.91 cb_us_max=33.04 lat_us_p50=199.49 lat_us_p90=264.87 lat_us_p99=466.65 lat_us_max=1389.80 peak_rss_kib=288960
+RUN rep=1 type=PointCloud2 size=10000 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=10000 wire_bytes=160927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=27.55 cpu_us_per_msg=124.14 peak_rss_kib=288480
+SUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=155.50 cb_us_p50=16.00 cb_us_p90=24.95 cb_us_p99=26.66 cb_us_max=55.97 lat_us_p50=205.24 lat_us_p90=275.04 lat_us_p99=545.05 lat_us_max=1454.29 peak_rss_kib=289760
+RUN rep=1 type=PointCloud2 size=10000 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=10000 wire_bytes=160927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=27.77 cpu_us_per_msg=119.84 peak_rss_kib=288480
+SUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=142.06 cb_us_p50=10.63 cb_us_p90=12.70 cb_us_p99=19.77 cb_us_max=40.80 lat_us_p50=197.71 lat_us_p90=251.67 lat_us_p99=292.48 lat_us_max=324.05 peak_rss_kib=289280
+RUN rep=1 type=PointCloud2 size=10000 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=10000 wire_bytes=160927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=27.94 cpu_us_per_msg=121.20 peak_rss_kib=288320
+SUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=142.77 cb_us_p50=7.80 cb_us_p90=9.24 cb_us_p99=14.01 cb_us_max=33.76 lat_us_p50=197.04 lat_us_p90=258.79 lat_us_p99=330.30 lat_us_max=900.19 peak_rss_kib=289120
+RUN rep=1 type=PointCloud2 size=100000 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=sensor_msgs/PointCloud2 n=100000 wire_bytes=1600141 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=92.88 cpu_us_per_msg=186.49 peak_rss_kib=289280
+SUB codec=cdr type=sensor_msgs/PointCloud2 n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=306.38 cb_us_p50=161.31 cb_us_p90=174.73 cb_us_p99=341.39 cb_us_max=461.66 lat_us_p50=426.89 lat_us_p90=538.59 lat_us_p99=989.47 lat_us_max=1062.00 peak_rss_kib=290404
+RUN rep=1 type=PointCloud2 size=100000 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=100000 wire_bytes=1600935 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=92.18 cpu_us_per_msg=185.89 peak_rss_kib=291040
+SUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=339.83 cb_us_p50=201.45 cb_us_p90=237.76 cb_us_p99=374.76 cb_us_max=479.55 lat_us_p50=461.67 lat_us_p90=561.76 lat_us_p99=1095.53 lat_us_max=1951.15 peak_rss_kib=292416
+RUN rep=1 type=PointCloud2 size=100000 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=100000 wire_bytes=1600935 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=88.19 cpu_us_per_msg=177.73 peak_rss_kib=291040
+SUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=219.29 cb_us_p50=79.54 cb_us_p90=84.93 cb_us_p99=139.95 cb_us_max=269.60 lat_us_p50=336.26 lat_us_p90=394.66 lat_us_p99=492.46 lat_us_max=627.23 peak_rss_kib=289380
+RUN rep=1 type=PointCloud2 size=100000 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=100000 wire_bytes=1600935 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=95.39 cpu_us_per_msg=189.11 peak_rss_kib=291200
+SUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=220.79 cb_us_p50=77.41 cb_us_p90=88.73 cb_us_p99=220.59 cb_us_max=285.43 lat_us_p50=340.24 lat_us_p90=422.69 lat_us_p99=614.83 lat_us_max=638.85 peak_rss_kib=289216
+RUN rep=1 type=PointCloud2 size=1000000 codec=cdr rate=10.0 count=100
+PUB codec=cdr type=sensor_msgs/PointCloud2 n=1000000 wire_bytes=16000141 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=0 encode_us=789.63 cpu_us_per_msg=1107.67 peak_rss_kib=303360
+SUB codec=cdr type=sensor_msgs/PointCloud2 n=1000000 received=100 shm=120 bad=0 cpu_us_per_msg=2519.41 cb_us_p50=1553.54 cb_us_p90=1616.66 cb_us_p99=5589.31 cb_us_max=5589.31 lat_us_p50=2511.85 lat_us_p90=2980.97 lat_us_p99=6444.15 lat_us_max=6444.15 peak_rss_kib=336004
+RUN rep=1 type=PointCloud2 size=1000000 codec=marshal_copy rate=10.0 count=100
+PUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=1000000 wire_bytes=16000967 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=806.61 cpu_us_per_msg=1124.65 peak_rss_kib=319200
+SUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=1000000 received=100 shm=120 bad=0 cpu_us_per_msg=3257.45 cb_us_p50=2339.21 cb_us_p90=2520.68 cb_us_p99=5602.24 cb_us_max=5602.24 lat_us_p50=3294.67 lat_us_p90=3735.19 lat_us_p99=6575.16 lat_us_max=6575.16 peak_rss_kib=336096
+RUN rep=1 type=PointCloud2 size=1000000 codec=marshal_inplace rate=10.0 count=100
+PUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=1000000 wire_bytes=16000967 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=814.79 cpu_us_per_msg=1131.26 peak_rss_kib=319200
+SUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=1000000 received=100 shm=120 bad=0 cpu_us_per_msg=1695.97 cb_us_p50=765.14 cb_us_p90=962.72 cb_us_p99=1294.16 cb_us_max=1294.16 lat_us_p50=1722.55 lat_us_p90=2381.84 lat_us_p99=3350.16 lat_us_max=3350.16 peak_rss_kib=289220
+RUN rep=1 type=PointCloud2 size=1000000 codec=marshal_direct rate=10.0 count=100
+PUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=1000000 wire_bytes=16000967 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=782.92 cpu_us_per_msg=1091.65 peak_rss_kib=319200
+SUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=1000000 received=100 shm=120 bad=0 cpu_us_per_msg=1682.52 cb_us_p50=755.15 cb_us_p90=808.44 cb_us_p99=1306.69 cb_us_max=1306.69 lat_us_p50=1715.48 lat_us_p90=1976.13 lat_us_p99=2372.63 lat_us_max=2372.63 peak_rss_kib=289220
+RUN rep=1 type=Image size=19200 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/Image n=19200 wire_bytes=57660 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=14.06 cpu_us_per_msg=90.28 peak_rss_kib=287840
+SUB codec=cdr type=sensor_msgs/Image n=19200 received=300 shm=320 bad=0 cpu_us_per_msg=98.19 cb_us_p50=5.68 cb_us_p90=10.61 cb_us_p99=13.69 cb_us_max=13.97 lat_us_p50=181.41 lat_us_p90=243.42 lat_us_p99=405.55 lat_us_max=677.03 peak_rss_kib=288960
+RUN rep=1 type=Image size=19200 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/Image n=19200 wire_bytes=58247 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=13.78 cpu_us_per_msg=90.46 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/Image n=19200 received=300 shm=320 bad=0 cpu_us_per_msg=102.02 cb_us_p50=8.21 cb_us_p90=14.12 cb_us_p99=16.35 cb_us_max=32.76 lat_us_p50=184.81 lat_us_p90=246.57 lat_us_p99=955.02 lat_us_max=1308.54 peak_rss_kib=289280
+RUN rep=1 type=Image size=19200 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/Image n=19200 wire_bytes=58247 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=11.14 cpu_us_per_msg=85.28 peak_rss_kib=288160
+SUB codec=marshal_inplace type=sensor_msgs/Image n=19200 received=300 shm=320 bad=0 cpu_us_per_msg=93.67 cb_us_p50=5.41 cb_us_p90=6.94 cb_us_p99=11.71 cb_us_max=27.86 lat_us_p50=179.66 lat_us_p90=212.72 lat_us_p99=765.55 lat_us_max=2582.19 peak_rss_kib=289120
+RUN rep=1 type=Image size=19200 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/Image n=19200 wire_bytes=58247 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=13.80 cpu_us_per_msg=93.12 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/Image n=19200 received=300 shm=320 bad=0 cpu_us_per_msg=95.39 cb_us_p50=4.01 cb_us_p90=5.92 cb_us_p99=9.16 cb_us_max=20.48 lat_us_p50=180.24 lat_us_p90=220.69 lat_us_p99=512.45 lat_us_max=1056.48 peak_rss_kib=288960
+RUN rep=1 type=Image size=307200 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=sensor_msgs/Image n=307200 wire_bytes=921660 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=116.30 cpu_us_per_msg=212.21 peak_rss_kib=288640
+SUB codec=cdr type=sensor_msgs/Image n=307200 received=300 shm=320 bad=0 cpu_us_per_msg=188.01 cb_us_p50=57.80 cb_us_p90=68.66 cb_us_p99=88.80 cb_us_max=112.16 lat_us_p50=335.49 lat_us_p90=403.56 lat_us_p99=476.30 lat_us_max=491.40 peak_rss_kib=289924
+RUN rep=1 type=Image size=307200 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/Image n=307200 wire_bytes=922215 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=111.47 cpu_us_per_msg=202.27 peak_rss_kib=288892
+SUB codec=marshal_copy type=sensor_msgs/Image n=307200 received=300 shm=320 bad=0 cpu_us_per_msg=206.12 cb_us_p50=73.72 cb_us_p90=87.45 cb_us_p99=126.23 cb_us_max=160.91 lat_us_p50=343.02 lat_us_p90=406.07 lat_us_p99=840.71 lat_us_max=2380.99 peak_rss_kib=290112
+RUN rep=1 type=Image size=307200 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/Image n=307200 wire_bytes=922215 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=108.32 cpu_us_per_msg=196.69 peak_rss_kib=288896
+SUB codec=marshal_inplace type=sensor_msgs/Image n=307200 received=300 shm=320 bad=0 cpu_us_per_msg=173.69 cb_us_p50=35.53 cb_us_p90=44.13 cb_us_p99=66.86 cb_us_max=76.48 lat_us_p50=306.55 lat_us_p90=360.80 lat_us_p99=509.97 lat_us_max=779.27 peak_rss_kib=288992
+RUN rep=1 type=Image size=307200 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/Image n=307200 wire_bytes=922215 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=110.25 cpu_us_per_msg=199.77 peak_rss_kib=289056
+SUB codec=marshal_direct type=sensor_msgs/Image n=307200 received=300 shm=320 bad=0 cpu_us_per_msg=168.05 cb_us_p50=32.81 cb_us_p90=41.85 cb_us_p99=59.22 cb_us_max=145.69 lat_us_p50=304.04 lat_us_p90=352.51 lat_us_p99=773.46 lat_us_max=863.50 peak_rss_kib=289156
+RUN rep=1 type=Image size=2073600 codec=cdr rate=30.0 count=150
+PUB codec=cdr type=sensor_msgs/Image n=2073600 wire_bytes=6220860 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=0 encode_us=311.96 cpu_us_per_msg=471.85 peak_rss_kib=293760
+SUB codec=cdr type=sensor_msgs/Image n=2073600 received=150 shm=170 bad=0 cpu_us_per_msg=950.51 cb_us_p50=601.98 cb_us_p90=670.69 cb_us_p99=977.29 cb_us_max=984.71 lat_us_p50=1069.75 lat_us_p90=1349.82 lat_us_p99=1626.07 lat_us_max=1680.63 peak_rss_kib=294884
+RUN rep=1 type=Image size=2073600 codec=marshal_copy rate=30.0 count=150
+PUB codec=marshal_copy type=sensor_msgs/Image n=2073600 wire_bytes=6221415 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=312.87 cpu_us_per_msg=479.71 peak_rss_kib=297760
+SUB codec=marshal_copy type=sensor_msgs/Image n=2073600 received=150 shm=170 bad=0 cpu_us_per_msg=1207.36 cb_us_p50=881.17 cb_us_p90=931.14 cb_us_p99=1273.13 cb_us_max=1448.96 lat_us_p50=1354.07 lat_us_p90=1604.34 lat_us_p99=1808.82 lat_us_max=1892.20 peak_rss_kib=295236
+RUN rep=1 type=Image size=2073600 codec=marshal_inplace rate=30.0 count=150
+PUB codec=marshal_inplace type=sensor_msgs/Image n=2073600 wire_bytes=6221415 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=326.19 cpu_us_per_msg=490.01 peak_rss_kib=297760
+SUB codec=marshal_inplace type=sensor_msgs/Image n=2073600 received=150 shm=170 bad=0 cpu_us_per_msg=653.51 cb_us_p50=295.76 cb_us_p90=355.21 cb_us_p99=485.42 cb_us_max=810.03 lat_us_p50=768.84 lat_us_p90=1072.60 lat_us_p99=1278.90 lat_us_max=1377.98 peak_rss_kib=288992
+RUN rep=1 type=Image size=2073600 codec=marshal_direct rate=30.0 count=150
+PUB codec=marshal_direct type=sensor_msgs/Image n=2073600 wire_bytes=6221415 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=320.87 cpu_us_per_msg=486.74 peak_rss_kib=297760
+SUB codec=marshal_direct type=sensor_msgs/Image n=2073600 received=150 shm=170 bad=0 cpu_us_per_msg=643.19 cb_us_p50=294.49 cb_us_p90=315.16 cb_us_p99=520.51 cb_us_max=591.18 lat_us_p50=784.15 lat_us_p90=1007.77 lat_us_p99=1419.43 lat_us_max=1504.10 peak_rss_kib=288992
+RUN rep=1 type=Image size=8294400 codec=cdr rate=10.0 count=100
+PUB codec=cdr type=sensor_msgs/Image n=8294400 wire_bytes=24883260 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=0 encode_us=1047.65 cpu_us_per_msg=1366.57 peak_rss_kib=312160
+SUB codec=cdr type=sensor_msgs/Image n=8294400 received=100 shm=120 bad=0 cpu_us_per_msg=3209.23 cb_us_p50=2247.43 cb_us_p90=2346.63 cb_us_p99=7856.98 cb_us_max=7856.98 lat_us_p50=3453.34 lat_us_p90=4024.36 lat_us_p99=9061.22 lat_us_max=9061.22 peak_rss_kib=337604
+RUN rep=1 type=Image size=8294400 codec=marshal_copy rate=10.0 count=100
+PUB codec=marshal_copy type=sensor_msgs/Image n=8294400 wire_bytes=24883847 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=1093.67 cpu_us_per_msg=1403.02 peak_rss_kib=334240
+SUB codec=marshal_copy type=sensor_msgs/Image n=8294400 received=100 shm=120 bad=0 cpu_us_per_msg=4394.84 cb_us_p50=3496.98 cb_us_p90=3682.55 cb_us_p99=8026.67 cb_us_max=8026.67 lat_us_p50=4698.31 lat_us_p90=5466.15 lat_us_p99=9232.01 lat_us_max=9232.01 peak_rss_kib=337796
+RUN rep=1 type=Image size=8294400 codec=marshal_inplace rate=10.0 count=100
+PUB codec=marshal_inplace type=sensor_msgs/Image n=8294400 wire_bytes=24883847 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=1037.06 cpu_us_per_msg=1351.32 peak_rss_kib=334240
+SUB codec=marshal_inplace type=sensor_msgs/Image n=8294400 received=100 shm=120 bad=0 cpu_us_per_msg=2047.18 cb_us_p50=1167.16 cb_us_p90=1216.99 cb_us_p99=1277.90 cb_us_max=1277.90 lat_us_p50=2359.59 lat_us_p90=2528.83 lat_us_p99=3503.24 lat_us_max=3503.24 peak_rss_kib=289152
+RUN rep=1 type=Image size=8294400 codec=marshal_direct rate=10.0 count=100
+PUB codec=marshal_direct type=sensor_msgs/Image n=8294400 wire_bytes=24883847 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=1059.56 cpu_us_per_msg=1368.44 peak_rss_kib=334240
+SUB codec=marshal_direct type=sensor_msgs/Image n=8294400 received=100 shm=120 bad=0 cpu_us_per_msg=2083.69 cb_us_p50=1177.36 cb_us_p90=1222.14 cb_us_p99=1704.15 cb_us_max=1704.15 lat_us_p50=2366.97 lat_us_p90=2795.65 lat_us_p99=3591.55 lat_us_max=3591.55 peak_rss_kib=289152
+RUN rep=2 type=String size=16 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=std_msgs/String n=16 wire_bytes=25 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=1.64 cpu_us_per_msg=75.44 peak_rss_kib=285440
+SUB codec=cdr type=std_msgs/String n=16 received=300 shm=0 bad=0 cpu_us_per_msg=90.97 cb_us_p50=2.36 cb_us_p90=7.10 cb_us_p99=8.57 cb_us_max=17.55 lat_us_p50=162.93 lat_us_p90=216.50 lat_us_p99=681.57 lat_us_max=2336.29 peak_rss_kib=23360
+RUN rep=2 type=String size=16 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=16 wire_bytes=127 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=4.00 cpu_us_per_msg=83.58 peak_rss_kib=285760
+SUB codec=marshal_copy type=std_msgs/String n=16 received=300 shm=0 bad=0 cpu_us_per_msg=89.97 cb_us_p50=2.67 cb_us_p90=6.73 cb_us_p99=8.97 cb_us_max=10.41 lat_us_p50=166.02 lat_us_p90=222.40 lat_us_p99=293.43 lat_us_max=547.62 peak_rss_kib=23680
+RUN rep=2 type=String size=16 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=16 wire_bytes=127 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=3.52 cpu_us_per_msg=85.41 peak_rss_kib=285920
+SUB codec=marshal_inplace type=std_msgs/String n=16 received=300 shm=0 bad=0 cpu_us_per_msg=85.97 cb_us_p50=1.42 cb_us_p90=3.84 cb_us_p99=4.80 cb_us_max=6.16 lat_us_p50=170.55 lat_us_p90=217.90 lat_us_p99=288.92 lat_us_max=1257.46 peak_rss_kib=23520
+RUN rep=2 type=String size=16 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=16 wire_bytes=127 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=3.98 cpu_us_per_msg=80.84 peak_rss_kib=285920
+SUB codec=marshal_direct type=std_msgs/String n=16 received=300 shm=0 bad=0 cpu_us_per_msg=86.44 cb_us_p50=1.27 cb_us_p90=2.89 cb_us_p99=4.42 cb_us_max=5.42 lat_us_p50=161.32 lat_us_p90=212.70 lat_us_p99=700.69 lat_us_max=2085.20 peak_rss_kib=23680
+RUN rep=2 type=String size=256 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=std_msgs/String n=256 wire_bytes=265 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=2.49 cpu_us_per_msg=84.41 peak_rss_kib=285440
+SUB codec=cdr type=std_msgs/String n=256 received=300 shm=0 bad=0 cpu_us_per_msg=88.82 cb_us_p50=2.41 cb_us_p90=7.72 cb_us_p99=9.60 cb_us_max=28.75 lat_us_p50=160.83 lat_us_p90=215.96 lat_us_p99=266.53 lat_us_max=487.37 peak_rss_kib=23360
+RUN rep=2 type=String size=256 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=256 wire_bytes=367 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=4.06 cpu_us_per_msg=85.75 peak_rss_kib=285920
+SUB codec=marshal_copy type=std_msgs/String n=256 received=300 shm=0 bad=0 cpu_us_per_msg=87.44 cb_us_p50=2.96 cb_us_p90=5.70 cb_us_p99=8.12 cb_us_max=9.71 lat_us_p50=161.54 lat_us_p90=206.26 lat_us_p99=458.54 lat_us_max=1655.12 peak_rss_kib=23680
+RUN rep=2 type=String size=256 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=256 wire_bytes=367 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=4.43 cpu_us_per_msg=84.25 peak_rss_kib=285920
+SUB codec=marshal_inplace type=std_msgs/String n=256 received=300 shm=0 bad=0 cpu_us_per_msg=77.47 cb_us_p50=1.45 cb_us_p90=2.27 cb_us_p99=5.16 cb_us_max=5.41 lat_us_p50=161.45 lat_us_p90=191.53 lat_us_p99=232.03 lat_us_max=254.42 peak_rss_kib=23520
+RUN rep=2 type=String size=256 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=256 wire_bytes=367 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=1 encode_us=3.48 cpu_us_per_msg=82.82 peak_rss_kib=285920
+SUB codec=marshal_direct type=std_msgs/String n=256 received=300 shm=0 bad=0 cpu_us_per_msg=85.65 cb_us_p50=1.30 cb_us_p90=3.46 cb_us_p99=4.87 cb_us_max=5.69 lat_us_p50=159.71 lat_us_p90=213.39 lat_us_p99=704.75 lat_us_max=1499.21 peak_rss_kib=23520
+RUN rep=2 type=String size=4096 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=std_msgs/String n=4096 wire_bytes=4105 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=5.29 cpu_us_per_msg=84.20 peak_rss_kib=287680
+SUB codec=cdr type=std_msgs/String n=4096 received=300 shm=320 bad=0 cpu_us_per_msg=97.10 cb_us_p50=2.79 cb_us_p90=7.33 cb_us_p99=10.02 cb_us_max=29.12 lat_us_p50=170.51 lat_us_p90=222.55 lat_us_p99=943.55 lat_us_max=1203.79 peak_rss_kib=288800
+RUN rep=2 type=String size=4096 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=4096 wire_bytes=4207 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.34 cpu_us_per_msg=80.20 peak_rss_kib=288000
+SUB codec=marshal_copy type=std_msgs/String n=4096 received=300 shm=320 bad=0 cpu_us_per_msg=96.00 cb_us_p50=3.01 cb_us_p90=5.73 cb_us_p99=7.74 cb_us_max=7.98 lat_us_p50=170.96 lat_us_p90=218.96 lat_us_p99=286.49 lat_us_max=837.09 peak_rss_kib=289120
+RUN rep=2 type=String size=4096 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=4096 wire_bytes=4207 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.36 cpu_us_per_msg=86.10 peak_rss_kib=288000
+SUB codec=marshal_inplace type=std_msgs/String n=4096 received=300 shm=320 bad=0 cpu_us_per_msg=91.65 cb_us_p50=1.54 cb_us_p90=3.15 cb_us_p99=4.21 cb_us_max=4.39 lat_us_p50=170.01 lat_us_p90=221.53 lat_us_p99=737.12 lat_us_max=836.42 peak_rss_kib=288960
+RUN rep=2 type=String size=4096 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=4096 wire_bytes=4207 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.43 cpu_us_per_msg=81.39 peak_rss_kib=288160
+SUB codec=marshal_direct type=std_msgs/String n=4096 received=300 shm=320 bad=0 cpu_us_per_msg=96.27 cb_us_p50=1.37 cb_us_p90=3.23 cb_us_p99=4.50 cb_us_max=5.28 lat_us_p50=169.71 lat_us_p90=220.79 lat_us_p99=298.80 lat_us_max=659.68 peak_rss_kib=288960
+RUN rep=2 type=String size=65536 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=std_msgs/String n=65536 wire_bytes=65545 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=15.12 cpu_us_per_msg=96.76 peak_rss_kib=287840
+SUB codec=cdr type=std_msgs/String n=65536 received=300 shm=320 bad=0 cpu_us_per_msg=101.62 cb_us_p50=6.97 cb_us_p90=15.73 cb_us_p99=23.74 cb_us_max=41.83 lat_us_p50=183.30 lat_us_p90=255.70 lat_us_p99=321.23 lat_us_max=471.09 peak_rss_kib=288960
+RUN rep=2 type=String size=65536 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=65536 wire_bytes=65647 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=14.63 cpu_us_per_msg=90.19 peak_rss_kib=288000
+SUB codec=marshal_copy type=std_msgs/String n=65536 received=300 shm=320 bad=0 cpu_us_per_msg=95.95 cb_us_p50=7.29 cb_us_p90=10.28 cb_us_p99=17.29 cb_us_max=35.77 lat_us_p50=185.18 lat_us_p90=234.26 lat_us_p99=878.94 lat_us_max=1648.09 peak_rss_kib=289280
+RUN rep=2 type=String size=65536 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=65536 wire_bytes=65647 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=13.81 cpu_us_per_msg=88.63 peak_rss_kib=288000
+SUB codec=marshal_inplace type=std_msgs/String n=65536 received=300 shm=320 bad=0 cpu_us_per_msg=93.87 cb_us_p50=3.62 cb_us_p90=4.96 cb_us_p99=6.49 cb_us_max=7.83 lat_us_p50=179.39 lat_us_p90=226.85 lat_us_p99=294.45 lat_us_max=1798.15 peak_rss_kib=289120
+RUN rep=2 type=String size=65536 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=65536 wire_bytes=65647 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=16.18 cpu_us_per_msg=94.45 peak_rss_kib=288000
+SUB codec=marshal_direct type=std_msgs/String n=65536 received=300 shm=320 bad=0 cpu_us_per_msg=89.87 cb_us_p50=3.71 cb_us_p90=4.98 cb_us_p99=8.15 cb_us_max=10.02 lat_us_p50=182.42 lat_us_p90=215.66 lat_us_p99=298.61 lat_us_max=413.01 peak_rss_kib=289120
+RUN rep=2 type=String size=1048576 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=std_msgs/String n=1048576 wire_bytes=1048585 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=135.30 cpu_us_per_msg=229.24 peak_rss_kib=288700
+SUB codec=cdr type=std_msgs/String n=1048576 received=300 shm=320 bad=0 cpu_us_per_msg=251.30 cb_us_p50=116.25 cb_us_p90=142.57 cb_us_p99=180.95 cb_us_max=235.00 lat_us_p50=414.63 lat_us_p90=504.90 lat_us_p99=622.07 lat_us_max=2318.57 peak_rss_kib=290884
+RUN rep=2 type=String size=1048576 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=std_msgs/String n=1048576 wire_bytes=1048687 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=166.95 cpu_us_per_msg=257.46 peak_rss_kib=289000
+SUB codec=marshal_copy type=std_msgs/String n=1048576 received=300 shm=320 bad=0 cpu_us_per_msg=233.08 cb_us_p50=90.43 cb_us_p90=117.41 cb_us_p99=202.51 cb_us_max=276.42 lat_us_p50=419.16 lat_us_p90=501.00 lat_us_p99=654.00 lat_us_max=704.89 peak_rss_kib=290100
+RUN rep=2 type=String size=1048576 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=std_msgs/String n=1048576 wire_bytes=1048687 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=163.59 cpu_us_per_msg=253.39 peak_rss_kib=289004
+SUB codec=marshal_inplace type=std_msgs/String n=1048576 received=300 shm=320 bad=0 cpu_us_per_msg=169.15 cb_us_p50=35.20 cb_us_p90=39.62 cb_us_p99=61.25 cb_us_max=103.02 lat_us_p50=359.97 lat_us_p90=422.16 lat_us_p99=513.34 lat_us_max=1664.48 peak_rss_kib=289136
+RUN rep=2 type=String size=1048576 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=std_msgs/String n=1048576 wire_bytes=1048687 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=166.04 cpu_us_per_msg=256.13 peak_rss_kib=289164
+SUB codec=marshal_direct type=std_msgs/String n=1048576 received=300 shm=320 bad=0 cpu_us_per_msg=170.98 cb_us_p50=34.90 cb_us_p90=40.30 cb_us_p99=64.72 cb_us_max=90.67 lat_us_p50=359.96 lat_us_p90=434.53 lat_us_p99=552.53 lat_us_max=668.00 peak_rss_kib=288984
+RUN rep=2 type=PoseStamped size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=geometry_msgs/PoseStamped n=1 wire_bytes=76 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=4.22 cpu_us_per_msg=82.20 peak_rss_kib=285600
+SUB codec=cdr type=geometry_msgs/PoseStamped n=1 received=300 shm=0 bad=0 cpu_us_per_msg=87.91 cb_us_p50=3.02 cb_us_p90=6.97 cb_us_p99=10.38 cb_us_max=77.26 lat_us_p50=167.35 lat_us_p90=210.47 lat_us_p99=440.32 lat_us_max=920.95 peak_rss_kib=23520
+RUN rep=2 type=PoseStamped size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=geometry_msgs/PoseStamped n=1 wire_bytes=579 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.31 cpu_us_per_msg=86.12 peak_rss_kib=288160
+SUB codec=marshal_copy type=geometry_msgs/PoseStamped n=1 received=300 shm=320 bad=0 cpu_us_per_msg=91.81 cb_us_p50=4.50 cb_us_p90=8.74 cb_us_p99=12.80 cb_us_max=27.45 lat_us_p50=176.76 lat_us_p90=223.32 lat_us_p99=266.73 lat_us_max=417.29 peak_rss_kib=289280
+RUN rep=2 type=PoseStamped size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=geometry_msgs/PoseStamped n=1 wire_bytes=579 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.32 cpu_us_per_msg=86.82 peak_rss_kib=288160
+SUB codec=marshal_inplace type=geometry_msgs/PoseStamped n=1 received=300 shm=320 bad=0 cpu_us_per_msg=96.83 cb_us_p50=3.21 cb_us_p90=6.59 cb_us_p99=11.76 cb_us_max=28.08 lat_us_p50=171.67 lat_us_p90=230.90 lat_us_p99=373.42 lat_us_max=892.22 peak_rss_kib=289280
+RUN rep=2 type=PoseStamped size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=geometry_msgs/PoseStamped n=1 wire_bytes=579 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.60 cpu_us_per_msg=85.49 peak_rss_kib=288160
+SUB codec=marshal_direct type=geometry_msgs/PoseStamped n=1 received=300 shm=320 bad=0 cpu_us_per_msg=95.03 cb_us_p50=1.95 cb_us_p90=3.21 cb_us_p99=5.88 cb_us_max=9.83 lat_us_p50=170.90 lat_us_p90=214.38 lat_us_p99=761.36 lat_us_max=977.73 peak_rss_kib=289280
+RUN rep=2 type=Imu size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/Imu n=1 wire_bytes=324 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=2.82 cpu_us_per_msg=78.03 peak_rss_kib=285600
+SUB codec=cdr type=sensor_msgs/Imu n=1 received=300 shm=0 bad=0 cpu_us_per_msg=84.59 cb_us_p50=3.21 cb_us_p90=6.20 cb_us_p99=10.84 cb_us_max=16.27 lat_us_p50=159.00 lat_us_p90=194.73 lat_us_p99=262.12 lat_us_max=785.19 peak_rss_kib=23360
+RUN rep=2 type=Imu size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/Imu n=1 wire_bytes=910 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.37 cpu_us_per_msg=78.74 peak_rss_kib=288160
+SUB codec=marshal_copy type=sensor_msgs/Imu n=1 received=300 shm=320 bad=0 cpu_us_per_msg=99.00 cb_us_p50=4.75 cb_us_p90=6.85 cb_us_p99=11.11 cb_us_max=14.30 lat_us_p50=173.23 lat_us_p90=203.21 lat_us_p99=291.14 lat_us_max=370.71 peak_rss_kib=289280
+RUN rep=2 type=Imu size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/Imu n=1 wire_bytes=910 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.18 cpu_us_per_msg=81.98 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/Imu n=1 received=300 shm=320 bad=0 cpu_us_per_msg=93.33 cb_us_p50=3.89 cb_us_p90=7.12 cb_us_p99=9.20 cb_us_max=10.34 lat_us_p50=171.77 lat_us_p90=218.21 lat_us_p99=340.94 lat_us_max=1102.22 peak_rss_kib=289280
+RUN rep=2 type=Imu size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/Imu n=1 wire_bytes=910 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.78 cpu_us_per_msg=84.56 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/Imu n=1 received=300 shm=320 bad=0 cpu_us_per_msg=89.87 cb_us_p50=1.99 cb_us_p90=3.83 cb_us_p99=5.53 cb_us_max=7.16 lat_us_p50=171.15 lat_us_p90=225.19 lat_us_p99=329.00 lat_us_max=881.07 peak_rss_kib=289280
+RUN rep=2 type=Odometry size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=nav_msgs/Odometry n=1 wire_bytes=724 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=6.83 cpu_us_per_msg=84.40 peak_rss_kib=287680
+SUB codec=cdr type=nav_msgs/Odometry n=1 received=300 shm=320 bad=0 cpu_us_per_msg=95.63 cb_us_p50=3.90 cb_us_p90=9.73 cb_us_p99=15.64 cb_us_max=26.73 lat_us_p50=172.32 lat_us_p90=224.79 lat_us_p99=369.50 lat_us_max=975.92 peak_rss_kib=288800
+RUN rep=2 type=Odometry size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=nav_msgs/Odometry n=1 wire_bytes=1946 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.62 cpu_us_per_msg=87.20 peak_rss_kib=288000
+SUB codec=marshal_copy type=nav_msgs/Odometry n=1 received=300 shm=320 bad=0 cpu_us_per_msg=98.40 cb_us_p50=6.39 cb_us_p90=12.04 cb_us_p99=17.65 cb_us_max=18.85 lat_us_p50=176.91 lat_us_p90=236.02 lat_us_p99=478.70 lat_us_max=1347.19 peak_rss_kib=289280
+RUN rep=2 type=Odometry size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=nav_msgs/Odometry n=1 wire_bytes=1946 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.86 cpu_us_per_msg=86.15 peak_rss_kib=288160
+SUB codec=marshal_inplace type=nav_msgs/Odometry n=1 received=300 shm=320 bad=0 cpu_us_per_msg=96.66 cb_us_p50=6.04 cb_us_p90=8.29 cb_us_p99=13.33 cb_us_max=16.31 lat_us_p50=174.12 lat_us_p90=216.81 lat_us_p99=576.98 lat_us_max=802.09 peak_rss_kib=289440
+RUN rep=2 type=Odometry size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=nav_msgs/Odometry n=1 wire_bytes=1946 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.90 cpu_us_per_msg=79.54 peak_rss_kib=288160
+SUB codec=marshal_direct type=nav_msgs/Odometry n=1 received=300 shm=320 bad=0 cpu_us_per_msg=92.04 cb_us_p50=2.60 cb_us_p90=4.78 cb_us_p99=8.93 cb_us_max=10.23 lat_us_p50=169.80 lat_us_p90=217.24 lat_us_p99=374.27 lat_us_max=1899.94 peak_rss_kib=289280
+RUN rep=2 type=JointState size=6 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/JointState n=6 wire_bytes=292 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=3.80 cpu_us_per_msg=83.99 peak_rss_kib=285440
+SUB codec=cdr type=sensor_msgs/JointState n=6 received=300 shm=0 bad=0 cpu_us_per_msg=89.39 cb_us_p50=4.35 cb_us_p90=9.97 cb_us_p99=18.72 cb_us_max=30.12 lat_us_p50=163.02 lat_us_p90=221.71 lat_us_p99=463.89 lat_us_max=773.68 peak_rss_kib=23360
+RUN rep=2 type=JointState size=6 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/JointState n=6 wire_bytes=1075 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.96 cpu_us_per_msg=80.87 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/JointState n=6 received=300 shm=320 bad=0 cpu_us_per_msg=97.83 cb_us_p50=5.68 cb_us_p90=8.16 cb_us_p99=12.10 cb_us_max=12.19 lat_us_p50=173.91 lat_us_p90=205.16 lat_us_p99=259.74 lat_us_max=431.20 peak_rss_kib=289280
+RUN rep=2 type=JointState size=6 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/JointState n=6 wire_bytes=1075 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.28 cpu_us_per_msg=83.31 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/JointState n=6 received=300 shm=320 bad=0 cpu_us_per_msg=89.68 cb_us_p50=3.42 cb_us_p90=5.50 cb_us_p99=9.14 cb_us_max=9.96 lat_us_p50=171.02 lat_us_p90=216.32 lat_us_p99=316.32 lat_us_max=700.35 peak_rss_kib=289120
+RUN rep=2 type=JointState size=6 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/JointState n=6 wire_bytes=1075 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.44 cpu_us_per_msg=88.45 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/JointState n=6 received=300 shm=320 bad=0 cpu_us_per_msg=93.16 cb_us_p50=2.00 cb_us_p90=4.24 cb_us_p99=5.38 cb_us_max=7.21 lat_us_p50=171.86 lat_us_p90=222.70 lat_us_p99=403.42 lat_us_max=1434.52 peak_rss_kib=289280
+RUN rep=2 type=JointState size=30 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/JointState n=30 wire_bytes=1332 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=6.97 cpu_us_per_msg=85.93 peak_rss_kib=287680
+SUB codec=cdr type=sensor_msgs/JointState n=30 received=300 shm=320 bad=0 cpu_us_per_msg=100.00 cb_us_p50=5.81 cb_us_p90=10.82 cb_us_p99=21.92 cb_us_max=33.16 lat_us_p50=174.07 lat_us_p90=231.63 lat_us_p99=317.13 lat_us_max=470.12 peak_rss_kib=288800
+RUN rep=2 type=JointState size=30 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/JointState n=30 wire_bytes=2831 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.14 cpu_us_per_msg=91.62 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/JointState n=30 received=300 shm=320 bad=0 cpu_us_per_msg=96.33 cb_us_p50=8.67 cb_us_p90=12.14 cb_us_p99=15.61 cb_us_max=18.28 lat_us_p50=181.33 lat_us_p90=224.76 lat_us_p99=282.84 lat_us_max=310.20 peak_rss_kib=289280
+RUN rep=2 type=JointState size=30 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/JointState n=30 wire_bytes=2831 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.45 cpu_us_per_msg=87.75 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/JointState n=30 received=300 shm=320 bad=0 cpu_us_per_msg=97.45 cb_us_p50=4.00 cb_us_p90=7.40 cb_us_p99=8.50 cb_us_max=10.61 lat_us_p50=175.61 lat_us_p90=227.34 lat_us_p99=313.50 lat_us_max=1051.73 peak_rss_kib=289280
+RUN rep=2 type=JointState size=30 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/JointState n=30 wire_bytes=2831 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.77 cpu_us_per_msg=84.67 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/JointState n=30 received=300 shm=320 bad=0 cpu_us_per_msg=92.69 cb_us_p50=2.47 cb_us_p90=4.75 cb_us_p99=5.88 cb_us_max=7.32 lat_us_p50=172.72 lat_us_p90=220.81 lat_us_p99=345.41 lat_us_max=464.02 peak_rss_kib=289120
+RUN rep=2 type=JointState size=100 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/JointState n=100 wire_bytes=4412 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=4.86 cpu_us_per_msg=78.28 peak_rss_kib=287680
+SUB codec=cdr type=sensor_msgs/JointState n=100 received=300 shm=320 bad=0 cpu_us_per_msg=100.70 cb_us_p50=10.57 cb_us_p90=12.94 cb_us_p99=19.93 cb_us_max=24.54 lat_us_p50=178.49 lat_us_p90=219.83 lat_us_p99=387.62 lat_us_max=683.40 peak_rss_kib=288800
+RUN rep=2 type=JointState size=100 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/JointState n=100 wire_bytes=7962 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=12.47 cpu_us_per_msg=92.83 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/JointState n=100 received=300 shm=320 bad=0 cpu_us_per_msg=108.16 cb_us_p50=14.75 cb_us_p90=20.06 cb_us_p99=26.54 cb_us_max=39.59 lat_us_p50=190.34 lat_us_p90=244.43 lat_us_p99=343.40 lat_us_max=794.09 peak_rss_kib=289280
+RUN rep=2 type=JointState size=100 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/JointState n=100 wire_bytes=7962 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=11.86 cpu_us_per_msg=82.77 peak_rss_kib=288160
+SUB codec=marshal_inplace type=sensor_msgs/JointState n=100 received=300 shm=320 bad=0 cpu_us_per_msg=92.67 cb_us_p50=5.50 cb_us_p90=6.97 cb_us_p99=9.82 cb_us_max=18.92 lat_us_p50=177.75 lat_us_p90=206.34 lat_us_p99=265.14 lat_us_max=578.93 peak_rss_kib=289120
+RUN rep=2 type=JointState size=100 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/JointState n=100 wire_bytes=7962 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=11.08 cpu_us_per_msg=85.18 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/JointState n=100 received=300 shm=320 bad=0 cpu_us_per_msg=95.05 cb_us_p50=3.25 cb_us_p90=5.38 cb_us_p99=6.63 cb_us_max=8.14 lat_us_p50=177.03 lat_us_p90=236.88 lat_us_p99=308.45 lat_us_max=718.94 peak_rss_kib=289280
+RUN rep=2 type=JointState size=1000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/JointState n=1000 wire_bytes=44012 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=18.73 cpu_us_per_msg=98.54 peak_rss_kib=287840
+SUB codec=cdr type=sensor_msgs/JointState n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=158.16 cb_us_p50=68.03 cb_us_p90=74.03 cb_us_p99=85.96 cb_us_max=91.55 lat_us_p50=247.14 lat_us_p90=292.51 lat_us_p99=370.33 lat_us_max=572.93 peak_rss_kib=288960
+RUN rep=2 type=JointState size=1000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/JointState n=1000 wire_bytes=71010 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=52.05 cpu_us_per_msg=127.31 peak_rss_kib=288160
+SUB codec=marshal_copy type=sensor_msgs/JointState n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=171.81 cb_us_p50=79.40 cb_us_p90=86.27 cb_us_p99=92.48 cb_us_max=103.01 lat_us_p50=292.19 lat_us_p90=338.99 lat_us_p99=1003.04 lat_us_max=2116.46 peak_rss_kib=289280
+RUN rep=2 type=JointState size=1000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/JointState n=1000 wire_bytes=71010 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=54.59 cpu_us_per_msg=134.22 peak_rss_kib=288320
+SUB codec=marshal_inplace type=sensor_msgs/JointState n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=112.13 cb_us_p50=24.22 cb_us_p90=27.62 cb_us_p99=44.78 cb_us_max=60.67 lat_us_p50=240.53 lat_us_p90=284.62 lat_us_p99=354.66 lat_us_max=1296.02 peak_rss_kib=289280
+RUN rep=2 type=JointState size=1000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/JointState n=1000 wire_bytes=71010 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=53.13 cpu_us_per_msg=133.99 peak_rss_kib=288320
+SUB codec=marshal_direct type=sensor_msgs/JointState n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=104.53 cb_us_p50=13.69 cb_us_p90=15.50 cb_us_p99=27.22 cb_us_max=39.78 lat_us_p50=227.31 lat_us_p90=281.58 lat_us_p99=380.84 lat_us_max=1591.87 peak_rss_kib=289120
+RUN rep=2 type=TFMessage size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=tf2_msgs/TFMessage n=1 wire_bytes=100 shm_msgs=0 net_msgs=320 alloc_fail=0 retries=0 encode_us=5.04 cpu_us_per_msg=84.77 peak_rss_kib=285440
+SUB codec=cdr type=tf2_msgs/TFMessage n=1 received=300 shm=0 bad=0 cpu_us_per_msg=93.33 cb_us_p50=4.63 cb_us_p90=13.83 cb_us_p99=18.61 cb_us_max=21.11 lat_us_p50=167.32 lat_us_p90=229.29 lat_us_p99=269.61 lat_us_max=2818.13 peak_rss_kib=23360
+RUN rep=2 type=TFMessage size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=tf2_msgs/TFMessage n=1 wire_bytes=838 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.14 cpu_us_per_msg=82.14 peak_rss_kib=288160
+SUB codec=marshal_copy type=tf2_msgs/TFMessage n=1 received=300 shm=320 bad=0 cpu_us_per_msg=93.14 cb_us_p50=5.58 cb_us_p90=8.89 cb_us_p99=13.39 cb_us_max=32.83 lat_us_p50=173.03 lat_us_p90=222.87 lat_us_p99=253.08 lat_us_max=283.85 peak_rss_kib=289280
+RUN rep=2 type=TFMessage size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=tf2_msgs/TFMessage n=1 wire_bytes=838 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.92 cpu_us_per_msg=84.11 peak_rss_kib=288000
+SUB codec=marshal_inplace type=tf2_msgs/TFMessage n=1 received=300 shm=320 bad=0 cpu_us_per_msg=95.97 cb_us_p50=3.71 cb_us_p90=6.91 cb_us_p99=9.11 cb_us_max=11.46 lat_us_p50=172.18 lat_us_p90=222.44 lat_us_p99=255.14 lat_us_max=298.53 peak_rss_kib=289280
+RUN rep=2 type=TFMessage size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=tf2_msgs/TFMessage n=1 wire_bytes=838 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.36 cpu_us_per_msg=76.16 peak_rss_kib=288000
+SUB codec=marshal_direct type=tf2_msgs/TFMessage n=1 received=300 shm=320 bad=0 cpu_us_per_msg=91.41 cb_us_p50=2.12 cb_us_p90=3.22 cb_us_p99=5.66 cb_us_max=6.26 lat_us_p50=169.60 lat_us_p90=201.94 lat_us_p99=247.34 lat_us_max=253.10 peak_rss_kib=289280
+RUN rep=2 type=TFMessage size=10 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=tf2_msgs/TFMessage n=10 wire_bytes=964 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=6.29 cpu_us_per_msg=81.43 peak_rss_kib=287680
+SUB codec=cdr type=tf2_msgs/TFMessage n=10 received=300 shm=320 bad=0 cpu_us_per_msg=95.10 cb_us_p50=6.97 cb_us_p90=11.15 cb_us_p99=17.44 cb_us_max=20.76 lat_us_p50=174.50 lat_us_p90=225.95 lat_us_p99=531.55 lat_us_max=725.96 peak_rss_kib=288960
+RUN rep=2 type=TFMessage size=10 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=tf2_msgs/TFMessage n=10 wire_bytes=2980 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.71 cpu_us_per_msg=83.17 peak_rss_kib=288160
+SUB codec=marshal_copy type=tf2_msgs/TFMessage n=10 received=300 shm=320 bad=0 cpu_us_per_msg=97.03 cb_us_p50=9.06 cb_us_p90=12.23 cb_us_p99=16.54 cb_us_max=16.76 lat_us_p50=179.53 lat_us_p90=213.64 lat_us_p99=414.45 lat_us_max=824.92 peak_rss_kib=289440
+RUN rep=2 type=TFMessage size=10 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=tf2_msgs/TFMessage n=10 wire_bytes=2980 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.25 cpu_us_per_msg=83.30 peak_rss_kib=288000
+SUB codec=marshal_inplace type=tf2_msgs/TFMessage n=10 received=300 shm=320 bad=0 cpu_us_per_msg=98.36 cb_us_p50=9.19 cb_us_p90=11.52 cb_us_p99=14.74 cb_us_max=15.94 lat_us_p50=178.59 lat_us_p90=225.56 lat_us_p99=437.79 lat_us_max=1086.47 peak_rss_kib=289440
+RUN rep=2 type=TFMessage size=10 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=tf2_msgs/TFMessage n=10 wire_bytes=2980 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.88 cpu_us_per_msg=82.99 peak_rss_kib=288160
+SUB codec=marshal_direct type=tf2_msgs/TFMessage n=10 received=300 shm=320 bad=0 cpu_us_per_msg=95.63 cb_us_p50=3.26 cb_us_p90=4.82 cb_us_p99=7.14 cb_us_max=7.62 lat_us_p50=173.61 lat_us_p90=216.86 lat_us_p99=307.55 lat_us_max=449.10 peak_rss_kib=289280
+RUN rep=2 type=TFMessage size=100 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=tf2_msgs/TFMessage n=100 wire_bytes=9604 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=12.00 cpu_us_per_msg=88.65 peak_rss_kib=287680
+SUB codec=cdr type=tf2_msgs/TFMessage n=100 received=300 shm=320 bad=0 cpu_us_per_msg=117.25 cb_us_p50=23.90 cb_us_p90=29.42 cb_us_p99=37.18 cb_us_max=50.91 lat_us_p50=199.48 lat_us_p90=246.66 lat_us_p99=424.37 lat_us_max=1328.55 peak_rss_kib=288960
+RUN rep=2 type=TFMessage size=100 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=tf2_msgs/TFMessage n=100 wire_bytes=23320 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=26.48 cpu_us_per_msg=101.16 peak_rss_kib=288160
+SUB codec=marshal_copy type=tf2_msgs/TFMessage n=100 received=300 shm=320 bad=0 cpu_us_per_msg=128.55 cb_us_p50=36.34 cb_us_p90=41.22 cb_us_p99=45.60 cb_us_max=45.87 lat_us_p50=224.91 lat_us_p90=270.78 lat_us_p99=595.69 lat_us_max=1706.35 peak_rss_kib=289280
+RUN rep=2 type=TFMessage size=100 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=tf2_msgs/TFMessage n=100 wire_bytes=23320 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=25.86 cpu_us_per_msg=103.00 peak_rss_kib=288000
+SUB codec=marshal_inplace type=tf2_msgs/TFMessage n=100 received=300 shm=320 bad=0 cpu_us_per_msg=137.73 cb_us_p50=43.92 cb_us_p90=46.65 cb_us_p99=51.05 cb_us_max=71.10 lat_us_p50=232.11 lat_us_p90=260.29 lat_us_p99=322.63 lat_us_max=431.94 peak_rss_kib=289440
+RUN rep=2 type=TFMessage size=100 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=tf2_msgs/TFMessage n=100 wire_bytes=23320 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=29.89 cpu_us_per_msg=105.48 peak_rss_kib=288160
+SUB codec=marshal_direct type=tf2_msgs/TFMessage n=100 received=300 shm=320 bad=0 cpu_us_per_msg=105.35 cb_us_p50=12.12 cb_us_p90=15.50 cb_us_p99=18.44 cb_us_max=20.01 lat_us_p50=202.97 lat_us_p90=238.01 lat_us_p99=295.23 lat_us_max=565.63 peak_rss_kib=289280
+RUN rep=2 type=TFMessage size=1000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=tf2_msgs/TFMessage n=1000 wire_bytes=96004 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=65.88 cpu_us_per_msg=145.93 peak_rss_kib=287840
+SUB codec=cdr type=tf2_msgs/TFMessage n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=285.03 cb_us_p50=199.06 cb_us_p90=210.02 cb_us_p99=230.84 cb_us_max=237.15 lat_us_p50=424.55 lat_us_p90=469.60 lat_us_p99=533.71 lat_us_max=1020.12 peak_rss_kib=289280
+RUN rep=2 type=TFMessage size=1000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=tf2_msgs/TFMessage n=1000 wire_bytes=227620 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=202.72 cpu_us_per_msg=283.04 peak_rss_kib=288640
+SUB codec=marshal_copy type=tf2_msgs/TFMessage n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=378.37 cb_us_p50=284.44 cb_us_p90=301.01 cb_us_p99=324.85 cb_us_max=329.01 lat_us_p50=645.16 lat_us_p90=708.60 lat_us_p99=753.74 lat_us_max=787.80 peak_rss_kib=289600
+RUN rep=2 type=TFMessage size=1000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=tf2_msgs/TFMessage n=1000 wire_bytes=227620 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=201.41 cpu_us_per_msg=277.85 peak_rss_kib=288640
+SUB codec=marshal_inplace type=tf2_msgs/TFMessage n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=478.67 cb_us_p50=388.87 cb_us_p90=399.71 cb_us_p99=429.78 cb_us_max=433.24 lat_us_p50=751.61 lat_us_p90=802.34 lat_us_p99=1085.88 lat_us_max=1377.55 peak_rss_kib=289280
+RUN rep=2 type=TFMessage size=1000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=tf2_msgs/TFMessage n=1000 wire_bytes=227620 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=204.17 cpu_us_per_msg=280.00 peak_rss_kib=288640
+SUB codec=marshal_direct type=tf2_msgs/TFMessage n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=187.63 cb_us_p50=98.76 cb_us_p90=105.58 cb_us_p99=127.61 cb_us_max=134.46 lat_us_p50=462.75 lat_us_p90=527.67 lat_us_p99=916.07 lat_us_max=2832.90 peak_rss_kib=289280
+RUN rep=2 type=MarkerArray size=1 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=visualization_msgs/MarkerArray n=1 wire_bytes=653 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=8.40 cpu_us_per_msg=90.81 peak_rss_kib=287680
+SUB codec=cdr type=visualization_msgs/MarkerArray n=1 received=300 shm=320 bad=0 cpu_us_per_msg=105.76 cb_us_p50=8.88 cb_us_p90=21.90 cb_us_p99=33.77 cb_us_max=39.09 lat_us_p50=179.68 lat_us_p90=255.18 lat_us_p99=346.81 lat_us_max=482.66 peak_rss_kib=288800
+RUN rep=2 type=MarkerArray size=1 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=visualization_msgs/MarkerArray n=1 wire_bytes=2707 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.81 cpu_us_per_msg=88.73 peak_rss_kib=288160
+SUB codec=marshal_copy type=visualization_msgs/MarkerArray n=1 received=300 shm=320 bad=0 cpu_us_per_msg=103.18 cb_us_p50=11.54 cb_us_p90=17.38 cb_us_p99=27.62 cb_us_max=42.20 lat_us_p50=183.08 lat_us_p90=226.60 lat_us_p99=727.38 lat_us_max=1320.33 peak_rss_kib=289280
+RUN rep=2 type=MarkerArray size=1 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=1 wire_bytes=2707 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.35 cpu_us_per_msg=79.15 peak_rss_kib=288160
+SUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=1 received=300 shm=320 bad=0 cpu_us_per_msg=101.64 cb_us_p50=11.65 cb_us_p90=14.12 cb_us_p99=30.89 cb_us_max=39.32 lat_us_p50=179.54 lat_us_p90=210.03 lat_us_p99=311.12 lat_us_max=522.11 peak_rss_kib=289280
+RUN rep=2 type=MarkerArray size=1 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=visualization_msgs/MarkerArray n=1 wire_bytes=2707 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=9.54 cpu_us_per_msg=86.92 peak_rss_kib=288000
+SUB codec=marshal_direct type=visualization_msgs/MarkerArray n=1 received=300 shm=320 bad=0 cpu_us_per_msg=90.68 cb_us_p50=3.79 cb_us_p90=6.28 cb_us_p99=9.33 cb_us_max=21.19 lat_us_p50=175.20 lat_us_p90=224.35 lat_us_p99=525.93 lat_us_max=843.93 peak_rss_kib=288960
+RUN rep=2 type=MarkerArray size=10 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=visualization_msgs/MarkerArray n=10 wire_bytes=6485 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=13.11 cpu_us_per_msg=90.05 peak_rss_kib=287680
+SUB codec=cdr type=visualization_msgs/MarkerArray n=10 received=300 shm=320 bad=0 cpu_us_per_msg=113.40 cb_us_p50=22.54 cb_us_p90=28.64 cb_us_p99=37.46 cb_us_max=40.50 lat_us_p50=193.93 lat_us_p90=232.11 lat_us_p99=431.23 lat_us_max=2431.91 peak_rss_kib=288960
+RUN rep=2 type=MarkerArray size=10 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=visualization_msgs/MarkerArray n=10 wire_bytes=13073 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=23.27 cpu_us_per_msg=103.17 peak_rss_kib=288160
+SUB codec=marshal_copy type=visualization_msgs/MarkerArray n=10 received=300 shm=320 bad=0 cpu_us_per_msg=124.44 cb_us_p50=32.34 cb_us_p90=40.91 cb_us_p99=52.87 cb_us_max=57.09 lat_us_p50=214.78 lat_us_p90=266.41 lat_us_p99=346.31 lat_us_max=490.38 peak_rss_kib=289280
+RUN rep=2 type=MarkerArray size=10 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=10 wire_bytes=13073 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=22.20 cpu_us_per_msg=103.02 peak_rss_kib=288000
+SUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=10 received=300 shm=320 bad=0 cpu_us_per_msg=145.56 cb_us_p50=58.45 cb_us_p90=64.76 cb_us_p99=81.02 cb_us_max=84.72 lat_us_p50=242.92 lat_us_p90=283.25 lat_us_p99=367.07 lat_us_max=875.79 peak_rss_kib=289280
+RUN rep=2 type=MarkerArray size=10 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=visualization_msgs/MarkerArray n=10 wire_bytes=13073 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=23.31 cpu_us_per_msg=99.87 peak_rss_kib=288160
+SUB codec=marshal_direct type=visualization_msgs/MarkerArray n=10 received=300 shm=320 bad=0 cpu_us_per_msg=103.14 cb_us_p50=10.26 cb_us_p90=12.64 cb_us_p99=15.95 cb_us_max=28.50 lat_us_p50=193.95 lat_us_p90=239.38 lat_us_p99=285.15 lat_us_max=701.86 peak_rss_kib=289120
+RUN rep=2 type=MarkerArray size=100 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=visualization_msgs/MarkerArray n=100 wire_bytes=64805 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=56.09 cpu_us_per_msg=134.36 peak_rss_kib=287840
+SUB codec=cdr type=visualization_msgs/MarkerArray n=100 received=300 shm=320 bad=0 cpu_us_per_msg=235.00 cb_us_p50=145.69 cb_us_p90=161.09 cb_us_p99=193.89 cb_us_max=208.14 lat_us_p50=368.56 lat_us_p90=410.64 lat_us_p99=480.75 lat_us_max=1546.12 peak_rss_kib=289120
+RUN rep=2 type=MarkerArray size=100 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=visualization_msgs/MarkerArray n=100 wire_bytes=115493 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=123.88 cpu_us_per_msg=200.02 peak_rss_kib=288320
+SUB codec=marshal_copy type=visualization_msgs/MarkerArray n=100 received=300 shm=320 bad=0 cpu_us_per_msg=287.77 cb_us_p50=194.53 cb_us_p90=211.11 cb_us_p99=251.39 cb_us_max=307.73 lat_us_p50=479.45 lat_us_p90=539.75 lat_us_p99=583.60 lat_us_max=805.14 peak_rss_kib=289440
+RUN rep=2 type=MarkerArray size=100 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=100 wire_bytes=115493 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=124.01 cpu_us_per_msg=200.03 peak_rss_kib=288320
+SUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=100 received=300 shm=320 bad=0 cpu_us_per_msg=561.28 cb_us_p50=467.09 cb_us_p90=483.69 cb_us_p99=536.63 cb_us_max=591.96 lat_us_p50=753.15 lat_us_p90=797.14 lat_us_p99=1273.63 lat_us_max=1680.18 peak_rss_kib=289440
+RUN rep=2 type=MarkerArray size=100 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=visualization_msgs/MarkerArray n=100 wire_bytes=115493 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=131.53 cpu_us_per_msg=213.19 peak_rss_kib=288160
+SUB codec=marshal_direct type=visualization_msgs/MarkerArray n=100 received=300 shm=320 bad=0 cpu_us_per_msg=159.15 cb_us_p50=70.75 cb_us_p90=75.49 cb_us_p99=101.79 cb_us_max=107.72 lat_us_p50=364.55 lat_us_p90=420.97 lat_us_p99=885.47 lat_us_max=1113.37 peak_rss_kib=289120
+RUN rep=2 type=MarkerArray size=1000 codec=cdr rate=71.4 count=300
+PUB codec=cdr type=visualization_msgs/MarkerArray n=1000 wire_bytes=648005 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=480.05 cpu_us_per_msg=583.06 peak_rss_kib=288960
+SUB codec=cdr type=visualization_msgs/MarkerArray n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=1591.88 cb_us_p50=1426.17 cb_us_p90=1454.24 cb_us_p99=1583.07 cb_us_max=1630.80 lat_us_p50=2062.57 lat_us_p90=2158.69 lat_us_p99=2282.82 lat_us_max=2512.80 peak_rss_kib=290444
+RUN rep=2 type=MarkerArray size=1000 codec=marshal_copy rate=71.4 count=300
+PUB codec=marshal_copy type=visualization_msgs/MarkerArray n=1000 wire_bytes=1140593 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=1193.05 cpu_us_per_msg=1283.52 peak_rss_kib=291680
+SUB codec=marshal_copy type=visualization_msgs/MarkerArray n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=1953.36 cb_us_p50=1819.31 cb_us_p90=1870.19 cb_us_p99=2101.24 cb_us_max=2311.85 lat_us_p50=3192.31 lat_us_p90=36404.76 lat_us_p99=51757.76 lat_us_max=52890.58 peak_rss_kib=291220
+RUN rep=2 type=MarkerArray size=1000 codec=marshal_inplace rate=71.4 count=300
+PUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=1000 wire_bytes=1140593 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=1191.61 cpu_us_per_msg=1277.60 peak_rss_kib=291840
+SUB codec=marshal_inplace type=visualization_msgs/MarkerArray n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=4623.77 cb_us_p50=4510.94 cb_us_p90=4600.40 cb_us_p99=5162.88 cb_us_max=5674.94 lat_us_p50=5888.77 lat_us_p90=141987.43 lat_us_p99=207604.65 lat_us_max=214212.59 peak_rss_kib=289692
+RUN rep=2 type=MarkerArray size=1000 codec=marshal_direct rate=71.4 count=300
+PUB codec=marshal_direct type=visualization_msgs/MarkerArray n=1000 wire_bytes=1140593 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=1192.43 cpu_us_per_msg=1284.55 peak_rss_kib=291680
+SUB codec=marshal_direct type=visualization_msgs/MarkerArray n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=835.45 cb_us_p50=676.39 cb_us_p90=712.05 cb_us_p99=848.95 cb_us_max=1087.25 lat_us_p50=2036.14 lat_us_p90=2119.01 lat_us_p99=3535.54 lat_us_max=4070.01 peak_rss_kib=289532
+RUN rep=2 type=LaserScan size=360 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/LaserScan n=360 wire_bytes=2940 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=4.60 cpu_us_per_msg=79.23 peak_rss_kib=287680
+SUB codec=cdr type=sensor_msgs/LaserScan n=360 received=300 shm=320 bad=0 cpu_us_per_msg=98.27 cb_us_p50=3.40 cb_us_p90=8.31 cb_us_p99=12.29 cb_us_max=14.58 lat_us_p50=171.72 lat_us_p90=225.28 lat_us_p99=274.46 lat_us_max=534.38 peak_rss_kib=288800
+RUN rep=2 type=LaserScan size=360 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/LaserScan n=360 wire_bytes=3698 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=6.42 cpu_us_per_msg=81.41 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/LaserScan n=360 received=300 shm=320 bad=0 cpu_us_per_msg=94.54 cb_us_p50=5.12 cb_us_p90=9.09 cb_us_p99=12.21 cb_us_max=13.12 lat_us_p50=174.32 lat_us_p90=225.34 lat_us_p99=382.87 lat_us_max=833.90 peak_rss_kib=289280
+RUN rep=2 type=LaserScan size=360 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/LaserScan n=360 wire_bytes=3698 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.08 cpu_us_per_msg=82.91 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/LaserScan n=360 received=300 shm=320 bad=0 cpu_us_per_msg=99.18 cb_us_p50=3.49 cb_us_p90=6.59 cb_us_p99=11.28 cb_us_max=32.30 lat_us_p50=171.78 lat_us_p90=214.25 lat_us_p99=311.72 lat_us_max=813.98 peak_rss_kib=289280
+RUN rep=2 type=LaserScan size=360 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/LaserScan n=360 wire_bytes=3698 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=4.97 cpu_us_per_msg=80.31 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/LaserScan n=360 received=300 shm=320 bad=0 cpu_us_per_msg=94.93 cb_us_p50=1.84 cb_us_p90=3.80 cb_us_p99=5.88 cb_us_max=6.81 lat_us_p50=170.38 lat_us_p90=211.61 lat_us_p99=335.87 lat_us_max=2616.36 peak_rss_kib=289280
+RUN rep=2 type=LaserScan size=1440 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/LaserScan n=1440 wire_bytes=11580 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=5.39 cpu_us_per_msg=81.81 peak_rss_kib=287840
+SUB codec=cdr type=sensor_msgs/LaserScan n=1440 received=300 shm=320 bad=0 cpu_us_per_msg=94.00 cb_us_p50=3.79 cb_us_p90=6.24 cb_us_p99=11.68 cb_us_max=15.36 lat_us_p50=172.84 lat_us_p90=215.38 lat_us_p99=713.27 lat_us_max=1107.99 peak_rss_kib=288800
+RUN rep=2 type=LaserScan size=1440 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/LaserScan n=1440 wire_bytes=12370 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=5.80 cpu_us_per_msg=81.59 peak_rss_kib=288000
+SUB codec=marshal_copy type=sensor_msgs/LaserScan n=1440 received=300 shm=320 bad=0 cpu_us_per_msg=96.12 cb_us_p50=5.48 cb_us_p90=8.31 cb_us_p99=13.56 cb_us_max=15.01 lat_us_p50=173.64 lat_us_p90=227.19 lat_us_p99=534.18 lat_us_max=1594.24 peak_rss_kib=289280
+RUN rep=2 type=LaserScan size=1440 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/LaserScan n=1440 wire_bytes=12370 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.85 cpu_us_per_msg=88.99 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/LaserScan n=1440 received=300 shm=320 bad=0 cpu_us_per_msg=100.17 cb_us_p50=3.84 cb_us_p90=7.32 cb_us_p99=10.18 cb_us_max=10.97 lat_us_p50=176.94 lat_us_p90=235.73 lat_us_p99=305.81 lat_us_max=365.00 peak_rss_kib=289280
+RUN rep=2 type=LaserScan size=1440 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/LaserScan n=1440 wire_bytes=12370 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.08 cpu_us_per_msg=87.72 peak_rss_kib=288160
+SUB codec=marshal_direct type=sensor_msgs/LaserScan n=1440 received=300 shm=320 bad=0 cpu_us_per_msg=82.80 cb_us_p50=2.13 cb_us_p90=3.54 cb_us_p99=5.28 cb_us_max=29.39 lat_us_p50=174.04 lat_us_p90=213.10 lat_us_p99=812.24 lat_us_max=2729.84 peak_rss_kib=289120
+RUN rep=2 type=LaserScan size=10000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/LaserScan n=10000 wire_bytes=80060 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=15.66 cpu_us_per_msg=93.96 peak_rss_kib=287840
+SUB codec=cdr type=sensor_msgs/LaserScan n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=101.00 cb_us_p50=6.82 cb_us_p90=12.11 cb_us_p99=19.08 cb_us_max=26.77 lat_us_p50=185.72 lat_us_p90=233.08 lat_us_p99=308.52 lat_us_max=652.34 peak_rss_kib=288960
+RUN rep=2 type=LaserScan size=10000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/LaserScan n=10000 wire_bytes=80850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=16.59 cpu_us_per_msg=98.37 peak_rss_kib=288160
+SUB codec=marshal_copy type=sensor_msgs/LaserScan n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=104.23 cb_us_p50=9.47 cb_us_p90=14.06 cb_us_p99=17.85 cb_us_max=22.97 lat_us_p50=189.91 lat_us_p90=242.25 lat_us_p99=329.71 lat_us_max=701.48 peak_rss_kib=289280
+RUN rep=2 type=LaserScan size=10000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/LaserScan n=10000 wire_bytes=80850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=16.20 cpu_us_per_msg=96.03 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/LaserScan n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=99.94 cb_us_p50=6.32 cb_us_p90=8.44 cb_us_p99=16.46 cb_us_max=31.54 lat_us_p50=184.66 lat_us_p90=227.87 lat_us_p99=271.73 lat_us_max=307.61 peak_rss_kib=289280
+RUN rep=2 type=LaserScan size=10000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/LaserScan n=10000 wire_bytes=80850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=17.81 cpu_us_per_msg=99.80 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/LaserScan n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=97.43 cb_us_p50=4.64 cb_us_p90=6.23 cb_us_p99=8.42 cb_us_max=18.20 lat_us_p50=183.78 lat_us_p90=242.99 lat_us_p99=1046.67 lat_us_max=2531.06 peak_rss_kib=289280
+RUN rep=2 type=LaserScan size=100000 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=sensor_msgs/LaserScan n=100000 wire_bytes=800060 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=101.37 cpu_us_per_msg=186.03 peak_rss_kib=288480
+SUB codec=cdr type=sensor_msgs/LaserScan n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=186.05 cb_us_p50=46.80 cb_us_p90=58.03 cb_us_p99=80.56 cb_us_max=88.16 lat_us_p50=303.52 lat_us_p90=367.31 lat_us_p99=452.46 lat_us_max=735.98 peak_rss_kib=289600
+RUN rep=2 type=LaserScan size=100000 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/LaserScan n=100000 wire_bytes=800850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=102.75 cpu_us_per_msg=191.08 peak_rss_kib=288836
+SUB codec=marshal_copy type=sensor_msgs/LaserScan n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=349.93 cb_us_p50=204.97 cb_us_p90=251.27 cb_us_p99=307.83 cb_us_max=318.27 lat_us_p50=468.26 lat_us_p90=561.87 lat_us_p99=871.36 lat_us_max=1530.40 peak_rss_kib=290104
+RUN rep=2 type=LaserScan size=100000 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/LaserScan n=100000 wire_bytes=800850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=103.13 cpu_us_per_msg=188.92 peak_rss_kib=288896
+SUB codec=marshal_inplace type=sensor_msgs/LaserScan n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=170.66 cb_us_p50=32.80 cb_us_p90=39.95 cb_us_p99=71.08 cb_us_max=108.36 lat_us_p50=295.27 lat_us_p90=341.34 lat_us_p99=393.37 lat_us_max=459.67 peak_rss_kib=289216
+RUN rep=2 type=LaserScan size=100000 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/LaserScan n=100000 wire_bytes=800850 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=103.95 cpu_us_per_msg=198.48 peak_rss_kib=288844
+SUB codec=marshal_direct type=sensor_msgs/LaserScan n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=165.39 cb_us_p50=28.11 cb_us_p90=37.88 cb_us_p99=53.94 cb_us_max=56.56 lat_us_p50=294.66 lat_us_p90=346.61 lat_us_p99=703.89 lat_us_max=953.16 peak_rss_kib=289216
+RUN rep=2 type=OccupancyGrid size=10000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=nav_msgs/OccupancyGrid n=10000 wire_bytes=10104 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=8.42 cpu_us_per_msg=88.61 peak_rss_kib=287680
+SUB codec=cdr type=nav_msgs/OccupancyGrid n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=97.81 cb_us_p50=4.25 cb_us_p90=11.34 cb_us_p99=13.36 cb_us_max=28.57 lat_us_p50=175.57 lat_us_p90=242.95 lat_us_p99=810.17 lat_us_max=1752.92 peak_rss_kib=288800
+RUN rep=2 type=OccupancyGrid size=10000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=10000 wire_bytes=10903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.10 cpu_us_per_msg=87.27 peak_rss_kib=288160
+SUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=100.48 cb_us_p50=6.34 cb_us_p90=13.55 cb_us_p99=24.76 cb_us_max=29.85 lat_us_p50=177.01 lat_us_p90=242.22 lat_us_p99=528.22 lat_us_max=1639.85 peak_rss_kib=289440
+RUN rep=2 type=OccupancyGrid size=10000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=10000 wire_bytes=10903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.82 cpu_us_per_msg=86.37 peak_rss_kib=288000
+SUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=99.21 cb_us_p50=4.54 cb_us_p90=8.75 cb_us_p99=10.76 cb_us_max=15.97 lat_us_p50=175.62 lat_us_p90=237.60 lat_us_p99=451.24 lat_us_max=2368.40 peak_rss_kib=289280
+RUN rep=2 type=OccupancyGrid size=10000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=10000 wire_bytes=10903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=7.93 cpu_us_per_msg=89.59 peak_rss_kib=288160
+SUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=85.30 cb_us_p50=2.59 cb_us_p90=4.73 cb_us_p99=6.91 cb_us_max=12.51 lat_us_p50=175.62 lat_us_p90=221.55 lat_us_p99=472.57 lat_us_max=604.49 peak_rss_kib=289120
+RUN rep=2 type=OccupancyGrid size=250000 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=nav_msgs/OccupancyGrid n=250000 wire_bytes=250104 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=37.63 cpu_us_per_msg=130.65 peak_rss_kib=288000
+SUB codec=cdr type=nav_msgs/OccupancyGrid n=250000 received=300 shm=320 bad=0 cpu_us_per_msg=156.40 cb_us_p50=15.46 cb_us_p90=26.29 cb_us_p99=36.50 cb_us_max=45.52 lat_us_p50=212.14 lat_us_p90=279.24 lat_us_p99=339.62 lat_us_max=925.11 peak_rss_kib=289280
+RUN rep=2 type=OccupancyGrid size=250000 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=250000 wire_bytes=250903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=38.38 cpu_us_per_msg=133.32 peak_rss_kib=288480
+SUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=250000 received=300 shm=320 bad=0 cpu_us_per_msg=160.79 cb_us_p50=20.99 cb_us_p90=32.55 cb_us_p99=34.84 cb_us_max=52.11 lat_us_p50=218.28 lat_us_p90=290.56 lat_us_p99=412.07 lat_us_max=1385.23 peak_rss_kib=289540
+RUN rep=2 type=OccupancyGrid size=250000 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=250000 wire_bytes=250903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=38.64 cpu_us_per_msg=129.11 peak_rss_kib=288480
+SUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=250000 received=300 shm=320 bad=0 cpu_us_per_msg=146.98 cb_us_p50=13.78 cb_us_p90=17.35 cb_us_p99=21.20 cb_us_max=27.05 lat_us_p50=211.93 lat_us_p90=263.00 lat_us_p99=457.81 lat_us_max=659.44 peak_rss_kib=289224
+RUN rep=2 type=OccupancyGrid size=250000 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=250000 wire_bytes=250903 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=37.13 cpu_us_per_msg=125.99 peak_rss_kib=288480
+SUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=250000 received=300 shm=320 bad=0 cpu_us_per_msg=148.16 cb_us_p50=10.60 cb_us_p90=13.95 cb_us_p99=33.02 cb_us_max=41.45 lat_us_p50=207.54 lat_us_p90=266.31 lat_us_p99=441.88 lat_us_max=916.39 peak_rss_kib=289064
+RUN rep=2 type=OccupancyGrid size=4000000 codec=cdr rate=30.0 count=150
+PUB codec=cdr type=nav_msgs/OccupancyGrid n=4000000 wire_bytes=4000104 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=0 encode_us=230.21 cpu_us_per_msg=396.68 peak_rss_kib=291840
+SUB codec=cdr type=nav_msgs/OccupancyGrid n=4000000 received=150 shm=170 bad=0 cpu_us_per_msg=742.35 cb_us_p50=390.54 cb_us_p90=441.97 cb_us_p99=673.09 cb_us_max=673.11 lat_us_p50=786.24 lat_us_p90=996.02 lat_us_p99=1251.85 lat_us_max=1295.31 peak_rss_kib=292800
+RUN rep=2 type=OccupancyGrid size=4000000 codec=marshal_copy rate=30.0 count=150
+PUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=4000000 wire_bytes=4000951 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=229.34 cpu_us_per_msg=386.97 peak_rss_kib=295840
+SUB codec=marshal_copy type=nav_msgs/OccupancyGrid n=4000000 received=150 shm=170 bad=0 cpu_us_per_msg=900.03 cb_us_p50=563.91 cb_us_p90=648.36 cb_us_p99=877.55 cb_us_max=898.31 lat_us_p50=948.90 lat_us_p90=1128.21 lat_us_p99=1299.29 lat_us_max=1332.87 peak_rss_kib=293224
+RUN rep=2 type=OccupancyGrid size=4000000 codec=marshal_inplace rate=30.0 count=150
+PUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=4000000 wire_bytes=4000951 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=228.31 cpu_us_per_msg=388.50 peak_rss_kib=295840
+SUB codec=marshal_inplace type=nav_msgs/OccupancyGrid n=4000000 received=150 shm=170 bad=0 cpu_us_per_msg=535.54 cb_us_p50=194.99 cb_us_p90=218.54 cb_us_p99=312.82 cb_us_max=321.60 lat_us_p50=595.48 lat_us_p90=774.78 lat_us_p99=875.87 lat_us_max=1191.95 peak_rss_kib=289228
+RUN rep=2 type=OccupancyGrid size=4000000 codec=marshal_direct rate=30.0 count=150
+PUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=4000000 wire_bytes=4000951 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=229.88 cpu_us_per_msg=393.59 peak_rss_kib=295840
+SUB codec=marshal_direct type=nav_msgs/OccupancyGrid n=4000000 received=150 shm=170 bad=0 cpu_us_per_msg=520.85 cb_us_p50=191.21 cb_us_p90=249.07 cb_us_p99=354.52 cb_us_max=372.96 lat_us_p50=590.01 lat_us_p90=784.58 lat_us_p99=1417.24 lat_us_max=1612.71 peak_rss_kib=289064
+RUN rep=2 type=PointCloud2 size=1000 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/PointCloud2 n=1000 wire_bytes=16141 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=8.84 cpu_us_per_msg=90.37 peak_rss_kib=287680
+SUB codec=cdr type=sensor_msgs/PointCloud2 n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=96.85 cb_us_p50=5.34 cb_us_p90=12.59 cb_us_p99=14.73 cb_us_max=16.03 lat_us_p50=175.09 lat_us_p90=243.46 lat_us_p99=826.41 lat_us_max=1476.28 peak_rss_kib=288800
+RUN rep=2 type=PointCloud2 size=1000 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=1000 wire_bytes=16927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=10.34 cpu_us_per_msg=88.75 peak_rss_kib=288160
+SUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=95.86 cb_us_p50=7.22 cb_us_p90=10.44 cb_us_p99=15.78 cb_us_max=33.92 lat_us_p50=179.90 lat_us_p90=230.16 lat_us_p99=473.42 lat_us_max=1567.37 peak_rss_kib=289280
+RUN rep=2 type=PointCloud2 size=1000 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=1000 wire_bytes=16927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=8.70 cpu_us_per_msg=83.36 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=96.18 cb_us_p50=5.09 cb_us_p90=7.39 cb_us_p99=9.68 cb_us_max=10.37 lat_us_p50=176.20 lat_us_p90=220.93 lat_us_p99=289.42 lat_us_max=354.69 peak_rss_kib=289280
+RUN rep=2 type=PointCloud2 size=1000 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=1000 wire_bytes=16927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=9.89 cpu_us_per_msg=88.04 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=1000 received=300 shm=320 bad=0 cpu_us_per_msg=95.69 cb_us_p50=2.66 cb_us_p90=3.51 cb_us_p99=7.28 cb_us_max=17.14 lat_us_p50=173.00 lat_us_p90=212.91 lat_us_p99=556.37 lat_us_max=892.51 peak_rss_kib=289280
+RUN rep=2 type=PointCloud2 size=10000 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=sensor_msgs/PointCloud2 n=10000 wire_bytes=160141 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=25.73 cpu_us_per_msg=119.48 peak_rss_kib=287840
+SUB codec=cdr type=sensor_msgs/PointCloud2 n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=151.84 cb_us_p50=12.40 cb_us_p90=21.62 cb_us_p99=25.05 cb_us_max=33.98 lat_us_p50=198.85 lat_us_p90=266.20 lat_us_p99=413.85 lat_us_max=1647.78 peak_rss_kib=288960
+RUN rep=2 type=PointCloud2 size=10000 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=10000 wire_bytes=160927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=27.11 cpu_us_per_msg=120.45 peak_rss_kib=288320
+SUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=149.83 cb_us_p50=15.93 cb_us_p90=25.01 cb_us_p99=33.86 cb_us_max=42.13 lat_us_p50=201.92 lat_us_p90=257.17 lat_us_p99=556.96 lat_us_max=1421.72 peak_rss_kib=289600
+RUN rep=2 type=PointCloud2 size=10000 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=10000 wire_bytes=160927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=28.05 cpu_us_per_msg=117.93 peak_rss_kib=288480
+SUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=147.09 cb_us_p50=10.56 cb_us_p90=12.28 cb_us_p99=14.88 cb_us_max=15.44 lat_us_p50=198.56 lat_us_p90=251.23 lat_us_p99=488.86 lat_us_max=953.88 peak_rss_kib=289280
+RUN rep=2 type=PointCloud2 size=10000 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=10000 wire_bytes=160927 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=28.89 cpu_us_per_msg=119.24 peak_rss_kib=288320
+SUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=10000 received=300 shm=320 bad=0 cpu_us_per_msg=145.74 cb_us_p50=7.67 cb_us_p90=9.19 cb_us_p99=21.12 cb_us_max=32.67 lat_us_p50=194.13 lat_us_p90=258.05 lat_us_p99=738.63 lat_us_max=1160.68 peak_rss_kib=289120
+RUN rep=2 type=PointCloud2 size=100000 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=sensor_msgs/PointCloud2 n=100000 wire_bytes=1600141 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=86.91 cpu_us_per_msg=176.87 peak_rss_kib=289280
+SUB codec=cdr type=sensor_msgs/PointCloud2 n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=300.00 cb_us_p50=157.24 cb_us_p90=168.22 cb_us_p99=273.20 cb_us_max=450.28 lat_us_p50=418.19 lat_us_p90=490.62 lat_us_p99=674.44 lat_us_max=720.99 peak_rss_kib=290400
+RUN rep=2 type=PointCloud2 size=100000 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=100000 wire_bytes=1600935 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=93.75 cpu_us_per_msg=188.35 peak_rss_kib=290880
+SUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=351.88 cb_us_p50=206.46 cb_us_p90=243.10 cb_us_p99=332.84 cb_us_max=373.63 lat_us_p50=464.19 lat_us_p90=595.17 lat_us_p99=855.90 lat_us_max=1213.19 peak_rss_kib=292256
+RUN rep=2 type=PointCloud2 size=100000 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=100000 wire_bytes=1600935 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=92.01 cpu_us_per_msg=179.78 peak_rss_kib=291040
+SUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=220.06 cb_us_p50=79.91 cb_us_p90=86.17 cb_us_p99=127.02 cb_us_max=270.18 lat_us_p50=339.38 lat_us_p90=411.94 lat_us_p99=503.41 lat_us_max=610.26 peak_rss_kib=289220
+RUN rep=2 type=PointCloud2 size=100000 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=100000 wire_bytes=1600935 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=93.70 cpu_us_per_msg=189.11 peak_rss_kib=291040
+SUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=100000 received=300 shm=320 bad=0 cpu_us_per_msg=213.89 cb_us_p50=77.92 cb_us_p90=87.77 cb_us_p99=134.34 cb_us_max=194.96 lat_us_p50=344.05 lat_us_p90=439.52 lat_us_p99=919.97 lat_us_max=2398.30 peak_rss_kib=289056
+RUN rep=2 type=PointCloud2 size=1000000 codec=cdr rate=10.0 count=100
+PUB codec=cdr type=sensor_msgs/PointCloud2 n=1000000 wire_bytes=16000141 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=0 encode_us=783.89 cpu_us_per_msg=1099.19 peak_rss_kib=303360
+SUB codec=cdr type=sensor_msgs/PointCloud2 n=1000000 received=100 shm=120 bad=0 cpu_us_per_msg=2507.99 cb_us_p50=1536.78 cb_us_p90=1630.42 cb_us_p99=5542.15 cb_us_max=5542.15 lat_us_p50=2496.01 lat_us_p90=2981.85 lat_us_p99=6503.03 lat_us_max=6503.03 peak_rss_kib=335840
+RUN rep=2 type=PointCloud2 size=1000000 codec=marshal_copy rate=10.0 count=100
+PUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=1000000 wire_bytes=16000967 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=802.72 cpu_us_per_msg=1123.61 peak_rss_kib=319200
+SUB codec=marshal_copy type=sensor_msgs/PointCloud2 n=1000000 received=100 shm=120 bad=0 cpu_us_per_msg=3230.32 cb_us_p50=2326.39 cb_us_p90=2425.94 cb_us_p99=5273.33 cb_us_max=5273.33 lat_us_p50=3297.44 lat_us_p90=3667.17 lat_us_p99=6260.74 lat_us_max=6260.74 peak_rss_kib=336100
+RUN rep=2 type=PointCloud2 size=1000000 codec=marshal_inplace rate=10.0 count=100
+PUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=1000000 wire_bytes=16000967 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=775.65 cpu_us_per_msg=1095.27 peak_rss_kib=319040
+SUB codec=marshal_inplace type=sensor_msgs/PointCloud2 n=1000000 received=100 shm=120 bad=0 cpu_us_per_msg=1676.44 cb_us_p50=742.17 cb_us_p90=816.12 cb_us_p99=1109.00 cb_us_max=1109.00 lat_us_p50=1705.74 lat_us_p90=1902.55 lat_us_p99=2492.58 lat_us_max=2492.58 peak_rss_kib=289380
+RUN rep=2 type=PointCloud2 size=1000000 codec=marshal_direct rate=10.0 count=100
+PUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=1000000 wire_bytes=16000967 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=766.46 cpu_us_per_msg=1082.83 peak_rss_kib=319040
+SUB codec=marshal_direct type=sensor_msgs/PointCloud2 n=1000000 received=100 shm=120 bad=0 cpu_us_per_msg=1667.34 cb_us_p50=751.55 cb_us_p90=782.38 cb_us_p99=904.97 cb_us_max=904.97 lat_us_p50=1701.20 lat_us_p90=1782.51 lat_us_p99=2373.01 lat_us_max=2373.01 peak_rss_kib=289380
+RUN rep=2 type=Image size=19200 codec=cdr rate=200.0 count=300
+PUB codec=cdr type=sensor_msgs/Image n=19200 wire_bytes=57660 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=11.10 cpu_us_per_msg=90.29 peak_rss_kib=287840
+SUB codec=cdr type=sensor_msgs/Image n=19200 received=300 shm=320 bad=0 cpu_us_per_msg=96.73 cb_us_p50=5.68 cb_us_p90=10.21 cb_us_p99=13.78 cb_us_max=24.98 lat_us_p50=178.86 lat_us_p90=230.19 lat_us_p99=298.50 lat_us_max=942.90 peak_rss_kib=288960
+RUN rep=2 type=Image size=19200 codec=marshal_copy rate=200.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/Image n=19200 wire_bytes=58247 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=13.44 cpu_us_per_msg=88.65 peak_rss_kib=288160
+SUB codec=marshal_copy type=sensor_msgs/Image n=19200 received=300 shm=320 bad=0 cpu_us_per_msg=97.21 cb_us_p50=8.24 cb_us_p90=12.90 cb_us_p99=17.59 cb_us_max=34.67 lat_us_p50=183.33 lat_us_p90=237.37 lat_us_p99=295.86 lat_us_max=370.77 peak_rss_kib=289120
+RUN rep=2 type=Image size=19200 codec=marshal_inplace rate=200.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/Image n=19200 wire_bytes=58247 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=12.00 cpu_us_per_msg=88.68 peak_rss_kib=288000
+SUB codec=marshal_inplace type=sensor_msgs/Image n=19200 received=300 shm=320 bad=0 cpu_us_per_msg=99.14 cb_us_p50=4.95 cb_us_p90=7.77 cb_us_p99=11.82 cb_us_max=31.80 lat_us_p50=178.85 lat_us_p90=229.70 lat_us_p99=268.34 lat_us_max=441.36 peak_rss_kib=289120
+RUN rep=2 type=Image size=19200 codec=marshal_direct rate=200.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/Image n=19200 wire_bytes=58247 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=12.85 cpu_us_per_msg=89.31 peak_rss_kib=288000
+SUB codec=marshal_direct type=sensor_msgs/Image n=19200 received=300 shm=320 bad=0 cpu_us_per_msg=91.46 cb_us_p50=3.79 cb_us_p90=5.14 cb_us_p99=7.31 cb_us_max=8.33 lat_us_p50=176.97 lat_us_p90=218.33 lat_us_p99=414.82 lat_us_max=1940.23 peak_rss_kib=288960
+RUN rep=2 type=Image size=307200 codec=cdr rate=100.0 count=300
+PUB codec=cdr type=sensor_msgs/Image n=307200 wire_bytes=921660 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=0 encode_us=110.80 cpu_us_per_msg=202.08 peak_rss_kib=288640
+SUB codec=cdr type=sensor_msgs/Image n=307200 received=300 shm=320 bad=0 cpu_us_per_msg=192.96 cb_us_p50=55.72 cb_us_p90=70.05 cb_us_p99=97.12 cb_us_max=132.07 lat_us_p50=322.24 lat_us_p90=386.37 lat_us_p99=1013.14 lat_us_max=1467.07 peak_rss_kib=289924
+RUN rep=2 type=Image size=307200 codec=marshal_copy rate=100.0 count=300
+PUB codec=marshal_copy type=sensor_msgs/Image n=307200 wire_bytes=922215 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=111.74 cpu_us_per_msg=202.73 peak_rss_kib=288800
+SUB codec=marshal_copy type=sensor_msgs/Image n=307200 received=300 shm=320 bad=0 cpu_us_per_msg=208.56 cb_us_p50=74.48 cb_us_p90=89.18 cb_us_p99=105.46 cb_us_max=142.40 lat_us_p50=340.50 lat_us_p90=411.92 lat_us_p99=618.33 lat_us_max=1023.12 peak_rss_kib=290116
+RUN rep=2 type=Image size=307200 codec=marshal_inplace rate=100.0 count=300
+PUB codec=marshal_inplace type=sensor_msgs/Image n=307200 wire_bytes=922215 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=112.71 cpu_us_per_msg=203.65 peak_rss_kib=289052
+SUB codec=marshal_inplace type=sensor_msgs/Image n=307200 received=300 shm=320 bad=0 cpu_us_per_msg=167.92 cb_us_p50=33.51 cb_us_p90=44.30 cb_us_p99=81.11 cb_us_max=96.14 lat_us_p50=304.77 lat_us_p90=368.93 lat_us_p99=683.43 lat_us_max=881.93 peak_rss_kib=288996
+RUN rep=2 type=Image size=307200 codec=marshal_direct rate=100.0 count=300
+PUB codec=marshal_direct type=sensor_msgs/Image n=307200 wire_bytes=922215 shm_msgs=320 net_msgs=0 alloc_fail=0 retries=1 encode_us=114.68 cpu_us_per_msg=211.15 peak_rss_kib=288896
+SUB codec=marshal_direct type=sensor_msgs/Image n=307200 received=300 shm=320 bad=0 cpu_us_per_msg=162.78 cb_us_p50=34.54 cb_us_p90=42.33 cb_us_p99=67.11 cb_us_max=87.26 lat_us_p50=311.26 lat_us_p90=376.98 lat_us_p99=615.12 lat_us_max=860.57 peak_rss_kib=288992
+RUN rep=2 type=Image size=2073600 codec=cdr rate=30.0 count=150
+PUB codec=cdr type=sensor_msgs/Image n=2073600 wire_bytes=6220860 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=0 encode_us=314.18 cpu_us_per_msg=473.26 peak_rss_kib=293760
+SUB codec=cdr type=sensor_msgs/Image n=2073600 received=150 shm=170 bad=0 cpu_us_per_msg=948.65 cb_us_p50=601.81 cb_us_p90=653.03 cb_us_p99=976.06 cb_us_max=1057.49 lat_us_p50=1064.01 lat_us_p90=1368.99 lat_us_p99=1695.66 lat_us_max=1773.86 peak_rss_kib=294880
+RUN rep=2 type=Image size=2073600 codec=marshal_copy rate=30.0 count=150
+PUB codec=marshal_copy type=sensor_msgs/Image n=2073600 wire_bytes=6221415 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=326.63 cpu_us_per_msg=486.23 peak_rss_kib=297760
+SUB codec=marshal_copy type=sensor_msgs/Image n=2073600 received=150 shm=170 bad=0 cpu_us_per_msg=1229.19 cb_us_p50=881.94 cb_us_p90=1012.90 cb_us_p99=1409.53 cb_us_max=1455.40 lat_us_p50=1369.76 lat_us_p90=1664.83 lat_us_p99=2043.95 lat_us_max=2094.60 peak_rss_kib=295232
+RUN rep=2 type=Image size=2073600 codec=marshal_inplace rate=30.0 count=150
+PUB codec=marshal_inplace type=sensor_msgs/Image n=2073600 wire_bytes=6221415 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=308.92 cpu_us_per_msg=468.32 peak_rss_kib=297760
+SUB codec=marshal_inplace type=sensor_msgs/Image n=2073600 received=150 shm=170 bad=0 cpu_us_per_msg=623.51 cb_us_p50=293.77 cb_us_p90=309.40 cb_us_p99=467.16 cb_us_max=512.10 lat_us_p50=762.54 lat_us_p90=987.07 lat_us_p99=2132.56 lat_us_max=2287.72 peak_rss_kib=289156
+RUN rep=2 type=Image size=2073600 codec=marshal_direct rate=30.0 count=150
+PUB codec=marshal_direct type=sensor_msgs/Image n=2073600 wire_bytes=6221415 shm_msgs=170 net_msgs=0 alloc_fail=0 retries=1 encode_us=317.89 cpu_us_per_msg=486.97 peak_rss_kib=297760
+SUB codec=marshal_direct type=sensor_msgs/Image n=2073600 received=150 shm=170 bad=0 cpu_us_per_msg=643.45 cb_us_p50=292.83 cb_us_p90=339.19 cb_us_p99=474.86 cb_us_max=475.51 lat_us_p50=770.66 lat_us_p90=1041.79 lat_us_p99=1379.99 lat_us_max=2145.22 peak_rss_kib=288992
+RUN rep=2 type=Image size=8294400 codec=cdr rate=10.0 count=100
+PUB codec=cdr type=sensor_msgs/Image n=8294400 wire_bytes=24883260 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=0 encode_us=1028.04 cpu_us_per_msg=1346.07 peak_rss_kib=312000
+SUB codec=cdr type=sensor_msgs/Image n=8294400 received=100 shm=120 bad=0 cpu_us_per_msg=3171.42 cb_us_p50=2229.41 cb_us_p90=2283.11 cb_us_p99=8129.83 cb_us_max=8129.83 lat_us_p50=3429.86 lat_us_p90=3626.95 lat_us_p99=9379.00 lat_us_max=9379.00 peak_rss_kib=337604
+RUN rep=2 type=Image size=8294400 codec=marshal_copy rate=10.0 count=100
+PUB codec=marshal_copy type=sensor_msgs/Image n=8294400 wire_bytes=24883847 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=1037.30 cpu_us_per_msg=1353.62 peak_rss_kib=334240
+SUB codec=marshal_copy type=sensor_msgs/Image n=8294400 received=100 shm=120 bad=0 cpu_us_per_msg=4397.45 cb_us_p50=3489.45 cb_us_p90=3627.94 cb_us_p99=7784.09 cb_us_max=7784.09 lat_us_p50=4701.94 lat_us_p90=4995.37 lat_us_p99=8948.99 lat_us_max=8948.99 peak_rss_kib=337796
+RUN rep=2 type=Image size=8294400 codec=marshal_inplace rate=10.0 count=100
+PUB codec=marshal_inplace type=sensor_msgs/Image n=8294400 wire_bytes=24883847 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=1024.59 cpu_us_per_msg=1345.98 peak_rss_kib=334240
+SUB codec=marshal_inplace type=sensor_msgs/Image n=8294400 received=100 shm=120 bad=0 cpu_us_per_msg=2061.46 cb_us_p50=1168.57 cb_us_p90=1201.06 cb_us_p99=1733.81 cb_us_max=1733.81 lat_us_p50=2351.17 lat_us_p90=2564.88 lat_us_p99=3340.20 lat_us_max=3340.20 peak_rss_kib=289156
+RUN rep=2 type=Image size=8294400 codec=marshal_direct rate=10.0 count=100
+PUB codec=marshal_direct type=sensor_msgs/Image n=8294400 wire_bytes=24883847 shm_msgs=120 net_msgs=0 alloc_fail=0 retries=1 encode_us=1040.35 cpu_us_per_msg=1349.74 peak_rss_kib=334240
+SUB codec=marshal_direct type=sensor_msgs/Image n=8294400 received=100 shm=120 bad=0 cpu_us_per_msg=2052.14 cb_us_p50=1151.76 cb_us_p90=1191.96 cb_us_p99=1454.50 cb_us_max=1454.50 lat_us_p50=2351.50 lat_us_p90=2618.80 lat_us_p99=3464.87 lat_us_max=3464.87 peak_rss_kib=289156

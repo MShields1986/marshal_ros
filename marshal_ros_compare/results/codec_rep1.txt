@@ -1,0 +1,38 @@
+type                                  size   CDR bytes   Marshal B |   pub CDR   pub Msh |   sub CDR  copy-out  in-place    direct    attach      walk | check
+std_msgs/String                   16 chars          25         115 |      0.04      0.13 |      0.06      0.20      0.05      0.04      0.03      0.02 | ok
+std_msgs/String                  256 chars         265         355 |      0.04      0.13 |      0.07      0.21      0.05      0.05      0.03      0.02 | ok
+std_msgs/String                 4096 chars        4105        4195 |      0.08      0.19 |      0.19      0.32      0.12      0.11      0.03      0.07 | ok
+std_msgs/String                 65536 chars       65545       65635 |      1.46      2.47 |      3.21      3.17      1.37      1.35      0.03      0.90 | ok
+std_msgs/String                 1048576 chars     1048585     1048675 |     42.31     61.93 |     89.35     76.91     22.81     23.81      0.03     15.33 | ok
+geometry_msgs/PoseStamped            fixed          76         567 |      0.07      0.21 |      0.11      1.16      0.40      0.18      0.08      0.05 | ok
+sensor_msgs/Imu                      fixed         324         898 |      0.09      0.27 |      0.15      1.36      0.59      0.19      0.07      0.06 | ok
+nav_msgs/Odometry                    fixed         724        1792 |      0.12      0.42 |      0.22      2.23      1.00      0.33      0.13      0.08 | ok
+sensor_msgs/JointState            6 joints         292        1063 |      0.11      0.64 |      0.52      1.72      0.53      0.23      0.10      0.09 | ok
+sensor_msgs/JointState           30 joints        1332        2736 |      0.32      1.70 |      1.74      3.36      1.02      0.52      0.10      0.23 | ok
+sensor_msgs/JointState          100 joints        4412        7642 |      0.88      4.67 |      6.35      8.25      2.56      1.27      0.10      0.65 | ok
+sensor_msgs/JointState          1000 joints       44012       70690 |      8.47     41.06 |     57.85     68.02     21.78     11.37      0.10      6.35 | ok
+tf2_msgs/TFMessage              1 transforms         100         826 |      0.08      0.30 |      0.23      1.65      0.50      0.23      0.09      0.06 | ok
+tf2_msgs/TFMessage              10 transforms         964        2885 |      0.60      1.96 |      2.12      4.33      4.07      1.25      0.10      0.43 | ok
+tf2_msgs/TFMessage              100 transforms        9604       23225 |      5.94     19.94 |     19.82     30.03     40.69     11.40      0.10      3.94 | ok
+tf2_msgs/TFMessage              1000 transforms       96004      227525 |     58.66    194.12 |    195.60    281.14    406.69    112.96      0.10     38.09 | ok
+visualization_msgs/MarkerArray   1 markers         653        2695 |      0.51      1.28 |      1.49      5.40      4.85      1.01      0.26      0.44 | ok
+visualization_msgs/MarkerArray  10 markers        6485       12970 |      4.61     12.06 |     14.68     22.40     46.11      7.77      0.28      4.20 | ok
+visualization_msgs/MarkerArray  100 markers       64805      115390 |     47.69    117.99 |    141.88    185.51    461.51     75.80      0.28     42.27 | ok
+visualization_msgs/MarkerArray  1000 markers      648005     1140490 |    480.55   1228.04 |   1447.31   1890.55   4669.20    762.44      0.28    424.11 | ok
+sensor_msgs/LaserScan           360 points        2940        3488 |      0.09      0.36 |      0.27      1.35      0.57      0.21      0.09      0.10 | ok
+sensor_msgs/LaserScan           1440 points       11580       12160 |      0.14      0.38 |      0.43      1.57      0.64      0.32      0.09      0.24 | ok
+sensor_msgs/LaserScan           10000 points       80060       80640 |      1.32      1.58 |      2.19      4.28      1.28      0.97      0.09      0.85 | ok
+sensor_msgs/LaserScan           100000 points      800060      800640 |     21.66     20.82 |     30.11     39.55      8.61      8.33      0.09     11.54 | ok
+nav_msgs/OccupancyGrid          10000 cells       10104       10832 |      0.17      0.42 |      0.38      1.98      0.75      0.35      0.09      0.18 | ok
+nav_msgs/OccupancyGrid          250000 cells      250104      250832 |      4.16      4.54 |      6.95     12.20      2.94      2.65      0.10      3.68 | ok
+nav_msgs/OccupancyGrid          4000000 cells     4000104     4000832 |     98.68     98.97 |    283.19    372.23     64.96     65.42      0.10     64.98 | ok
+sensor_msgs/PointCloud2         1000 points       16141       16832 |      0.23      0.64 |      0.80      2.26      1.10      0.52      0.10      0.38 | ok
+sensor_msgs/PointCloud2         10000 points      160141      160832 |      2.60      3.15 |      4.74      7.91      2.40      2.61      0.11      1.79 | ok
+sensor_msgs/PointCloud2         100000 points     1600141     1600832 |     38.45     39.40 |    120.22    151.95     22.23     22.13      0.11     24.32 | ok
+sensor_msgs/PointCloud2         1000000 points    16000141    16000832 |    417.10    429.26 |   1191.94   1957.34    289.43    292.58      0.10    304.30 | ok
+sensor_msgs/Image                  160x120       57660       58112 |      0.94      1.24 |      1.66      3.47      0.93      0.75      0.08      0.63 | ok
+sensor_msgs/Image                  640x480      921660      922112 |     28.08     26.86 |     40.17     52.30      9.79      9.83      0.09     10.75 | ok
+sensor_msgs/Image                1920x1080     6220860     6221312 |    161.66    156.27 |    444.07    584.77    102.32    102.62      0.06    102.55 | ok
+sensor_msgs/Image                3840x2160    24883260    24883712 |    799.94    786.25 |   2079.47   3201.53    689.54    690.36      0.06    693.42 | ok
+
+0 failure(s)
