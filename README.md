@@ -11,8 +11,10 @@ repository and is pulled into the workspace with vcstool.
 |---|---|
 | `marshal_msg_schemas` | header-only: C structs laid out like rosidl_generator_c output plus Marshal schema text for `geometry_msgs/PoseStamped`, `sensor_msgs/Image`, `sensor_msgs/PointCloud2` |
 | `marshal_ros_bench` | `step1_roundtrip`, `step2_shm` (CTest), `pubprof`, `split_inbuf`, `zbench` + scripts, recorded results |
+| `marshal_ros_compare` | broad comparison on real ROS 2 Humble messages (11 types, size sweeps): Marshal schemas generated from rosidl introspection, in-process codec benchmark, Zenoh SHM end-to-end benchmark; see its README and `results/RESULTS.md` |
 
-Plain CMake packages (no ROS build dependency); colcon builds them in dependency order.
+`marshal_msg_schemas` and `marshal_ros_bench` are plain CMake packages with no ROS build dependency.
+`marshal_ros_compare` needs a sourced ROS 2 environment. colcon builds them in dependency order.
 
 ## Build
 
