@@ -1,0 +1,9 @@
+	for(i = 0; i < buffers->type_count; i++) /* PATCH 3: record the computed C size/alignment so nested-by-value structs are laid out correctly (was a dead lookup) */
+	{
+		if(buffers->types[i].shared.member.type_id == member->type)
+		{
+			buffers->types[i].shared.member.size = (uint32)sum.size_of;
+			buffers->types[i].shared.member.alignment = (uint8)sum.alignment;
+		}
+	}
+	member->size_of = sum.size_of;

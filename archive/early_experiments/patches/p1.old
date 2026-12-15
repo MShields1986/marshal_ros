@@ -1,0 +1,6 @@
+			m->member_count = 1;
+			m->indirection_expressions = NULL;
+
+		} else
+		{
+			printf("Marshal ERROR: Unexpected character

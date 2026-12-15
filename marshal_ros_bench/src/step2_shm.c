@@ -1,7 +1,8 @@
-/* Step 2: real POSIX shared memory, two processes.
-   Publisher: ROS-shaped C struct -> Marshal (transform) -> serialize into shm segment.
-   Subscriber (forked, maps the segment at a different address): static handle (verify) ->
-   zero-copy reads -> optional copy-out to C struct. Then in-place update and growth experiments.
+/* Step 2: two processes with POSIX shared memory.
+   Publisher: C struct with the ROS layout -> Marshal (transform) -> serialize into the SHM segment.
+   Subscriber: static handle (verify) -> zero-copy reads -> optional copy into a C struct. The subscriber is
+   a fork of the publisher. It maps the segment at a different address.
+   The program then does tests that update data in position and tests that make a message larger.
    usage: step2_shm [image_w image_h cloud_points iterations] */
 #define _GNU_SOURCE
 #include <stdio.h>
@@ -33,7 +34,7 @@ typedef struct {
 	MsgKind kind;
 	const char *name, *schema;
 	void *c_msg; size_t c_size;
-	uint8_t *payload; size_t payload_size; /* bulk data (NULL for pose) */
+	uint8_t *payload; size_t payload_size; /* large data array (NULL for pose) */
 	sensor_msgs_Image img; sensor_msgs_PointCloud2 cloud; geometry_msgs_PoseStamped pose;
 	sensor_msgs_PointField fields[4];
 } Msg;
@@ -69,7 +70,7 @@ static void make_msg(Msg *m, MsgKind kind, uint32_t w, uint32_t h, uint32_t poin
 	}
 }
 
-/* --- subscriber-side readers: return pointer to bulk payload inside the handle (or NULL) --- */
+/* --- functions that read data in the subscriber: they return a pointer to the large payload in the handle, or NULL --- */
 static MarshalAllocationID stamp_id(MarshalHandleHeader *s)
 {
 	MarshalAccessReturnCode rc;
@@ -115,7 +116,7 @@ static void run_subscriber(Msg *m, const char *shm_name, int iterations)
 	size = recv_u64(pipe_pc[0]);
 	fd = shm_open(shm_name, O_RDWR, 0600);
 	map = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-	{	/* make sure the subscriber reads through a different address than the publisher wrote through */
+	{	/* make sure that the subscriber and the publisher use different addresses for the segment */
 		uint64_t pub_addr = recv_u64(pipe_pc[0]);
 		if((uint64_t)(uintptr_t)map == pub_addr)
 		{
@@ -139,7 +140,7 @@ static void run_subscriber(Msg *m, const char *shm_name, int iterations)
 	if(m->payload)
 	{
 		uint8_t *expect = malloc(m->payload_size); size_t k;
-		Msg tmp; make_msg(&tmp, m->kind, m->img.width, m->img.height, m->cloud.width); /* regenerate expected pattern independently */
+		Msg tmp; make_msg(&tmp, m->kind, m->img.width, m->img.height, m->cloud.width); /* calculate the expected pattern again, independently */
 		memcpy(expect, tmp.payload, m->payload_size);
 		CHECK(payload && psize == m->payload_size, "payload allocation: %zu bytes", psize);
 		CHECK(payload >= map && payload + psize <= map + size, "payload pointer is inside the shm mapping (zero-copy)");
@@ -147,7 +148,7 @@ static void run_subscriber(Msg *m, const char *shm_name, int iterations)
 		INFO("payload pointer alignment: %zu bytes%s", align_of(payload), m->kind == MSG_CLOUD && align_of(payload) < 4 ? "  <-- float32 fields misaligned" : "");
 		for(k = 0; k < 0; k++); free(expect); free(tmp.payload);
 	}
-	/* copy-out path: Marshal -> ROS C struct (what a non-Marshal-aware subscriber callback needs) */
+	/* copy path: Marshal -> ROS C struct (necessary for a subscriber callback that cannot use Marshal) */
 	{
 		MarshalHandleHeader *layout = marshal_parser_from_c_code((char *)m->schema, 0, TRUE);
 		void *cache = marshal_transform_create(s, layout, FALSE, TRUE);
@@ -157,7 +158,7 @@ static void run_subscriber(Msg *m, const char *shm_name, int iterations)
 			int n = m->payload ? (iterations > 20 ? 20 : iterations) : iterations, ok = 1;
 			t0 = now_us();
 			for(i = 0; i < n; i++) { memset(out, 0, sizeof out); ok &= marshal_transform(cache, s, layout, NULL, out); }
-			t_copyout = (now_us() - t0) / n; /* note: leaks the transform's allocations per iteration; measurement only */
+			t_copyout = (now_us() - t0) / n; /* Each iteration leaks the allocations of the transform. This is permitted only because this code is for measurement. */
 			CHECK(ok, "copy-out to ROS C struct: %.1f us", t_copyout);
 			if(m->kind == MSG_POSE) { geometry_msgs_PoseStamped *p = (void *)out;
 				CHECK(p->header.frame_id.size == 3, "copy-out String.size == strlen (got %zu)", p->header.frame_id.size); }
@@ -166,7 +167,7 @@ static void run_subscriber(Msg *m, const char *shm_name, int iterations)
 		marshal_handle_free(layout);
 	}
 
-	/* in-place update experiment: wait for publisher to modify the shm, re-read through the same handle */
+	/* Update test: wait until the publisher changes the shared memory, then read again through the same handle. */
 	send_u64(pipe_cp[1], 1);
 	recv_u64(pipe_pc[0]);
 	{
@@ -175,7 +176,7 @@ static void run_subscriber(Msg *m, const char *shm_name, int iterations)
 		if(m->payload) { payload = sub_read(m, s, &psize); CHECK(payload && payload[0] == 0x5A, "sees publisher's in-place payload write"); }
 	}
 	send_u64(pipe_cp[1], 2);
-	recv_u64(pipe_pc[0]); /* publisher tried to grow; re-verify the shared bytes */
+	recv_u64(pipe_pc[0]); /* the publisher tried to make the message larger, thus verify the shared bytes again */
 	s = marshal_handle_create_static(&stack, map, size, MARSHAL_VL_VERIFY_SILENT);
 	CHECK(s != NULL, "shm buffer still valid after publisher's growth attempt");
 	if(s)
@@ -205,7 +206,7 @@ static void run(MsgKind kind, uint32_t w, uint32_t h, uint32_t points, int itera
 
 	layout = marshal_parser_from_c_code((char *)m.schema, 0, TRUE);
 	cache = marshal_transform_create(layout, marshal_parser_from_c_code((char *)m.schema, 0, FALSE), TRUE, FALSE);
-	/* each iteration builds a fresh dynamic handle, as a publisher would per message */
+	/* each iteration makes a new dynamic handle, the same as a publisher for each message */
 	t0 = now_us();
 	for(i = 0; i < iterations; i++)
 	{
@@ -232,13 +233,13 @@ static void run(MsgKind kind, uint32_t w, uint32_t h, uint32_t points, int itera
 	send_u64(pipe_pc[1], size);
 	send_u64(pipe_pc[1], (uint64_t)(uintptr_t)map);
 
-	recv_u64(pipe_cp[0]); /* subscriber finished reading */
-	/* in-place update: static handle over the publisher's mapping, with the read-only flags cleared */
+	recv_u64(pipe_cp[0]); /* the subscriber completed the read */
+	/* Update in position: use a static handle on the memory map of the publisher, with the read-only flags cleared. */
 	s = marshal_handle_create_static(&stack, map, size, MARSHAL_VL_VERIFY_SILENT);
 	{
 		MarshalAccessReturnCode rc = marshal_int32_set(s, stamp_id(s), "sec", 999);
 		CHECK(rc == MARSHAL_ARC_ERROR_HANDLE_WRITE_PROTECTED, "stock static handle rejects writes (rc=%d)", rc);
-		s->flags &= ~(MARSHAL_HF_STATIC_DATA | MARSHAL_HF_BASE_WRITE_PROTECTED_DATA); /* experiment: allow in-place data writes */
+		s->flags &= ~(MARSHAL_HF_STATIC_DATA | MARSHAL_HF_BASE_WRITE_PROTECTED_DATA); /* for this test only: permit writes to the data */
 		rc = marshal_int32_set(s, stamp_id(s), "sec", 999);
 		CHECK(rc == MARSHAL_ARC_SUCCESS, "with flags cleared, in-place stamp.sec write (rc=%d)", rc);
 		if(m.payload)
@@ -246,7 +247,7 @@ static void run(MsgKind kind, uint32_t w, uint32_t h, uint32_t points, int itera
 			size_t ps; uint8_t *dstp; double tr;
 			quiet = 1;
 			t0 = now_us();
-			for(i = 0; i < iterations; i++) /* steady-state republish into the same shm chunk: new stamp + new payload */
+			for(i = 0; i < iterations; i++) /* publish again into the same SHM block, with a new stamp and a new payload */
 			{
 				marshal_int32_set(s, stamp_id(s), "sec", 1000 + i);
 				dstp = sub_read(&m, s, &ps);
@@ -261,7 +262,7 @@ static void run(MsgKind kind, uint32_t w, uint32_t h, uint32_t points, int itera
 	}
 	send_u64(pipe_pc[1], 1);
 	recv_u64(pipe_cp[0]);
-	/* growth experiment: a longer frame_id does not fit in place */
+	/* Growth test: a longer frame_id does not fit in the available space. */
 	{
 		MarshalAccessReturnCode rc = marshal_text_set(s, marshal_pointer_root_get(s, "header", NULL), "frame_id", "a_much_longer_frame_id_than_before");
 		char *mine = marshal_text_get(s, marshal_pointer_root_get(s, "header", NULL), "frame_id", NULL, NULL);

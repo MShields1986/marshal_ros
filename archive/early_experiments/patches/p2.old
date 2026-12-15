@@ -1,0 +1,2 @@
+	type_size = marshal_type_shift[type];
+	if(default_value)

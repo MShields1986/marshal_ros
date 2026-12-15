@@ -11,9 +11,9 @@
 
 typedef rosidl_typesupport_introspection_c__MessageMembers MM;
 typedef rosidl_typesupport_introspection_c__MessageMember MB;
-typedef struct { void *data; size_t size, capacity; } GenericSeq; /* layout of every rosidl C sequence */
+typedef struct { void *data; size_t size, capacity; } GenericSeq; /* layout of all rosidl C sequences */
 
-#define MARSHAL_INLINE_MAX 256 /* bytes per in-line Marshal struct member */
+#define MARSHAL_INLINE_MAX 256 /* maximum number of bytes in one in-line Marshal struct member */
 static const MM *mm(const rosidl_message_type_support_t *ts) { return (const MM *)ts->data; }
 
 /* ---------- schema generation ---------- */
@@ -94,7 +94,7 @@ static void emit_struct(Out *o, const MM *t, int is_root)
 		else if(pt == NULL) { o->failed = 1; return; } /* long double / wchar / wstring */
 		if(!m->is_array_)
 		{
-			if(m->type_id_ == rosidl_typesupport_introspection_c__ROS_TYPE_STRING) /* rosidl String {data,size,capacity} flattened; Marshal text length counts the NUL */
+			if(m->type_id_ == rosidl_typesupport_introspection_c__ROS_TYPE_STRING) /* The {data,size,capacity} members of a rosidl String become members of the parent. The Marshal text length includes the NUL. */
 				out(o, "\tchar *[%s_size + 1]%s;\n\tuint64 %s_size;\n\tuint64 %s_capacity;\n", n, n, n, n);
 			else
 				out(o, "\t%s %s;\n", pt, n);
@@ -102,14 +102,14 @@ static void emit_struct(Out *o, const MM *t, int is_root)
 		{
 			size_t per = MARSHAL_INLINE_MAX / esize(m->type_id_), left = m->array_size_, part = 0;
 			if(m->type_id_ == rosidl_typesupport_introspection_c__ROS_TYPE_MESSAGE || m->type_id_ == rosidl_typesupport_introspection_c__ROS_TYPE_STRING)
-				per = left; /* struct arrays are stored behind an indirection, no in-line limit */
-			/* Marshal struct members hold at most 256 in-line bytes, so a larger fixed array (e.g.
-			   double covariance[36]) is split into consecutive chunks with the same C layout */
+				per = left; /* Marshal keeps struct arrays in a different allocation, thus the in-line limit does not apply */
+			/* A Marshal struct member contains a maximum of 256 in-line bytes. Divide a larger array (for example,
+			   double covariance[36]) into consecutive parts that have the same C layout. */
 			for(; left > 0; part++, left -= left < per ? left : per)
 				if(part == 0) out(o, "\t%s %s[%zu];\n", pt, n, left < per ? left : per);
 				else out(o, "\t%s %s__%zu[%zu];\n", pt, n, part, left < per ? left : per);
 		}
-		else /* rosidl sequence {data,size,capacity} flattened */
+		else /* the {data,size,capacity} members of a rosidl sequence become members of the parent */
 			out(o, "\t%s *[%s_size]%s;\n\tuint64 %s_size;\n\tuint64 %s_capacity;\n", pt, n, n, n, n);
 	}
 	out(o, "}%s;\n", is_root ? "root" : name);
@@ -125,7 +125,7 @@ char *rosmarshal_schema(const rosidl_message_type_support_t *ts)
 	return o.text;
 }
 
-/* ---------- checksum walks ---------- */
+/* ---------- checksum calculation ---------- */
 static uint64_t mix(uint64_t h, uint64_t v) { return (h ^ v) * 0x100000001B3ull + 0x9E3779B97F4A7C15ull; }
 static uint64_t sum_bytes(const void *data, size_t n)
 {
@@ -163,7 +163,7 @@ static uint64_t walk_c(const MM *t, const uint8_t *msg, uint64_t h)
 }
 uint64_t rosmarshal_checksum_c(const rosidl_message_type_support_t *ts, const void *msg) { return walk_c(mm(ts), msg, 0); }
 
-/* read one scalar primitive member in place, as raw little-endian bytes */
+/* read one number member from the buffer, as little-endian bytes */
 static void get_scalar(MarshalHandleHeader *h, MarshalAllocationID a, uint32 idx, char *n, uint8_t t, uint8_t out8[8])
 {
 	switch(t)
@@ -198,7 +198,7 @@ static void get_vector(MarshalHandleHeader *h, MarshalAllocationID a, uint32 idx
 		case rosidl_typesupport_introspection_c__ROS_TYPE_INT64: marshal_int64_index_vector_get(h, a, idx, n, v, len); break;
 	}
 }
-/* element count of a struct-array allocation */
+/* number of elements in a struct array allocation */
 static size_t struct_count(MarshalHandleHeader *h, MarshalAllocationID a)
 {
 	size_t content = 0, size_of = 0; MarshalTypeID type; uint32 dims[MARSHAL_LIMIT_ALLOCATION_DIMENSIONS_FOLD_MAX]; uint folds;
@@ -251,7 +251,7 @@ static uint64_t walk_m(MarshalHandleHeader *h, const MM *t, MarshalAllocationID 
 					if(str) { char *s = marshal_text_index_get(h, e, (uint32)k, "data", NULL, NULL); hs = cs_str(hs, s, s ? strlen(s) : 0); }
 					else hs = walk_m(h, nt, e, (uint32)k, hs);
 			} else
-			{	/* primitive sequence: read the packed array in place */
+			{	/* sequence of numbers: read the packed array from the buffer */
 				size_t content = 0; MarshalTypeID type; uint32 dims[MARSHAL_LIMIT_ALLOCATION_DIMENSIONS_FOLD_MAX]; uint folds;
 				uint8 *p = e ? marshal_allocation_get(h, e, &content, &type, dims, &folds) : NULL;
 				if(p == NULL) content = 0;
@@ -277,12 +277,12 @@ void *rosmarshal_msg_create(const rosidl_message_type_support_t *ts)
 void rosmarshal_msg_fini_keep(const rosidl_message_type_support_t *ts, void *msg) { mm(ts)->fini_function(msg); memset(msg, 0, mm(ts)->size_of_); }
 void rosmarshal_msg_destroy(const rosidl_message_type_support_t *ts, void *msg) { mm(ts)->fini_function(msg); free(msg); }
 
-/* ---------- offset-resolved in-place reader ----------
-   What a generated accessor would do: the Marshal struct content is packed in schema order with no
-   padding (numbers: their size, by-value/indirect members: a 4-byte allocation ID), so member offsets are
-   computed once per type from the same introspection data the schema was generated from, and fields are
-   then read straight from the buffer. Only allocation IDs are resolved through Marshal. Every allocation
-   size is checked against what the walk is about to read. */
+/* ---------- in-place reader with calculated offsets ----------
+   Generated access functions can use this method. Marshal packs the struct content in the sequence of the
+   schema, with no pads. A number uses its own size. A nested struct or a pointer uses a 4-byte allocation ID.
+   Thus the code calculates the member offsets one time for each type. It uses the same introspection data as
+   the schema. It then reads the fields directly from the buffer. Marshal finds only the allocation IDs. The
+   code makes sure that each allocation is sufficiently large before it reads the data. */
 #define M_ID_SIZE 4
 #define M_SEQ_SIZE (M_ID_SIZE + 2 * sizeof(uint64_t)) /* {T *[n_size]n; uint64 n_size; uint64 n_capacity;} */
 typedef struct { const MM *t; size_t size; size_t *off; } FastStruct;
@@ -368,7 +368,7 @@ uint64_t rosmarshal_checksum_marshal_direct(const rosidl_message_type_support_t 
 {
 	size_t cs = 0; int ok = 1; uint64_t hs; FastStruct *f = fast_get(mm(ts));
 	const uint8_t *root = marshal_allocation_get(h, MARSHAL_ALLOCATION_ROOT_ID, &cs, NULL, NULL, NULL);
-	if(!f || !root || cs != f->size) return 0xBAD0BAD0BAD0BAD0ull; /* layout does not match the generated schema */
+	if(!f || !root || cs != f->size) return 0xBAD0BAD0BAD0BAD0ull; /* the layout is not the same as the generated schema */
 	hs = walk_f(h, mm(ts), root, 0, &ok);
 	return ok ? hs : 0xBAD1BAD1BAD1BAD1ull;
 }

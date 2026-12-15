@@ -1,4 +1,4 @@
-/* The message types and sizes compared, with realistic fill functions. */
+/* The message types and sizes in the comparison, with functions that fill them with realistic data. */
 #ifndef CATALOG_H
 #define CATALOG_H
 #include <stddef.h>
@@ -6,17 +6,17 @@
 
 #define CATALOG_MAX_SIZES 6
 typedef struct {
-	const char *name;          /* e.g. "sensor_msgs/LaserScan" */
-	const char *size_unit;     /* what the size parameter counts, "" for fixed-size messages */
+	const char *name;          /* for example, "sensor_msgs/LaserScan" */
+	const char *size_unit;     /* the unit of the size parameter, "" for messages that have a fixed size */
 	const rosidl_message_type_support_t *(*introspection)(void);
 	const rosidl_message_type_support_t *(*fastrtps)(void);
-	void (*fill)(void *msg, size_t n); /* msg is initialised; n is one of sizes[] */
+	void (*fill)(void *msg, size_t n); /* msg must be initialized, and n is one of sizes[] */
 	size_t sizes[CATALOG_MAX_SIZES];
 	int size_count;
-	const char *(*size_label)(size_t n); /* optional pretty label, e.g. "640x480" */
+	const char *(*size_label)(size_t n); /* optional label for the tables, for example "640x480" */
 } CatalogEntry;
 
 extern const CatalogEntry catalog[];
 extern const int catalog_count;
-const CatalogEntry *catalog_find(const char *name); /* by full name or short name ("LaserScan") */
+const CatalogEntry *catalog_find(const char *name); /* find by full name or by short name ("LaserScan") */
 #endif

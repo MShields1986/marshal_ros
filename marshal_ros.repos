@@ -1,7 +1,7 @@
-# Workspace dependencies:  mkdir -p ws/src && cd ws && vcs import src < marshal_ros.repos
-# Local URL for now; replace with the hosted URL once the repository is published.
+# Dependencies of this workspace. Refer to the build procedure in README.md.
+# The version is one specific commit, thus the recorded results stay reproducible.
 repositories:
-  marshal:
+  marshal_patches:
     type: git
-    url: file:///home/matthew/Desktop/the_marshal/repos/marshal
-    version: main
+    url: https://github.com/MShields1986/marshal_patches.git
+    version: 4d3eb89c335a465f38858e64ca7cc6684e119b76c8bca793d40201f65f16c633

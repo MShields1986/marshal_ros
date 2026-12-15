@@ -1,65 +1,82 @@
-# Results: CDR (rmw_zenoh style) vs Marshal, 11 ROS 2 message types
+# Results: CDR (same method as rmw_zenoh) and Marshal, 11 ROS 2 message types
 
-Recorded 2026-12-13 on an i7-12800H with Ubuntu 22.04, ROS 2 Humble (Fast-CDR 1.0.29), zenoh-c 1.10.2 and Marshal at `a2c1e83` (P1–P14).
-- **Codec timings:** median over at least 0.4 s of repetitions, pinned to one P-core, mean of 2 runs (`codec_rep{1,2}.*`).
-- **End-to-end:** publisher and subscriber pinned to separate P-cores, 2 reps each (`e2e_runs.txt`).
-- **Publish rate:** one rate per type and size for all codecs, lowered so that no codec's cost exceeds a third of the period.
+We recorded these results on 2026-12-13. The computer was an i7-12800H with Ubuntu 22.04, ROS 2 Humble
+(Fast-CDR 1.0.29), zenoh-c 1.10.2 and Marshal at commit `a2c1e83` (P1 to P14).
 
-**Marshal paths compared:**
-- **copy-out:** transform into the rosidl C struct, the drop-in for today's API.
-- **in-place (API):** read through Marshal's name-based access functions.
-- **direct:** in place, at offsets resolved once per type, which is what generated accessors would do.
+- **Codec times:** each value is the median of 0.4 s or more of repetitions on one P-core. The tables show the
+  mean of 2 runs (`codec_rep{1,2}.*`).
+- **End-to-end:** the publisher and the subscriber used different P-cores. There were 2 repetitions
+  (`e2e_runs.txt`).
+- **Publish rate:** all codecs used the same rate for each type and size. The cost of the slowest codec was not
+  more than one third of the period.
 
-Every path reads every field and is checked against the original message's checksum.
+**Marshal paths in the comparison:**
+
+- **copy:** transform into the rosidl C struct. This path is compatible with the current ROS 2 API.
+- **in-place (API):** read with the Marshal access functions, which find fields by name.
+- **direct:** read in place, at offsets calculated one time for each type. Generated access functions can use
+  this method.
+
+Each path reads each field. We compared the checksum of each path with the checksum of the initial message.
 
 ## Findings
 
-1. **Correctness.** All 35 type/size combinations round-trip on every path, and all 280 end-to-end runs
-   delivered every message with a correct checksum. Getting there took three Marshal fixes:
-   - **P11:** by-value struct arrays kept only their first element.
-   - **P12:** in-line arrays over 256 bytes were silently truncated (`Odometry`/`Imu` covariances).
-   - **P13/P14:** every allocation lookup scanned the whole message, so reads were O(N²). Reading a
-     1000-marker `MarkerArray` in place took 6.3 s (now 4.8 ms), and copying it out took 0.67 s (now 1.9 ms).
-2. **Wire size.**
-   - **Bulk-data messages** (Image, PointCloud2, LaserScan, OccupancyGrid, long strings) carry a constant
-     +0.3–0.7 KB, the self-describing schema header (316–753 B).
-   - **Small fixed messages** grow 2.5–7.5× (PoseStamped is 567 B vs 76 B).
-   - **Struct- and string-heavy sequences** grow 1.6–2.4× (TFMessage, MarkerArray, JointState). Each string
-     and nested struct is its own allocation with a 12+ byte header.
-   - Over SHM the size costs no copies, but it matters on the network path, for recording and in cache footprint.
-3. **Publish (encode into the SHM chunk).**
-   - **Bulk data:** equal to CDR (0.95–1.05×).
-   - **Struct-heavy messages:** 2.5–6× dearer (e.g. MarkerArray 1000: 1.2 ms vs 0.47 ms; JointState 1000:
-     42 µs vs 8 µs). This is the Marshal transform's per-field/per-allocation cost.
-   - **Small messages:** +0.1–0.5 µs absolute, which disappears in Zenoh's ~80 µs per message.
+1. **Correctness.** All 35 combinations of type and size were correct on all paths. In all 280 end-to-end runs,
+   the subscriber received each message with a correct checksum. These Marshal corrections were necessary:
+   - **P11:** the transform converted only the first element of struct arrays.
+   - **P12:** in-line arrays larger than 256 bytes lost data with no error (`Odometry` and `Imu` covariances).
+   - **P13 and P14:** each allocation lookup scanned the full message, thus the read cost was O(N²). For a
+     1000-marker `MarkerArray`, the in-place read time decreased from 6.3 s to 4.8 ms. The copy time decreased
+     from 0.67 s to 1.9 ms.
+2. **Message size.**
+   - **Messages with large arrays** (Image, PointCloud2, LaserScan, OccupancyGrid) are 0.4 to 0.8 KB larger than
+     CDR. The schema header is 316 to 516 B of this. Strings are 90 B larger.
+   - **Small fixed messages** are 2.5 to 7.5 times the CDR size. PoseStamped is 567 B, and the CDR size is 76 B.
+   - **Sequences of structs or strings** (TFMessage, MarkerArray, JointState) are 1.6 to 2.4 times the CDR size
+     if they have 100 elements or more. Smaller sequences have a larger ratio, with a maximum of 8.3 times for
+     one transform. Each string and each nested struct has its own allocation, with a header of 12 bytes or more.
+   - With SHM, a larger message does not cause more copies. But the size is important for networks, for
+     recorded data and for the CPU cache.
+3. **Publish (encode into the SHM block).**
+   - **Large arrays:** the time is equal to CDR (0.95 to 1.05 times).
+   - **Messages with many structs:** the time is 2.5 to 6 times the CDR time. A MarkerArray with 1000 markers
+     takes 1.2 ms, and CDR takes 0.47 ms. A JointState with 1000 joints takes 42 µs, and CDR takes 8 µs. The
+     cause is the transform cost for each field and each allocation.
+   - **Small messages:** the time increases by 0.1 to 0.5 µs. This is small compared with the Zenoh time of
+     approximately 80 µs for each message.
 4. **Subscribe.**
-   - **Direct in-place reads beat CDR deserialization everywhere except small fixed messages.**
-     - **Bulk data:** 3–5× faster (0.19–0.34×). The cost is just reading the data; the "field walk alone"
-       column shows the same reading work on an already-decoded message.
-     - **Struct-heavy sequences:** ~2× faster (0.53–0.59×).
-     - **PoseStamped/Imu/Odometry:** 0.04–0.1 µs slower (1.2–1.6×), from the fixed attach + verify cost.
-   - **Copy-out into rosidl C structs is always slower than CDR** (1.2–10×). A Marshal RMW that keeps the
-     existing C/C++ message API gains nothing on the read side; the win needs an in-place (loaned/view) API.
-   - **Marshal's own name-based access API** is fine for flat messages, but 2–3× slower than CDR for wide
-     struct sequences. A generated accessor layer is needed.
-5. **End to end over Zenoh SHM.**
-   - **Up to ~100 KB:** latency is dominated by Zenoh (~160–200 µs p50); all codecs are within noise.
-   - **Large bulk messages: Marshal direct/in-place lowers latency and subscriber CPU.**
-     - Image 1080p: 777 vs 1067 µs p50.
-     - Image 4K: 2.36 vs 3.44 ms p50, p99 3.5 vs 9.2 ms.
-     - PointCloud2 1M points: 1.71 vs 2.50 ms p50, p99 2.4 vs 6.5 ms.
-     - OccupancyGrid 4M cells: 0.59 vs 0.79 ms.
-     - Subscriber CPU per message is 30–35% lower.
-   - **Struct-heavy messages:** latency equal to CDR with the direct reader (MarkerArray 1000: 2.04 vs
-     2.06 ms; TFMessage 1000: 462 vs 425 µs). The publisher pays more CPU (MarkerArray 1000: 1.29 vs
-     0.59 ms per message), the subscriber less (0.84 vs 1.59 ms).
-   - **Copy-out is the worst option across the board.** The large MarkerArray copy-out/API runs also show
-     heavy p99 tails (50–200 ms) at 71 Hz.
+   - **Direct reads are faster than CDR for all types, but not for small fixed messages.**
+     - **Large arrays:** 3 to 5 times faster (0.19 to 0.34 times the CDR time). Almost all of this time is the
+       read of the data. The "field walk alone" column shows the read time for a message that is already decoded.
+     - **Sequences of structs:** approximately 2 times faster (0.53 to 0.59 times the CDR time).
+     - **PoseStamped, Imu and Odometry:** 0.04 to 0.1 µs slower (1.2 to 1.6 times the CDR time). The cause is the
+       constant cost of the attach and verify steps.
+   - **The copy path is always slower than CDR** (1.2 to 10 times). Thus a Marshal RMW that keeps the current
+     message API does not make the subscriber faster. An in-place API (loaned messages or views) is necessary.
+   - **The Marshal access API** is satisfactory for messages with few fields. For large sequences of structs, it is
+     2 to 3 times slower than CDR. Generated access functions are necessary.
+5. **End-to-end through Zenoh SHM.**
+   - **Messages up to approximately 100 KB:** Zenoh causes most of the latency (p50 is approximately 160 to
+     200 µs). The differences between the codecs are not significant.
+   - **Messages with large arrays:** the direct and in-place paths decrease the latency and the subscriber CPU time.
+     The first value is Marshal and the second value is CDR:
+     - Image 1080p: p50 777 µs and 1067 µs.
+     - Image 4K: p50 2.36 ms and 3.44 ms, p99 3.5 ms and 9.2 ms.
+     - PointCloud2 with 1M points: p50 1.71 ms and 2.50 ms, p99 2.4 ms and 6.5 ms.
+     - OccupancyGrid with 4M cells: p50 0.59 ms and 0.79 ms.
+     - The subscriber CPU time for each message is 30 to 35% less.
+   - **Messages with many structs:** with the direct reader, the latency is approximately equal to CDR.
+     - MarkerArray with 1000 markers: 2.04 ms and 2.06 ms.
+     - TFMessage with 1000 transforms: 462 µs and 425 µs.
+     - For the MarkerArray, the publisher CPU time increases from 0.59 ms to 1.29 ms for each message. The
+       subscriber CPU time decreases from 1.59 ms to 0.84 ms.
+   - **The copy path gives the worst results.** For a large MarkerArray at 71 Hz, the copy and API paths also have a
+     high p99 latency (50 to 200 ms).
 
-**Bottom line:** Marshal pays off where ROS 2 SHM matters most, for large sensor payloads read in place:
-lower latency, lower and much steadier tails, and lower subscriber CPU. It needs a generated in-place
-accessor layer to get there. It loses on encode cost for struct-heavy messages and on wire size for small
-ones, and converting to the existing rosidl C structs throws the advantage away.
+**Conclusion:** Marshal is better than CDR for large sensor payloads that the subscriber reads in place. The
+latency and the subscriber CPU time are lower, and the latency changes less. To get this result, generated
+in-place access functions are necessary. Marshal has a higher encode cost for messages with many structs, and a
+larger message size for small messages. A conversion to the current rosidl C structs removes the advantage.
 
 ### Wire size
 

@@ -1,19 +1,25 @@
-/* End-to-end Zenoh SHM benchmark over real ROS 2 message types: CDR (rmw_zenoh style) vs Marshal.
+/* End-to-end Zenoh SHM benchmark with real ROS 2 message types: CDR (same method as rmw_zenoh) and Marshal.
    usage: e2e_bench pub|sub cdr|marshal_copy|marshal_inplace|marshal_direct <type> <size> <count> <rate_hz> <port>
-   - The publisher fills the catalog message once, then for every sample: encodes straight into a
-     Zenoh SHM chunk (>= 512 B, the rmw_zenoh default threshold; smaller messages are copied into a
-     regular Zenoh buffer, as rmw_zenoh does) and publishes it with an attachment {seq, send time}.
-     The send time is taken right before encoding.
-       cdr:      size = 4 + get_serialized_size, Fast-CDR serialize into the chunk
-       marshal*: in-buffer build into a chunk sized from the previous message (one retry if too small)
-   - The subscriber callback consumes every field of the message (the checksum walk) and checks it
-     against the checksum of a locally filled reference message:
-       cdr:             deserialize into a reused C message + walk
-       marshal_copy:    static handle (verified) + transform into a C message + walk + fini
-       marshal_inplace: static handle (verified) + walk reading fields in place via the Marshal access API
-       marshal_direct:  static handle (verified) + walk reading fields in place at offsets resolved once
-                        per type (what generated accessors would do)
-   Latency = callback end - send time (same host, CLOCK_MONOTONIC). */
+
+   Publisher:
+   - The publisher fills the catalog message one time.
+   - It encodes each sample directly into a Zenoh SHM block. This applies to messages of 512 B or more, which is
+     the default threshold of rmw_zenoh. It copies smaller messages into a standard Zenoh buffer, the same as rmw_zenoh.
+   - It publishes each sample with an attachment {seq, send time}. The send time is immediately before the encode step.
+       cdr:      size = 4 + get_serialized_size, then Fast-CDR serializes into the block
+       marshal*: in-buffer build. The last message gives the block size. The publisher tries again one time if
+                 the block is too small.
+
+   Subscriber callback:
+   - The callback reads each field of the message to calculate a checksum. It compares this checksum with the
+     checksum of a local reference message.
+       cdr:             deserialize into the same C message each time + checksum
+       marshal_copy:    static handle (verified) + transform into a C message + checksum + fini
+       marshal_inplace: static handle (verified) + checksum from fields in the buffer, with the Marshal access API
+       marshal_direct:  static handle (verified) + checksum from fields in the buffer, at offsets calculated one
+                        time for each type. Generated access functions can use this method.
+
+   Latency = end of callback - send time (same computer, CLOCK_MONOTONIC). */
 #define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
@@ -123,7 +129,7 @@ static int run_pub(double rate)
 				retries++;
 			}
 		}
-		/* small messages: copy into a regular buffer (Zenoh SHM chunks are not used below the threshold) */
+		/* small messages: copy into a standard buffer (the benchmark does not use SHM blocks below the threshold) */
 		if(heap) { z_bytes_copy_from_buf(&payload, heap, size); free(heap); net_sent++; }
 		else { z_bytes_from_shm_mut(&payload, z_move(r.buf)); shm_sent++; }
 		if(i >= WARMUP) t_enc += now_ns() - t0;

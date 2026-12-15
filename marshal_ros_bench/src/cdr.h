@@ -1,6 +1,7 @@
-/* Minimal XCDR1 little-endian codec for the three ROS 2 messages, matching the wire layout
-   Fast-CDR/rosidl produce (4-byte encapsulation header, alignment relative to after it).
-   Deserialize mirrors rosidl C typesupport: malloc + memcpy for strings and sequences. */
+/* Small XCDR1 little-endian codec for the three ROS 2 messages. The bytes have the same layout as the
+   output of Fast-CDR and rosidl. A 4-byte encapsulation header is at the start. The alignment is relative
+   to the end of this header. The deserialize functions do the same work as the rosidl C typesupport. They
+   use malloc and memcpy for strings and sequences. */
 #ifndef CDR_H
 #define CDR_H
 #include <stdlib.h>
@@ -55,7 +56,7 @@ static size_t cdr_write_cloud(uint8_t *buf, const sensor_msgs_PointCloud2 *m)
   cw_u8(&c, m->is_bigendian); cw_u32(&c, m->point_step); cw_u32(&c, m->row_step); cw_bytes(&c, &m->data); cw_u8(&c, m->is_dense);
   return (size_t)(c.p - buf); }
 
-/* ---------- read (allocating, like rosidl C typesupport) ---------- */
+/* ---------- read (allocates memory, the same as the rosidl C typesupport) ---------- */
 static uint8_t cr_u8(CdrR *c) { if(c->p + 1 > c->end) { c->err = 1; return 0; } return *c->p++; }
 static uint32_t cr_u32(CdrR *c) { uint32_t v; CDR_ALIGN(c, 4); if(c->p + 4 > c->end) { c->err = 1; return 0; } memcpy(&v, c->p, 4); c->p += 4; return v; }
 static double cr_f64(CdrR *c) { double v; CDR_ALIGN(c, 8); if(c->p + 8 > c->end) { c->err = 1; return 0; } memcpy(&v, c->p, 8); c->p += 8; return v; }

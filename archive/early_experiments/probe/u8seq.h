@@ -1,0 +1,1 @@
+struct{ uint8 *[size]data; uint64 size; uint64 capacity; }root;

@@ -3,7 +3,7 @@
 <package format="3">
   <name>marshal_ros_compare</name>
   <version>0.1.0</version>
-  <description>CDR (rmw_zenoh style) vs Marshal across many real ROS 2 message types and sizes: Marshal schemas generated from rosidl introspection, in-process codec benchmark and Zenoh SHM end-to-end benchmark.</description>
+  <description>Comparison of CDR (same method as rmw_zenoh) and Marshal with many real ROS 2 message types and sizes. Includes Marshal schemas from rosidl introspection data, a codec benchmark in one process, and an end-to-end benchmark through Zenoh SHM.</description>
   <maintainer email="matthew.shields.1986@gmail.com">MShields1986</maintainer>
   <license>0BSD</license>
   <buildtool_depend>cmake</buildtool_depend>

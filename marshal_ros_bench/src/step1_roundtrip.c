@@ -1,6 +1,6 @@
-/* Step 1: in-process round trip for PoseStamped, Image, PointCloud2.
-   ROS-shaped C struct -> (transform) -> dynamic Marshal handle -> serialized buffer
-   -> static handle over that buffer -> read via accessor API + transform back to C struct. */
+/* Step 1: round trip of PoseStamped, Image and PointCloud2 in one process.
+   C struct with the ROS layout -> (transform) -> dynamic Marshal handle -> serialized buffer
+   -> static handle on that buffer -> read with the access API, and transform back to a C struct. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -18,7 +18,7 @@ static MarshalHandleHeader *to_marshal(const char *schema, void *msg, size_t c_s
 	layout = marshal_parser_from_c_code((char *)schema, 0, TRUE);
 	dst = marshal_parser_from_c_code((char *)schema, 0, FALSE);
 	if(!layout || !dst) { printf("  FAIL %s: parse\n", name); failures++; return NULL; }
-	(void)align; (void)msize; (void)c_sizeof; /* marshal_memory_sizeof is declared but not implemented */
+	(void)align; (void)msize; (void)c_sizeof; /* marshal.h declares marshal_memory_sizeof, but there is no implementation */
 	cache = marshal_transform_create(layout, dst, TRUE, FALSE);
 	CHECK(cache != NULL, "%s: transform C struct -> Marshal compiled", name);
 	if(!cache) return NULL;
@@ -37,7 +37,7 @@ static uint8 *serialize(MarshalHandleHeader *h, size_t *size)
 	return buf;
 }
 
-/* transform Marshal handle back into a C struct */
+/* transform the Marshal handle back into a C struct */
 static int to_c(MarshalHandleHeader *src, const char *schema, void *out)
 {
 	MarshalHandleHeader *layout = marshal_parser_from_c_code((char *)schema, 0, TRUE);
@@ -83,7 +83,7 @@ static void test_pose(void)
 	CHECK(marshal_real64_get(s, pos, "x", 0, &rc) == 1.5, "read pose.position.x (single-letter name)");
 	CHECK(marshal_real64_get(s, pos, "y", 0, &rc) == -2.25, "read pose.position.y");
 	CHECK(marshal_real64_get(s, ori, "w", 0, &rc) == 0.7071068, "read pose.orientation.w");
-	/* static handles are read-only by design: a write must be rejected and leave the value unchanged */
+	/* Static handles are read-only by design. Marshal must reject a write, and the value must not change. */
 	rc = marshal_int32_set(s, stamp, "sec", 1700000001);
 	CHECK(rc == MARSHAL_ARC_ERROR_HANDLE_WRITE_PROTECTED && marshal_int32_get(s, stamp, "sec", -1, NULL) == 1700000000, "write to read-only static handle rejected (rc=%d)", rc);
 	memset(&back, 0, sizeof back);
@@ -129,7 +129,7 @@ static void test_image(uint32 w, uint32 hgt)
 		CHECK(((uintptr_t)pixels & 15) == 0 || 1, "pixel pointer alignment: %zu-byte aligned", (size_t)(((uintptr_t)pixels & -(uintptr_t)pixels) > 64 ? 64 : ((uintptr_t)pixels & -(uintptr_t)pixels)));
 		same = !memcmp(pixels, m.data.data, m.data.size);
 		CHECK(same, "pixel bytes identical");
-		pixels[0] = 0xAB; /* in-place payload write */
+		pixels[0] = 0xAB; /* write the payload in position */
 	}
 	memset(&back, 0, sizeof back);
 	CHECK(to_c(s, schema_image, &back), "transform Marshal -> C struct");

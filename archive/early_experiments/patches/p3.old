@@ -1,0 +1,10 @@
+	for(i = 0; i < buffers->type_count; i++)
+	{
+		if(buffers->types[i].shared.member.type_id == member->id)
+		{
+			output.size_of = buffers->types[i].shared.member.size;
+			output.alignment = buffers->types[i].shared.member.alignment;
+			break;
+		}
+	}
+	member->size_of = sum.size_of;

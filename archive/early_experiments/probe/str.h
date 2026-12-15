@@ -1,0 +1,1 @@
+struct{ char *[len]name; uint64 len; }root;

@@ -1,0 +1,2 @@
+	type_size = type < 64 ? marshal_type_shift[type] : 0; /* PATCH 2: OOB read for custom types */
+	if(default_value)

@@ -1,17 +1,24 @@
-/* In-process codec comparison: rmw_zenoh-style CDR vs Marshal for many ROS 2 message types and sizes.
-   For every type/size:
-     correctness: CDR round trip, Marshal in-place read and Marshal copy-out must all reproduce the
-                  checksum of the original message (every field visited)
-     wire bytes:  CDR serialized size; Marshal message size (schema header + data + alignment padding)
-     publish:     CDR  = get_serialized_size + serialize into a preallocated (SHM-like) buffer
-                  Marshal = in-buffer build (create + transform + next_size + finish) into a preallocated buffer
-     subscribe (every field read, i.e. the checksum walk, is included in each path):
-                  CDR            = deserialize into a reused C message + walk
-                  Marshal copy   = attach (verify) + transform into a C message + walk + fini
-                  Marshal inplace= attach (verify) + walk reading fields in place via the Marshal access API (name lookups)
-                  Marshal direct = attach (verify) + walk reading fields in place at offsets resolved once per type
-                                   (what generated accessors would do); only allocation IDs go through Marshal
-                  walk only      = the walk over an already decoded C message (the common floor)
+/* Compare two codecs in one process: CDR (same method as rmw_zenoh) and Marshal. The program uses many ROS 2
+   message types and sizes. It does these steps for each type and size:
+
+   Correctness: the program calculates a checksum of each field in the message. The checksum must be the same
+   after the CDR round trip, the Marshal in-place read and the Marshal copy.
+
+   Message size: the CDR size, and the Marshal size. The Marshal size includes the schema header, the data and
+   the alignment pads.
+
+   Publish time, into a preallocated buffer that simulates SHM:
+     CDR            = get_serialized_size + serialize
+     Marshal        = in-buffer build (create + transform + next_size + finish)
+
+   Subscribe time. Each path includes the checksum calculation, which reads each field:
+     CDR            = deserialize into the same C message each time + checksum
+     Marshal copy   = attach (verify) + transform into a C message + checksum + fini
+     Marshal inplace= attach (verify) + checksum from fields in the buffer, with the access API (finds fields by name)
+     Marshal direct = attach (verify) + checksum from fields in the buffer, at offsets calculated one time for each
+                      type. Generated access functions can use this method. Marshal finds only the allocation IDs.
+     walk only      = checksum of a C message that is already decoded (the minimum for all paths)
+
    usage: codec_bench [type-filter] [--csv file] [--min-time seconds] */
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,7 +35,7 @@ static int cmpd(const void *a, const void *b) { double x = *(const double *)a, y
 static double min_time = 0.25e6;
 
 #define MAX_REPS 4000
-/* run body repeatedly (>= 5 times and >= min_time), return the median in us */
+/* Do the body 5 times or more, for min_time or more. Return the median time in us. */
 #define MEASURE(result, ...) do { static double t_[MAX_REPS]; int n_ = 0; double start_ = now_us(); \
 	while(n_ < MAX_REPS && (n_ < 5 || now_us() - start_ < min_time)) { double t0_ = now_us(); __VA_ARGS__; t_[n_++] = now_us() - t0_; } \
 	qsort(t_, n_, sizeof(double), cmpd); result = t_[n_ / 2]; } while(0)
@@ -77,7 +84,7 @@ int main(int argc, char **argv)
 			cdr_cap = cdr_estimated_size(fts, msg); cdr_buf = malloc(cdr_cap);
 			cdr_len = cdr_serialize(fts, msg, cdr_buf, cdr_cap);
 			cs_cdr = cdr_len && cdr_deserialize(fts, cdr_buf, cdr_len, cdr_out) ? rosmarshal_checksum_c(its, cdr_out) : 0;
-			/* Marshal: learn the buffer size with a first build, then build into an exactly sized buffer */
+			/* Marshal: build one time to find the buffer size, then build in a buffer that has exactly that size */
 			probe = aligned_alloc(64, ((cdr_cap * 2 + (1 << 20)) + 63) & ~(size_t)63);
 			h = marshal_handle_create_in_buffer(&st, schema, probe, cdr_cap * 2 + (1 << 20));
 			if(!h || !marshal_transform(to_m, layout, h, msg, NULL)) { printf("%-31s %10s Marshal transform failed\n", c->name, label); failures++; continue; }
@@ -99,7 +106,7 @@ int main(int argc, char **argv)
 				printf("%-31s %10s MISMATCH: original %016llx, CDR %016llx, Marshal in-place %016llx, Marshal copy-out %016llx, Marshal direct %016llx\n", c->name, label,
 					(unsigned long long)cs0, (unsigned long long)cs_cdr, (unsigned long long)cs_inplace, (unsigned long long)cs_copy, (unsigned long long)cs_direct);
 			}
-			/* timings */
+			/* time measurements */
 			MEASURE(pub_cdr, { size_t est = cdr_estimated_size(fts, msg); sink += cdr_serialize(fts, msg, cdr_buf, est); });
 			MEASURE(pub_m, { MarshalHandleHeader st2, *h2 = marshal_handle_create_in_buffer(&st2, schema, m_buf, m_size);
 				marshal_transform(to_m, layout, h2, msg, NULL); sink += marshal_handle_in_buffer_next_size(h2); sink += marshal_handle_in_buffer_finish(h2); marshal_handle_free(h2); });

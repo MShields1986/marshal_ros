@@ -1,0 +1,3 @@
+	h->flags |= MARSHAL_HF_UPDATED_DATA;
+	return marshal_pack_allocation_pack(buffer, content_size, type, *allocation_id, dimensions, dimension_fold_count);
+}

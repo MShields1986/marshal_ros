@@ -1,0 +1,6 @@
+#ifndef MARSHAL_GEN_CONVERT
+
+/* PATCH 8: on little-endian targets the portable byte-by-byte read/write conversions are equivalent to the
+   native ones, so use the native (memcpy-based for same types) conversions. Detected per compiler instead of
+   requiring MARSHAL_LITTLE_ENDIAN, whose other code paths (marshal_pack_struct.c) do not compile. */
+#if defined(MARSHAL_LITTLE_ENDIAN) || (defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)

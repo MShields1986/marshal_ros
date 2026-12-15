@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarise codec_bench CSVs and run_e2e.py logs into markdown tables (mean over repetitions).
+"""Make markdown tables from codec_bench CSV files and run_e2e.py logs. The values are the mean of the repetitions.
 
 usage: summarize.py --codec codec_rep1.csv codec_rep2.csv [--e2e e2e_rep.txt ...]
 """
@@ -39,7 +39,7 @@ def codec_tables(paths):
         nonlocal spread
         vals = [float(r[k]) for r in rs]
         mean = statistics.mean(vals)
-        if len(vals) > 1 and mean > 1.0:  # ignore sub-microsecond noise
+        if len(vals) > 1 and mean > 1.0:  # ignore times of less than 1 us, because they are not stable
             spread = max(spread, (max(vals) - min(vals)) / mean)
         return mean
     out = []

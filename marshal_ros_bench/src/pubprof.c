@@ -1,6 +1,10 @@
-/* Publish-path phase profiler for Marshal (in-process, no transport).
-   Phases per message: parse schema -> transform C struct into dynamic handle -> size -> write into a
-   destination buffer (stand-in for the SHM chunk). usage: pubprof [iterations] */
+/* Measure each step of the Marshal publish path in one process, with no transport.
+   The steps for each message are:
+   1. Parse the schema.
+   2. Transform the C struct into a dynamic handle.
+   3. Calculate the size.
+   4. Write into a destination buffer, which simulates the SHM block.
+   usage: pubprof [iterations] */
 #define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
@@ -59,11 +63,11 @@ static void profile(const char *name, const char *schema, void *msg, size_t payl
 		median(tp, it), median(tt, it), median(ts, it), median(tw, it), median(tf, it),
 		median(tp, it) + median(tt, it) + median(ts, it) + median(tw, it) + median(tf, it), size);
 	printf("             page faults per msg: parse %ld, transform %ld\n", faults_parse / it, faults_transform / it);
-	/* in-buffer path: schema parsed once, message built directly in a reused destination buffer */
+	/* in-buffer path: parse the schema one time, then build each message directly in the same destination buffer */
 	{
 		MarshalHandleHeader *schema_h = marshal_parser_from_c_code((char *)schema, 0, FALSE), stack, *h;
 		uint8_t *buf; double *tb = calloc(it, 8); size_t used = 0; long f = 0;
-		{	/* size the buffer the way a publisher would: next_size from a first build (includes alignment padding) */
+		{	/* Get the buffer size the same as a publisher: build one message and use next_size. This size includes the alignment pads. */
 			uint8_t *probe = malloc(size + 65536);
 			h = marshal_handle_create_in_buffer(&stack, schema_h, probe, size + 65536);
 			marshal_transform(cache, layout, h, msg, NULL);
@@ -90,7 +94,7 @@ int main(int argc, char **argv)
 {
 	int it = argc > 1 ? atoi(argv[1]) : 50;
 	setup();
-	{ /* memcpy baselines (cold destination each time, like a fresh SHM chunk) */
+	{ /* reference: memcpy to a destination that is not in the CPU cache, the same as a new SHM block */
 		double v[64]; int i; for(i = 0; i < 20; i++) { uint8_t *d = malloc(img.data.size); double t0 = now_us(); memcpy(d, img.data.data, img.data.size); BARRIER(d); v[i] = now_us() - t0; free(d); }
 		printf("baseline memcpy image payload, cold dst: %.1f us\n", median(v, 20));
 		{ uint8_t *d = malloc(img.data.size); memset(d, 0, img.data.size); for(i = 0; i < 20; i++) { double t0 = now_us(); memcpy(d, img.data.data, img.data.size); BARRIER(d); v[i] = now_us() - t0; } free(d); }

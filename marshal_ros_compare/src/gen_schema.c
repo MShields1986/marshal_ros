@@ -1,6 +1,7 @@
-/* Print the Marshal schema generated from ROS 2 introspection data for a catalog type, and check
-   that Marshal accepts it.  usage: gen_schema <type, e.g. sensor_msgs/LaserScan or LaserScan | all>
-   gen_schema --list prints "<short type> <size> <cdr bytes> <label>" for every catalog entry (used by scripts). */
+/* Print the Marshal schema for a catalog type. The program generates the schema from ROS 2 introspection data,
+   and makes sure that Marshal accepts it.
+   usage: gen_schema <type | all>     (type: for example, sensor_msgs/LaserScan or LaserScan)
+          gen_schema --list           (prints "<short type> <size> <cdr bytes> <label>" for each catalog entry, for scripts) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

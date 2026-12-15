@@ -12,12 +12,12 @@ endif()
 
 find_package(marshal REQUIRED)
 find_package(marshal_msg_schemas REQUIRED)
-# zenoh-c with shared memory + unstable API (e.g. the prebuilt "standalone" release archive):
+# zenoh-c with shared memory and the unstable API (for example, the "standalone" release archive):
 #   -DCMAKE_PREFIX_PATH=/path/to/zenoh-c   (contains lib/cmake/zenohc)
 find_package(zenohc QUIET)
 
 include(GNUInstallDirs)
-set(BENCH_DEST ${CMAKE_INSTALL_LIBDIR}/${PROJECT_NAME}) # ros2 run style location
+set(BENCH_DEST ${CMAKE_INSTALL_LIBDIR}/${PROJECT_NAME}) # location that ros2 run uses
 
 function(bench_program name)
 	add_executable(${name} src/${name}.c)
@@ -25,13 +25,13 @@ function(bench_program name)
 	install(TARGETS ${name} DESTINATION ${BENCH_DEST})
 endfunction()
 
-bench_program(step1_roundtrip)   # in-process C struct -> Marshal -> static handle -> C struct
-bench_program(step2_shm)         # two processes over POSIX shared memory
-bench_program(pubprof)           # publish-path phase profile
-bench_program(split_inbuf)       # in-buffer create / transform / finish split
+bench_program(step1_roundtrip)   # one process: C struct -> Marshal -> static handle -> C struct
+bench_program(step2_shm)         # two processes with POSIX shared memory
+bench_program(pubprof)           # time of each publish step
+bench_program(split_inbuf)       # time of the in-buffer create, transform and finish steps
 if(zenohc_FOUND)
-	bench_program(zbench zenohc::lib) # CDR vs Marshal over Zenoh SHM
-	# keep finding libzenohc.so after install when zenoh-c lives outside the workspace
+	bench_program(zbench zenohc::lib) # CDR and Marshal through Zenoh SHM
+	# find libzenohc.so after the install step, if zenoh-c is not in the workspace
 	set_target_properties(zbench PROPERTIES INSTALL_RPATH_USE_LINK_PATH ON)
 	install(PROGRAMS scripts/run_zbench.sh scripts/run_zbench_multi.sh DESTINATION ${BENCH_DEST})
 else()

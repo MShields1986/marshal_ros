@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(marshal_msg_schemas VERSION 0.1.0 LANGUAGES C)
-# Header-only: rosidl-compatible C structs + Marshal schema text for the messages under test.
+# Headers only: C structs that are compatible with rosidl, and Marshal schema text for the test messages.
 add_library(marshal_msg_schemas INTERFACE)
 add_library(marshal_msg_schemas::marshal_msg_schemas ALIAS marshal_msg_schemas)
 target_include_directories(marshal_msg_schemas INTERFACE

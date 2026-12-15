@@ -1,9 +1,17 @@
-/* Zenoh SHM benchmark: CDR (rmw_zenoh-style) vs Marshal, two processes.
+/* Zenoh SHM benchmark with two processes: CDR (same method as rmw_zenoh) and Marshal.
    usage: zbench pub|sub cdr|marshal|marshal_inbuf pose|image|cloud <count> <rate_hz> <port> [noshm]
-   Publisher: stamps header.stamp with CLOCK_MONOTONIC right before encoding, encodes straight into a
-   Zenoh SHM buffer (if encoded size >= 512 B, the rmw_zenoh default threshold) and publishes.
-   Subscriber callback: CDR -> deserialize into ROS C struct; Marshal -> static handle over received
-   bytes + field/payload pointer lookups. Records latency at "ready" and after "consume" (sum over payload). */
+
+   Publisher:
+   1. Write CLOCK_MONOTONIC into header.stamp, immediately before the encode step.
+   2. Encode directly into a Zenoh SHM buffer. This applies to encoded sizes of 512 B or more, which is the
+      default threshold of rmw_zenoh.
+   3. Publish the buffer.
+
+   Subscriber callback:
+   - CDR: deserialize into the ROS C struct.
+   - Marshal: put a static handle on the received bytes, then find the pointers to the fields and the payload.
+   The program records the latency at two points: when the data is ready, and after it calculates the sum of
+   the payload bytes. */
 #define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
@@ -96,8 +104,9 @@ static void open_session(int listen, int port)
 static size_t payload_align_min = (size_t)1 << 62;
 /* ---------------- publisher ---------------- */
 static const z_loaned_shm_provider_t *g_lp; static long alloc_fail_g = 0;
-/* Plain (unaligned) chunk from the session's provider: Marshal's in-buffer alignment is by absolute address, and every
-   process maps the SHM segment page-aligned, so a 64-byte aligned payload stays 64-byte aligned for subscribers. */
+/* Get a standard block, with no alignment, from the provider of the session. The in-buffer code aligns the
+   absolute address. Each process maps the SHM segment at a page boundary. Thus a payload that has a 64-byte
+   alignment here has the same alignment for the subscribers. */
 static uint8_t *alloc_dst(size_t *size, z_buf_layout_alloc_result_t *r, uint8_t **heap)
 {
 	*heap = NULL;
@@ -124,7 +133,7 @@ static int run_pub(double rate)
 		lp = g_lp = z_shared_shm_provider_loan_as(z_loan(prov));
 	}
 	if(use_marshal) { m_layout = marshal_parser_from_c_code((char *)schema, 0, TRUE); m_schema = marshal_parser_from_c_code((char *)schema, 0, FALSE); m_cache = marshal_transform_create(m_layout, m_schema, TRUE, FALSE); }
-	{ z_matching_status_t ms = {0}; double tw = now_ns(); /* wait for subscriber */
+	{ z_matching_status_t ms = {0}; double tw = now_ns(); /* wait for the subscriber */
 	  while(!(z_publisher_get_matching_status(z_loan(pub), &ms) == Z_OK && ms.matching)) { struct timespec ts = {0, 10000000}; nanosleep(&ts, NULL); if(now_ns() - tw > 10e9) { fprintf(stderr, "no subscriber\n"); return 1; } } }
 	{ struct timespec ts = {0, 200000000}; nanosleep(&ts, NULL); }
 	next = now_ns();
@@ -142,8 +151,8 @@ static int run_pub(double rate)
 		/* encode */
 		if(use_marshal == 2)
 		{
-			/* in-buffer: build the message directly in the SHM chunk, sized from the previous message.
-			   If it does not fit, rebuild once in a chunk of marshal_handle_in_buffer_retry_size bytes. */
+			/* In-buffer: build the message directly in the SHM block. The last message gives the block size. If the
+			   message does not fit, build it one more time in a block of marshal_handle_in_buffer_retry_size bytes. */
 			MarshalHandleHeader stack, *h; size_t used, content;
 			if(est_size == 0) est_size = marshal_handle_in_buffer_min_size(m_schema) + MARSHAL_INBUFFER_MIN_PAD;
 			size = est_size;
@@ -200,7 +209,7 @@ static void on_sample(z_loaned_sample_t *sample, void *ctx)
 	else { z_bytes_to_slice(p, &owned); data = z_slice_data(z_loan(owned)); len = z_slice_len(z_loan(owned)); owned_used = 1; }
 	if(!use_marshal)
 	{
-		/* rmw_zenoh-style: deserialize into the ROS C struct (allocates + copies) */
+		/* same method as rmw_zenoh: deserialize into the ROS C struct (allocates memory and copies the data) */
 		int ok;
 		if(kind == M_POSE) { geometry_msgs_PoseStamped m = {0}; ok = cdr_read_pose(data, len, &m); sec = m.header.stamp.sec; nsec = m.header.stamp.nanosec; seq = (uint64_t)m.pose.position.x; t_ready = now_ns(); ros_free_header(&m.header); }
 		else if(kind == M_IMAGE) { sensor_msgs_Image m = {0}; ok = cdr_read_image(data, len, &m); sec = m.header.stamp.sec; nsec = m.header.stamp.nanosec; memcpy(&seq, m.data.data, 8); t_ready = now_ns(); sink += consume(m.data.data, m.data.size); ros_free_image(&m); }
@@ -208,7 +217,7 @@ static void on_sample(z_loaned_sample_t *sample, void *ctx)
 		if(!ok) bad++;
 	} else
 	{
-		/* Marshal: attach a static handle over the received bytes, read in place */
+		/* Marshal: put a static handle on the received bytes and read the data in position */
 		MarshalHandleHeader stack, *s = marshal_handle_create_static(&stack, (uint8 *)data, len, MARSHAL_VL_VERIFY_SILENT);
 		if(!s) { bad++; goto done; }
 		{

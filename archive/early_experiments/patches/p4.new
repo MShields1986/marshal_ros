@@ -1,0 +1,1 @@
+		if(pool->allocated & (1u << 31)) /* PATCH 4: was (1 < 31) */

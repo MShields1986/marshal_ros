@@ -3,7 +3,7 @@
 <package format="3">
   <name>marshal_ros_bench</name>
   <version>0.1.0</version>
-  <description>Correctness tests and benchmarks for Marshal as a ROS 2 shared-memory message format, including CDR vs Marshal over Zenoh SHM.</description>
+  <description>Correctness tests and benchmarks of Marshal as a ROS 2 message format for shared memory. Includes a comparison of CDR and Marshal through Zenoh SHM.</description>
   <maintainer email="matthew.shields.1986@gmail.com">MShields1986</maintainer>
   <license>0BSD</license>
   <buildtool_depend>cmake</buildtool_depend>

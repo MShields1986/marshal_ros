@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(marshal_ros_compare VERSION 0.1.0 LANGUAGES C CXX)
-# Needs a sourced ROS 2 (Humble) environment: real rosidl C messages, Fast-CDR typesupport, introspection.
+# Source a ROS 2 Humble environment first. This package uses the rosidl C messages, the Fast-CDR typesupport and introspection.
 
 option(MARSHAL_ROS_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -51,7 +51,7 @@ install(FILES package.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME})
 
 include(CTest)
 if(BUILD_TESTING)
-	# every catalog type and size must round-trip through CDR, Marshal copy-out and Marshal in-place reads
+	# do a round trip of each catalog type and size with CDR, Marshal copy and Marshal in-place reads
 	add_test(NAME all_types_round_trip COMMAND codec_bench --min-time 0)
 	add_test(NAME generated_schemas_parse COMMAND gen_schema all)
 endif()

@@ -1,0 +1,1 @@
+struct{ real64 aaa; }Inner; struct{ Inner inner; }root;

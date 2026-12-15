@@ -3,7 +3,7 @@
 <package format="3">
   <name>marshal_msg_schemas</name>
   <version>0.1.0</version>
-  <description>Marshal schemas and rosidl-compatible C structs for ROS 2 messages (header only).</description>
+  <description>Marshal schemas and C structs that are compatible with rosidl, for ROS 2 messages (headers only).</description>
   <maintainer email="matthew.shields.1986@gmail.com">MShields1986</maintainer>
   <license>0BSD</license>
   <buildtool_depend>cmake</buildtool_depend>

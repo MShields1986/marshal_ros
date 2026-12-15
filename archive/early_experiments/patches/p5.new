@@ -1,0 +1,6 @@
+	h->flags |= MARSHAL_HF_UPDATED_DATA;
+	buffer = marshal_pack_allocation_pack(buffer, content_size, type, *allocation_id, dimensions, dimension_fold_count);
+	if(MARSHAL_TYPE_IS_STRUCT(type)) /* PATCH 5: transforms do not write length members of Marshal structs; zero them instead of leaking stale heap bytes */
+		memset(buffer, 0, content_size);
+	return buffer;
+}

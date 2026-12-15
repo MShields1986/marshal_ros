@@ -1,0 +1,1 @@
+struct{ real64 x; }root;

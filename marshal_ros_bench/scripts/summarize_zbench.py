@@ -1,4 +1,4 @@
-"""Summarize zbench result files into a table (one row per run, values per repetition joined by '/').
+"""Make a table from zbench result files. Each run has one row. A '/' divides the values of the repetitions.
 usage: python3 -I summarize_zbench.py results_zbench_rep1.txt [results_zbench_rep2.txt ...]"""
 import re
 import sys

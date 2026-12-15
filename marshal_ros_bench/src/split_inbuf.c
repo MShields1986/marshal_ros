@@ -1,4 +1,4 @@
-/* time the three steps of the in-buffer path for Image separately */
+/* measure separately the time of the three in-buffer steps for Image */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

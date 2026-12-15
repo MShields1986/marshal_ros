@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Run e2e_bench (publisher + subscriber processes over Zenoh SHM) for every catalog type/size and codec.
+"""Run e2e_bench for each catalog type, size and codec. It uses two processes and Zenoh SHM.
 
 usage: run_e2e.py <bin dir> <codec csv from codec_bench> <output .txt> [--reps N] [--port P] [--filter S]
 
-Every type/size uses one publish rate for all codecs: a base rate by message size, lowered so that the
-slowest codec's measured cost (codec_bench) stays under 1/3 of the period, so latency measures transport
-plus codec, not queueing. Publisher and subscriber are pinned to different cores.
+All codecs use the same publish rate for each type and size. The message size gives the initial rate. The
+script decreases the rate until the cost of the slowest codec (from codec_bench) is less than 1/3 of the
+period. Thus the latency includes the transport and the codec, but not the time in a queue. The publisher and
+the subscriber use different cores.
 """
 import argparse, csv, subprocess, sys, time
 
@@ -21,7 +22,7 @@ def plan(wire_bytes, worst_us):
     else: rate, count = 10.0, 100
     if worst_us > 0:
         rate = min(rate, 1e6 / (3 * worst_us))
-    count = max(30, min(count, int(rate * 10)))  # at most ~10 s per run
+    count = max(30, min(count, int(rate * 10)))  # approximately 10 s maximum for each run
     return rate, count
 
 

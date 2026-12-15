@@ -1,9 +1,10 @@
-/* C structs laid out exactly like rosidl_generator_c output for the ROS 2 messages under test,
-   plus the equivalent Marshal schema text. Strings and sequences use rosidl's
-   {data, size, capacity} triple.
-   Hand-written for PoseStamped, Image and PointCloud2; the intended replacement is a rosidl generator
-   that emits these schemas for any .msg. Strings are declared "char *[x_size + 1]x" because Marshal's
-   text length counts the terminating NUL and rosidl's size does not. */
+/* The C structs have the same layout as the output of rosidl_generator_c for the ROS 2 messages in the
+   tests. Each struct has the equivalent Marshal schema text. Strings and sequences use the
+   {data, size, capacity} members of rosidl.
+
+   PoseStamped, Image and PointCloud2 were written manually. A future rosidl generator can make these
+   schemas for all .msg files. Strings use the declaration "char *[x_size + 1]x". The Marshal text length
+   includes the NUL at the end, but the rosidl size does not include it. */
 #ifndef ROS_MSGS_H
 #define ROS_MSGS_H
 #include <stdint.h>

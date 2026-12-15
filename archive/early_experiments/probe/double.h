@@ -1,0 +1,1 @@
+struct{ double x; double y; }root;
